@@ -16,5 +16,12 @@
     "sampleAmount": "Пример суммы",
     "searchPlaceholder": "Поиск клиента или госномера…",
     "primaryButton": "Новый заказ-наряд"
+  },
+  "supabase": {
+    "checking": "Supabase: проверка подключения…",
+    "ok": "Supabase: подключено ✅",
+    "error": "Supabase: не удалось подключиться ❌",
+    "missing": "Supabase: в файле .env нет ключей",
+    "secret_key": "Supabase: в .env секретный ключ! Используйте публичный."
   }
 }

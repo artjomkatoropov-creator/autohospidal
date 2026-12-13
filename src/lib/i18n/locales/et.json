@@ -16,5 +16,12 @@
     "sampleAmount": "Näidissumma",
     "searchPlaceholder": "Otsi klienti või numbrimärki…",
     "primaryButton": "Uus töökäsk"
+  },
+  "supabase": {
+    "checking": "Supabase: ühenduse kontroll…",
+    "ok": "Supabase: ühendatud ✅",
+    "error": "Supabase: ühendus ebaõnnestus ❌",
+    "missing": "Supabase: .env failis puuduvad võtmed",
+    "secret_key": "Supabase: .env failis on salajane võti! Kasuta avalikku võtit."
   }
 }

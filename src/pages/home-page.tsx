@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
 import { LanguageSwitcher } from '@/components/language-switcher'
+import { SupabaseStatus } from '@/components/supabase-status'
 import { Button } from '@/components/ui/button'
 import {
   Card,
@@ -32,6 +33,7 @@ export function HomePage() {
           <CardHeader>
             <CardTitle>{t('home.setupTitle')}</CardTitle>
             <CardDescription>{t('home.setupDescription')}</CardDescription>
+            <SupabaseStatus />
           </CardHeader>
           <CardContent className="flex flex-col gap-3 sm:flex-row">
             <Input placeholder={t('home.searchPlaceholder')} />
