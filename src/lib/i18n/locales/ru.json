@@ -123,7 +123,9 @@
     "menu": "Меню",
     "customers": "Клиенты",
     "orders": "Заказы",
-    "calendar": "Календарь"
+    "calendar": "Календарь",
+    "stats": "Статистика",
+    "debts": "Долги"
   },
   "dashboard": {
     "welcome": "Здравствуйте, {{name}}!",
@@ -145,7 +147,15 @@
     "ordersTileHint_other": "{{count}} машины в работе",
     "todayTitle": "Сегодня в мастерской",
     "todayEmpty": "Сегодня записей нет",
-    "openCalendar": "Открыть календарь"
+    "openCalendar": "Открыть календарь",
+    "debtsTile": "Долги",
+    "debtsTileHint_one": "{{count}} неоплаченный заказ",
+    "debtsTileHint_few": "{{count}} неоплаченных заказа",
+    "debtsTileHint_many": "{{count}} неоплаченных заказов",
+    "debtsTileHint_other": "{{count}} неоплаченного заказа",
+    "debtsTileNone": "Всё оплачено",
+    "statsTile": "Статистика",
+    "statsTileHint": "Выручка, средний чек, мастера"
   },
   "config": {
     "title": "Приложение не настроено",
@@ -488,5 +498,70 @@
       "ru": "русский",
       "en": "английский"
     }
+  },
+  "finance": {
+    "paid": "Оплачено",
+    "unpaid": "Не оплачено",
+    "markPaid": "Оплачено:",
+    "undoPayment": "Отменить оплату",
+    "dueDate": "Срок оплаты",
+    "overdueSince": "Срок прошёл ({{date}})",
+    "methods": {
+      "cash": "Наличные",
+      "card": "Карта",
+      "transfer": "Перевод"
+    },
+    "debtsTitle": "Долги",
+    "debtsSubtitle": "Выданные, но не оплаченные заказы. Видят только сотрудники.",
+    "unpaidTotal_one": "Не оплачено: {{count}} заказ",
+    "unpaidTotal_few": "Не оплачено: {{count}} заказа",
+    "unpaidTotal_many": "Не оплачено: {{count}} заказов",
+    "unpaidTotal_other": "Не оплачено: {{count}} заказа",
+    "overdueTotal_one": "Просрочено: {{count}}",
+    "overdueTotal_few": "Просрочено: {{count}}",
+    "overdueTotal_many": "Просрочено: {{count}}",
+    "overdueTotal_other": "Просрочено: {{count}}",
+    "noDebts": "Долгов нет – всё оплачено.",
+    "daysOverdue_one": "просрочено на {{count}} день",
+    "daysOverdue_few": "просрочено на {{count}} дня",
+    "daysOverdue_many": "просрочено на {{count}} дней",
+    "daysOverdue_other": "просрочено на {{count}} дня",
+    "dueOn": "Срок {{date}}",
+    "lastReminder": "Последнее напоминание {{date}}",
+    "note": "Заметка",
+    "notePlaceholder": "например обещал оплатить в пятницу",
+    "logReminder": "Напомнили",
+    "statsTitle": "Статистика",
+    "statsSubtitle": "Выручка, заказы и средний чек",
+    "presets": {
+      "thisMonth": "Этот месяц",
+      "lastMonth": "Прошлый месяц",
+      "last30": "30 дней",
+      "thisYear": "Этот год"
+    },
+    "from": "С",
+    "to": "По",
+    "invalidPeriod": "Выберите правильный период (до 1 года).",
+    "basis": "выручка по выданным заказам, цены с НДС",
+    "revenue": "Выручка",
+    "netVat": "без НДС {{net}} · НДС {{vat}}",
+    "ordersDone": "Выдано заказов",
+    "avgCheck": "Средний чек",
+    "received": "Поступило денег",
+    "openOrders": "Заказов в работе сейчас",
+    "debtNow_one": "Долги сейчас ({{count}})",
+    "debtNow_few": "Долги сейчас ({{count}})",
+    "debtNow_many": "Долги сейчас ({{count}})",
+    "debtNow_other": "Долги сейчас ({{count}})",
+    "split": "Работы и запчасти",
+    "byMechanic": "По мастерам",
+    "topServices": "Популярные услуги",
+    "byDay": "Выручка по дням",
+    "byMonth": "Выручка по месяцам",
+    "noData": "За этот период данных нет",
+    "ordersCount_one": "{{count}} заказ",
+    "ordersCount_few": "{{count}} заказа",
+    "ordersCount_many": "{{count}} заказов",
+    "ordersCount_other": "{{count}} заказа"
   }
 }

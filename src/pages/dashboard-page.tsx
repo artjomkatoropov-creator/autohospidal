@@ -1,10 +1,11 @@
-import { ArrowRightIcon, CalendarDaysIcon, ClipboardListIcon, ClockIcon, MapPinIcon, PhoneIcon, UsersIcon, WrenchIcon, type LucideIcon } from 'lucide-react'
+import { ArrowRightIcon, BanknoteIcon, CalendarDaysIcon, ChartColumnIcon, ClipboardListIcon, ClockIcon, MapPinIcon, PhoneIcon, UsersIcon, WrenchIcon, type LucideIcon } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
 
 import building from '@/assets/brand/building.jpg'
 import heroAlignment from '@/assets/brand/hero-alignment.jpg'
 import { Card } from '@/components/ui/card'
+import { useDebts } from '@/features/finance/use-finance'
 import { AppointmentBlock } from '@/features/appointments/appointment-block'
 import { useAppointments } from '@/features/appointments/use-appointments'
 import { useCatalog } from '@/features/catalog/use-catalog'
@@ -21,6 +22,8 @@ export function DashboardPage() {
   const catalog = useCatalog()
   const orderCounts = useOrderCounts()
   const open = isWorkshopOpen()
+  const isManager = profile?.role === 'owner' || profile?.role === 'admin'
+  const debts = useDebts(isManager)
   const serviceCount = catalog.data?.filter((i) => i.is_active).length
 
   return (
@@ -72,6 +75,23 @@ export function DashboardPage() {
           title={t('dashboard.catalogTile')}
           hint={serviceCount === undefined ? undefined : t('dashboard.catalogTileHint', { count: serviceCount })}
         />
+        {isManager && (
+          <NavTile
+            to="/debts"
+            icon={BanknoteIcon}
+            title={t('dashboard.debtsTile')}
+            hint={
+              debts.data
+                ? debts.data.length > 0
+                  ? t('dashboard.debtsTileHint', { count: debts.data.length })
+                  : t('dashboard.debtsTileNone')
+                : undefined
+            }
+          />
+        )}
+        {profile?.role === 'owner' && (
+          <NavTile to="/stats" icon={ChartColumnIcon} title={t('dashboard.statsTile')} hint={t('dashboard.statsTileHint')} />
+        )}
 
         <Card className="flex-row gap-0 overflow-hidden p-0">
           <img src={building} alt="" className="w-28 shrink-0 object-cover sm:w-36" />

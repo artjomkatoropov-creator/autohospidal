@@ -1,4 +1,4 @@
-import { CalendarDaysIcon, ClipboardListIcon, ClockIcon, HouseIcon, LogOutIcon, PhoneIcon, UsersIcon, WrenchIcon, type LucideIcon } from 'lucide-react'
+import { BanknoteIcon, CalendarDaysIcon, ChartColumnIcon, ClipboardListIcon, ClockIcon, HouseIcon, LogOutIcon, PhoneIcon, UsersIcon, WrenchIcon, type LucideIcon } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { Link, NavLink, Outlet } from 'react-router'
 
@@ -10,7 +10,9 @@ import { useCurrentProfile } from '@/features/company/use-current-profile'
 import type { TranslationKey } from '@/lib/i18n/types'
 import { cn } from '@/lib/utils'
 
-type NavItem = { to: string; label: TranslationKey; icon: LucideIcon; end?: boolean }
+type Role = 'owner' | 'admin' | 'mechanic'
+/** roles: who sees it (default all); desktopOnly: not in the 5-slot phone menu (reachable from home). */
+type NavItem = { to: string; label: TranslationKey; icon: LucideIcon; end?: boolean; roles?: Role[]; desktopOnly?: boolean }
 
 const NAV: NavItem[] = [
   { to: '/', label: 'nav.home', icon: HouseIcon, end: true },
@@ -18,6 +20,8 @@ const NAV: NavItem[] = [
   { to: '/orders', label: 'nav.orders', icon: ClipboardListIcon },
   { to: '/customers', label: 'nav.customers', icon: UsersIcon },
   { to: '/catalog', label: 'nav.catalog', icon: WrenchIcon },
+  { to: '/debts', label: 'nav.debts', icon: BanknoteIcon, roles: ['owner', 'admin'], desktopOnly: true },
+  { to: '/stats', label: 'nav.stats', icon: ChartColumnIcon, roles: ['owner'], desktopOnly: true },
 ]
 
 /**
@@ -28,6 +32,7 @@ export function AppLayout() {
   const { t } = useTranslation()
   const { data: profile } = useCurrentProfile()
   const signOut = useSignOut()
+  const nav = NAV.filter((item) => !item.roles || (profile && item.roles.includes(profile.role as Role)))
 
   return (
     <div className="min-h-svh bg-muted">
@@ -77,7 +82,7 @@ export function AppLayout() {
           aria-label={t('nav.menu')}
           className="sticky top-[89px] hidden h-[calc(100svh-89px)] w-60 shrink-0 flex-col gap-1 bg-sidebar p-3 text-sidebar-foreground md:flex"
         >
-          {NAV.map((item) => (
+          {nav.map((item) => (
             <NavLink
               key={item.to}
               to={item.to}
@@ -108,7 +113,7 @@ export function AppLayout() {
         aria-label={t('nav.menu')}
         className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-5 border-t bg-background pb-[env(safe-area-inset-bottom)] md:hidden"
       >
-        {NAV.map((item) => (
+        {nav.filter((item) => !item.desktopOnly).map((item) => (
           <NavLink
             key={item.to}
             to={item.to}

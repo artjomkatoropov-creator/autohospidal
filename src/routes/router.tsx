@@ -3,6 +3,8 @@ import { createBrowserRouter, Navigate } from 'react-router'
 import { AppLayout } from '@/components/app-layout'
 import { AppointmentPage } from '@/pages/appointment-page'
 import { CalendarPage } from '@/pages/calendar-page'
+import { DebtsPage } from '@/pages/debts-page'
+import { StatsPage } from '@/pages/stats-page'
 import { CatalogItemPage } from '@/pages/catalog-item-page'
 import { CatalogPage } from '@/pages/catalog-page'
 import { CustomerFormPage } from '@/pages/customer-form-page'
@@ -53,6 +55,8 @@ export const router = createBrowserRouter([
               { path: '/calendar', element: <CalendarPage /> },
               { path: '/calendar/new', element: <AppointmentPage /> },
               { path: '/calendar/:id', element: <AppointmentPage /> },
+              { path: '/stats', element: <StatsPage /> },
+              { path: '/debts', element: <DebtsPage /> },
               { path: '/orders', element: <OrdersPage /> },
               { path: '/orders/new', element: <OrderNewPage /> },
               { path: '/orders/:id', element: <OrderPage /> },
