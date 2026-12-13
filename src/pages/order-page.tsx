@@ -36,6 +36,7 @@ import { NEXT_STATUS, ORDER_STATUSES, type ItemType, type OrderStatus } from '@/
 import { commonVatRate, formatOrderNumber, formatQuantity, lineGrossCents } from '@/features/orders/format'
 import { ItemEditor } from '@/features/orders/item-editor'
 import { PaymentCard } from '@/features/finance/payment-card'
+import { OrderRentals } from '@/features/rentals/order-rentals'
 import { NotifyCard } from '@/features/notifications/notify-card'
 import { OrderStatusBadge } from '@/features/orders/order-status-badge'
 import { OrderTotals } from '@/features/orders/order-totals'
@@ -130,6 +131,7 @@ function OrderView({ order }: { order: OrderWithDetails }) {
       </Card>
 
       <ItemsCard order={order} />
+      <OrderRentals order={order} />
       <DetailsCard order={order} />
 
       {isManager && status === 'accepted' && (

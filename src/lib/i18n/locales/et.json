@@ -126,7 +126,8 @@
     "calendar": "Kalender",
     "stats": "Statistika",
     "debts": "Võlad",
-    "tires": "Rehvihotell"
+    "tires": "Rehvihotell",
+    "rentals": "Autorent"
   },
   "dashboard": {
     "welcome": "Tere, {{name}}!",
@@ -155,7 +156,11 @@
     "statsTileHint": "Käive, keskmine arve, meistrid",
     "tiresTile": "Rehvihotell",
     "tiresTileHint_one": "{{count}} komplekt hoiul",
-    "tiresTileHint_other": "{{count}} komplekti hoiul"
+    "tiresTileHint_other": "{{count}} komplekti hoiul",
+    "rentalsTile": "Autorent",
+    "rentalsTileHint_one": "{{count}} auto kliendi käes",
+    "rentalsTileHint_other": "{{count}} autot kliendi käes",
+    "rentalsTileNone": "Kõik autod on platsil"
   },
   "config": {
     "title": "Rakendus pole seadistatud",
@@ -619,5 +624,103 @@
       "markDone": "Märgi meelde tuletatuks"
     },
     "customerTitle": "Rehvihotell"
+  },
+  "rentals": {
+    "title": "Autorent ja asendusautod",
+    "subtitle": "Kes millise autoga millal sõidab",
+    "add": "Uus rent",
+    "newTitle": "Uus rent",
+    "editTitle": "Rent",
+    "book": "Broneeri",
+    "cars": "Rendiautod",
+    "carsSubtitle": "Ettevõtte autod rendiks ja asendusautoks",
+    "addCar": "Lisa auto",
+    "editCar": "Rendiauto",
+    "noCars": "Rendiautosid pole veel lisatud.",
+    "noPlate": "Numbrimärk lisamata",
+    "inactive": "Ei rendita",
+    "websiteCarsHint": "Kodulehel on kaks rendiautot: Audi A4 Avant (2006, automaat, diisel) ja Ford Tourneo (2004, diisel), 25 €/ööpäev, tagatisraha 200 €. Lisa need ühe klikiga ja täienda numbrimärgid.",
+    "addWebsiteCars": "Lisa kodulehe autod",
+    "priceLine": "Rent {{rental}}/päev · asendusauto {{replacement}}/päev · tagatis {{deposit}}",
+    "kinds": {
+      "rental": "Rent",
+      "replacement": "Asendusauto"
+    },
+    "statuses": {
+      "booked": "Broneeritud",
+      "active": "Kliendi käes",
+      "returned": "Tagastatud",
+      "cancelled": "Tühistatud"
+    },
+    "deposit": {
+      "none": "tagatist pole",
+      "held": "tagatis võetud",
+      "returned": "tagatis tagastatud",
+      "kept": "tagatis peetud kinni"
+    },
+    "fields": {
+      "kind": "Liik",
+      "car": "Auto",
+      "start": "Algus",
+      "end": "Lõpp",
+      "dailyPrice": "Hind päevas, €",
+      "replacementPrice": "Asendusauto päevas, €",
+      "deposit": "Tagatisraha, €",
+      "description": "Kirjeldus",
+      "isActive": "Rendis kasutusel",
+      "conditions": "Rendi tingimused kontrollitud",
+      "conditionsHint": "Juht on vähemalt 21-aastane ja juhiluba on olnud vähemalt 2 aastat. Isikukoodi ega juhiloa numbrit ei salvestata.",
+      "mileageOut": "Läbisõit väljastamisel, km",
+      "mileageIn": "Läbisõit tagastamisel, km"
+    },
+    "chooseCar": "Vali auto",
+    "needCustomer": "Vali klient",
+    "endBeforeStart": "Lõpp peab olema pärast algust",
+    "priceSummary_one": "{{count}} päev · kokku {{total}}",
+    "priceSummary_other": "{{count}} päeva · kokku {{total}}",
+    "daysCount_one": "{{count}} päev",
+    "daysCount_other": "{{count}} päeva",
+    "depositLine": "Tagatis {{amount}}",
+    "notesPlaceholder": "nt kütusepaak täis, kriimustus tagauksel",
+    "handOver": "Anna auto kliendile",
+    "cancel": "Tühista broneering",
+    "returnCar": "Auto tagastati",
+    "keepDeposit": "Pea tagatis kinni (kahju)",
+    "conditionsFirst": "Enne väljastamist märgi rendi tingimused kontrollituks ja salvesta.",
+    "handedOverAt": "Väljastatud {{date}}",
+    "returnedAt": "Tagastatud {{date}}",
+    "driven": "Sõidetud {{km}} km",
+    "printContract": "Prindi akt",
+    "delete": "Kustuta",
+    "deleteTitle": "Kustutada rent?",
+    "deleteDescription": "Broneering kustutatakse jäädavalt.",
+    "outNow": "Praegu kliendi käes",
+    "upcoming": "Tulevased broneeringud",
+    "noneOut": "Kõik autod on platsil.",
+    "noneUpcoming": "Broneeringuid pole.",
+    "late": "tagastamine hilineb",
+    "forOrder": "Asendusauto töökäsu juurde",
+    "replacementCar": "Asendusauto",
+    "orderRentals": "Asendusauto",
+    "print": {
+      "titleRental": "Auto rendiakt",
+      "titleReplacement": "Asendusauto akt",
+      "total": "Rendi summa",
+      "terms": "Tingimused",
+      "signCompany": "Andja allkiri",
+      "signCustomer": "Kliendi allkiri",
+      "termsRental": [
+        "Rentija on vähemalt 21-aastane ja tal on juhiluba vähemalt 2 aastat.",
+        "Tagatisraha tagastatakse, kui auto tagastatakse õigel ajal ja kahjustusteta.",
+        "Auto tagastatakse samas seisukorras ja sama kütusetasemega.",
+        "Trahvid ja kahjud rendiperioodil on rentija vastutusel."
+      ],
+      "termsReplacement": [
+        "Asendusauto antakse remondi ajaks.",
+        "Auto tagastatakse samas seisukorras ja sama kütusetasemega.",
+        "Trahvid ja kahjud kasutusajal on kliendi vastutusel."
+      ]
+    },
+    "carBusy": "See auto on sel ajal juba broneeritud. Vali teine aeg või auto."
   }
 }

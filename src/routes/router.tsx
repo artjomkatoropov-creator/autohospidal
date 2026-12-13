@@ -4,6 +4,10 @@ import { AppLayout } from '@/components/app-layout'
 import { AppointmentPage } from '@/pages/appointment-page'
 import { CalendarPage } from '@/pages/calendar-page'
 import { DebtsPage } from '@/pages/debts-page'
+import { FleetCarPage, FleetPage } from '@/pages/fleet-page'
+import { RentalPage } from '@/pages/rental-page'
+import { RentalPrintPage } from '@/pages/rental-print-page'
+import { RentalsPage } from '@/pages/rentals-page'
 import { StatsPage } from '@/pages/stats-page'
 import { TireLabelPage } from '@/pages/tire-label-page'
 import { TireSetPage } from '@/pages/tire-set-page'
@@ -52,6 +56,7 @@ export const router = createBrowserRouter([
           // Printed form: no menu around it
           { path: '/orders/:id/print', element: <OrderPrintPage /> },
           { path: '/tires/:id/label', element: <TireLabelPage /> },
+          { path: '/rentals/:id/print', element: <RentalPrintPage /> },
           {
             element: <AppLayout />,
             children: [
@@ -62,6 +67,12 @@ export const router = createBrowserRouter([
               { path: '/tires', element: <TiresPage /> },
               { path: '/tires/new', element: <TireSetPage /> },
               { path: '/tires/:id', element: <TireSetPage /> },
+              { path: '/rentals', element: <RentalsPage /> },
+              { path: '/rentals/new', element: <RentalPage /> },
+              { path: '/rentals/cars', element: <FleetPage /> },
+              { path: '/rentals/cars/new', element: <FleetCarPage /> },
+              { path: '/rentals/cars/:id', element: <FleetCarPage /> },
+              { path: '/rentals/:id', element: <RentalPage /> },
               { path: '/stats', element: <StatsPage /> },
               { path: '/debts', element: <DebtsPage /> },
               { path: '/orders', element: <OrdersPage /> },

@@ -212,6 +212,66 @@ export type Database = {
           },
         ]
       }
+      fleet_cars: {
+        Row: {
+          company_id: string
+          created_at: string
+          daily_price_cents: number
+          deposit_cents: number
+          description: string | null
+          id: string
+          is_active: boolean
+          make: string
+          model: string | null
+          plate: string | null
+          replacement_price_cents: number
+          sort_order: number
+          updated_at: string
+          year: number | null
+        }
+        ComputedFields: never
+        Insert: {
+          company_id: string
+          created_at?: string
+          daily_price_cents?: number
+          deposit_cents?: number
+          description?: string | null
+          id?: string
+          is_active?: boolean
+          make: string
+          model?: string | null
+          plate?: string | null
+          replacement_price_cents?: number
+          sort_order?: number
+          updated_at?: string
+          year?: number | null
+        }
+        Update: {
+          company_id?: string
+          created_at?: string
+          daily_price_cents?: number
+          deposit_cents?: number
+          description?: string | null
+          id?: string
+          is_active?: boolean
+          make?: string
+          model?: string | null
+          plate?: string | null
+          replacement_price_cents?: number
+          sort_order?: number
+          updated_at?: string
+          year?: number | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "fleet_cars_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       notifications: {
         Row: {
           body: string
@@ -328,6 +388,114 @@ export type Database = {
             isOneToOne: false
             referencedRelation: "companies"
             referencedColumns: ["id"]
+          },
+        ]
+      }
+      rentals: {
+        Row: {
+          car_id: string
+          company_id: string
+          conditions_confirmed: boolean
+          created_at: string
+          created_by: string | null
+          customer_id: string | null
+          daily_price_cents: number
+          days: number
+          deposit_cents: number
+          deposit_status: string
+          ends_at: string
+          handed_over_at: string | null
+          id: string
+          kind: string
+          mileage_in: number | null
+          mileage_out: number | null
+          notes: string | null
+          returned_at: string | null
+          starts_at: string
+          status: string
+          total_cents: number
+          updated_at: string
+          work_order_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          car_id: string
+          company_id: string
+          conditions_confirmed?: boolean
+          created_at?: string
+          created_by?: string | null
+          customer_id?: string | null
+          daily_price_cents: number
+          days?: number
+          deposit_cents?: number
+          deposit_status?: string
+          ends_at: string
+          handed_over_at?: string | null
+          id?: string
+          kind?: string
+          mileage_in?: number | null
+          mileage_out?: number | null
+          notes?: string | null
+          returned_at?: string | null
+          starts_at: string
+          status?: string
+          total_cents?: number
+          updated_at?: string
+          work_order_id?: string | null
+        }
+        Update: {
+          car_id?: string
+          company_id?: string
+          conditions_confirmed?: boolean
+          created_at?: string
+          created_by?: string | null
+          customer_id?: string | null
+          daily_price_cents?: number
+          days?: number
+          deposit_cents?: number
+          deposit_status?: string
+          ends_at?: string
+          handed_over_at?: string | null
+          id?: string
+          kind?: string
+          mileage_in?: number | null
+          mileage_out?: number | null
+          notes?: string | null
+          returned_at?: string | null
+          starts_at?: string
+          status?: string
+          total_cents?: number
+          updated_at?: string
+          work_order_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "rentals_car_id_company_id_fkey"
+            columns: ["car_id", "company_id"]
+            isOneToOne: false
+            referencedRelation: "fleet_cars"
+            referencedColumns: ["id", "company_id"]
+          },
+          {
+            foreignKeyName: "rentals_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "rentals_customer_id_company_id_fkey"
+            columns: ["customer_id", "company_id"]
+            isOneToOne: false
+            referencedRelation: "customers"
+            referencedColumns: ["id", "company_id"]
+          },
+          {
+            foreignKeyName: "rentals_work_order_id_company_id_fkey"
+            columns: ["work_order_id", "company_id"]
+            isOneToOne: false
+            referencedRelation: "work_orders"
+            referencedColumns: ["id", "company_id"]
           },
         ]
       }

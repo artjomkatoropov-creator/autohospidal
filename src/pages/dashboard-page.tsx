@@ -1,4 +1,4 @@
-import { ArrowRightIcon, BanknoteIcon, CalendarDaysIcon, ChartColumnIcon, CircleDotIcon, ClipboardListIcon, ClockIcon, MapPinIcon, PhoneIcon, UsersIcon, WrenchIcon, type LucideIcon } from 'lucide-react'
+import { ArrowRightIcon, BanknoteIcon, CalendarDaysIcon, CarFrontIcon, ChartColumnIcon, CircleDotIcon, ClipboardListIcon, ClockIcon, MapPinIcon, PhoneIcon, UsersIcon, WrenchIcon, type LucideIcon } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
 
@@ -6,6 +6,7 @@ import building from '@/assets/brand/building.jpg'
 import heroAlignment from '@/assets/brand/hero-alignment.jpg'
 import { Card } from '@/components/ui/card'
 import { useDebts } from '@/features/finance/use-finance'
+import { useOpenRentals } from '@/features/rentals/use-rentals'
 import { useTireSets } from '@/features/tires/use-tires'
 import { AppointmentBlock } from '@/features/appointments/appointment-block'
 import { useAppointments } from '@/features/appointments/use-appointments'
@@ -26,6 +27,7 @@ export function DashboardPage() {
   const isManager = profile?.role === 'owner' || profile?.role === 'admin'
   const debts = useDebts(isManager)
   const tires = useTireSets('stored')
+  const rentals = useOpenRentals(isManager)
   const serviceCount = catalog.data?.filter((i) => i.is_active).length
 
   return (
@@ -93,6 +95,21 @@ export function DashboardPage() {
                 ? debts.data.length > 0
                   ? t('dashboard.debtsTileHint', { count: debts.data.length })
                   : t('dashboard.debtsTileNone')
+                : undefined
+            }
+          />
+        )}
+        {isManager && (
+          <NavTile
+            to="/rentals"
+            icon={CarFrontIcon}
+            title={t('dashboard.rentalsTile')}
+            hint={
+              rentals.data
+                ? (() => {
+                    const out = rentals.data.filter((r) => r.status === 'active').length
+                    return out > 0 ? t('dashboard.rentalsTileHint', { count: out }) : t('dashboard.rentalsTileNone')
+                  })()
                 : undefined
             }
           />
