@@ -27,10 +27,3 @@ export const supabase = createClient<Database>(
   url ?? 'http://localhost',
   supabaseConfigError === null && key ? key : 'missing-key',
 )
-
-/** Pings the Auth health endpoint to verify the URL and public key work. */
-export async function checkSupabaseConnection(): Promise<boolean> {
-  if (supabaseConfigError || !url || !key) return false
-  const res = await fetch(`${url}/auth/v1/health`, { headers: { apikey: key } })
-  return res.ok
-}

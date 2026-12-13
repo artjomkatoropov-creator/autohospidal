@@ -1,0 +1,29 @@
+import { isAuthError } from '@supabase/supabase-js'
+
+import type { TranslationKey } from '@/lib/i18n/types'
+
+const AUTH_ERROR_KEYS: Record<string, TranslationKey> = {
+  invalid_credentials: 'errors.invalidCredentials',
+  user_already_exists: 'errors.userExists',
+  email_exists: 'errors.userExists',
+  weak_password: 'errors.weakPassword',
+  same_password: 'errors.samePassword',
+  over_email_send_rate_limit: 'errors.rateLimit',
+  over_request_rate_limit: 'errors.rateLimit',
+  email_address_invalid: 'validation.email',
+}
+
+/**
+ * Turns any error (Supabase Auth, database, network) into a translation key,
+ * so users see a clear message instead of technical text.
+ */
+export function errorToKey(error: unknown): TranslationKey {
+  if (isAuthError(error)) {
+    if (error.name === 'AuthRetryableFetchError') return 'errors.network'
+    if (error.code && error.code in AUTH_ERROR_KEYS) return AUTH_ERROR_KEYS[error.code]
+    if (error.status === 429) return 'errors.rateLimit'
+    return 'errors.generic'
+  }
+  if (error instanceof TypeError) return 'errors.network' // fetch failed
+  return 'errors.generic'
+}
