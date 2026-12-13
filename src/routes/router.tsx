@@ -26,7 +26,9 @@ import { OnboardingPage } from '@/pages/onboarding-page'
 import { OrderNewPage } from '@/pages/order-new-page'
 import { OrderPage } from '@/pages/order-page'
 import { OrderPrintPage } from '@/pages/order-print-page'
+import { OnlineBookingPage } from '@/pages/online-booking-page'
 import { OrdersPage } from '@/pages/orders-page'
+import { PublicBookingPage } from '@/pages/public-booking-page'
 import { ResetPasswordPage } from '@/pages/reset-password-page'
 import { SignupPage } from '@/pages/signup-page'
 import { VehicleFormPage } from '@/pages/vehicle-form-page'
@@ -43,6 +45,8 @@ export const router = createBrowserRouter([
       { path: '/forgot-password', element: <ForgotPasswordPage /> },
     ],
   },
+  // Public page for the company's website: works logged in or not.
+  { path: '/book/:slug', element: <PublicBookingPage /> },
   // Opened from the email link; works whether or not the link logged the user in.
   { path: '/reset-password', element: <ResetPasswordPage /> },
   {
@@ -75,6 +79,7 @@ export const router = createBrowserRouter([
               { path: '/rentals/cars/new', element: <FleetCarPage /> },
               { path: '/rentals/cars/:id', element: <FleetCarPage /> },
               { path: '/rentals/:id', element: <RentalPage /> },
+              { path: '/online-booking', element: <OnlineBookingPage /> },
               { path: '/roadside', element: <RoadsidePage /> },
               { path: '/roadside/new', element: <RoadsideJobPage /> },
               { path: '/roadside/:id', element: <RoadsideJobPage /> },

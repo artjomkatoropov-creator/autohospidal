@@ -17,7 +17,9 @@ export type Database = {
       appointments: {
         Row: {
           assigned_to: string | null
+          car_text: string | null
           company_id: string
+          contact_email: string | null
           contact_name: string | null
           contact_phone: string | null
           created_at: string
@@ -27,6 +29,7 @@ export type Database = {
           id: string
           notes: string | null
           service_id: string | null
+          source: string
           starts_at: string
           status: string
           title: string | null
@@ -37,7 +40,9 @@ export type Database = {
         ComputedFields: never
         Insert: {
           assigned_to?: string | null
+          car_text?: string | null
           company_id: string
+          contact_email?: string | null
           contact_name?: string | null
           contact_phone?: string | null
           created_at?: string
@@ -47,6 +52,7 @@ export type Database = {
           id?: string
           notes?: string | null
           service_id?: string | null
+          source?: string
           starts_at: string
           status?: string
           title?: string | null
@@ -56,7 +62,9 @@ export type Database = {
         }
         Update: {
           assigned_to?: string | null
+          car_text?: string | null
           company_id?: string
+          contact_email?: string | null
           contact_name?: string | null
           contact_phone?: string | null
           created_at?: string
@@ -66,6 +74,7 @@ export type Database = {
           id?: string
           notes?: string | null
           service_id?: string | null
+          source?: string
           starts_at?: string
           status?: string
           title?: string | null
@@ -115,6 +124,45 @@ export type Database = {
             isOneToOne: false
             referencedRelation: "work_orders"
             referencedColumns: ["id", "company_id"]
+          },
+        ]
+      }
+      booking_settings: {
+        Row: {
+          capacity: number
+          company_id: string
+          created_at: string
+          days_ahead: number
+          enabled: boolean
+          slug: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          capacity?: number
+          company_id: string
+          created_at?: string
+          days_ahead?: number
+          enabled?: boolean
+          slug: string
+          updated_at?: string
+        }
+        Update: {
+          capacity?: number
+          company_id?: string
+          created_at?: string
+          days_ahead?: number
+          enabled?: boolean
+          slug?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "booking_settings_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: true
+            referencedRelation: "companies"
+            referencedColumns: ["id"]
           },
         ]
       }
@@ -619,6 +667,7 @@ export type Database = {
       }
       service_catalog: {
         Row: {
+          bookable: boolean
           category: string
           company_id: string
           created_at: string
@@ -639,6 +688,7 @@ export type Database = {
         }
         ComputedFields: never
         Insert: {
+          bookable?: boolean
           category?: string
           company_id: string
           created_at?: string
@@ -658,6 +708,7 @@ export type Database = {
           vat_rate?: number
         }
         Update: {
+          bookable?: boolean
           category?: string
           company_id?: string
           created_at?: string
@@ -1047,6 +1098,26 @@ export type Database = {
       current_company_id: { Args: Record<PropertyKey, never>; Returns: string }
       current_user_role: { Args: Record<PropertyKey, never>; Returns: string }
       is_manager: { Args: Record<PropertyKey, never>; Returns: boolean }
+      public_book: {
+        Args: {
+          p_car: string
+          p_consent: boolean
+          p_date: string
+          p_email: string
+          p_name: string
+          p_note: string
+          p_phone: string
+          p_service_id: string
+          p_slug: string
+          p_time: string
+        }
+        Returns: Json
+      }
+      public_booking_info: { Args: { p_slug: string }; Returns: Json }
+      public_booking_slots: {
+        Args: { p_date: string; p_service_id: string; p_slug: string }
+        Returns: string[]
+      }
       roadside_to_work_order: { Args: { p_job_id: string }; Returns: string }
       start_work_order_from_appointment: {
         Args: { p_appointment_id: string }
