@@ -125,6 +125,7 @@ function AppointmentForm({ appointment }: { appointment?: AppointmentWithDetails
     <div className="mx-auto flex max-w-2xl flex-col gap-4">
       <BackLink to={backTo(date)} />
       {appointment && <AppointmentActions appointment={appointment} />}
+      {appointment && <OnlineInfo appointment={appointment} />}
       <Card className="border-t-4 border-t-primary">
         <CardHeader>
           <CardTitle className="flex flex-wrap items-center gap-2 text-xl">
@@ -375,6 +376,8 @@ function AppointmentReadOnly({ appointment: a }: { appointment: AppointmentWithD
               </a>
             </Button>
           )}
+          {a.car_text && !a.vehicle && <p>{a.car_text}</p>}
+          {a.source === 'online' && <Badge variant="outline" className="self-start">{t('booking.online')}</Badge>}
           {a.notes && <p className="whitespace-pre-line text-muted-foreground">{a.notes}</p>}
           {a.work_order_id && (
             <Button asChild variant="outline" className="self-start">
@@ -387,3 +390,24 @@ function AppointmentReadOnly({ appointment: a }: { appointment: AppointmentWithD
   )
 }
 
+
+/** What the visitor typed on the website (car, email) — not part of the edit form. */
+function OnlineInfo({ appointment: a }: { appointment: AppointmentWithDetails }) {
+  const { t } = useTranslation()
+  if (a.source !== 'online' && !a.car_text && !a.contact_email) return null
+  return (
+    <div className="flex flex-wrap items-center gap-x-4 gap-y-1 rounded-md border border-dashed bg-background px-4 py-2 text-sm">
+      {a.source === 'online' && <Badge variant="outline">{t('booking.online')}</Badge>}
+      {a.car_text && (
+        <span>
+          <span className="text-muted-foreground">{t('booking.car')}:</span> {a.car_text}
+        </span>
+      )}
+      {a.contact_email && (
+        <a href={`mailto:${a.contact_email}`} className="hover:underline">
+          {a.contact_email}
+        </a>
+      )}
+    </div>
+  )
+}

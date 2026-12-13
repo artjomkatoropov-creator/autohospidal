@@ -39,7 +39,7 @@ export function AppointmentBlock({ appointment: a, colorClass, className, style,
       </p>
       {!compact && (
         <p className="truncate text-muted-foreground">
-          {[who, a.vehicle && formatPlate(a.vehicle.plate)].filter(Boolean).join(' · ')}
+          {[a.source === 'online' && '🌐', who, a.vehicle ? formatPlate(a.vehicle.plate) : a.car_text].filter(Boolean).join(' · ')}
         </p>
       )}
       {a.status !== 'scheduled' && (
