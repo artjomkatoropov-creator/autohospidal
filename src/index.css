@@ -1,10 +1,12 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
+@import "@fontsource-variable/rubik";
 
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
+    --font-sans: "Rubik Variable", ui-sans-serif, system-ui, sans-serif;
     --radius-sm: calc(var(--radius) * 0.6);
     --radius-md: calc(var(--radius) * 0.8);
     --radius-lg: var(--radius);
@@ -46,38 +48,41 @@
 }
 
 :root {
-    --radius: 0.625rem;
-    --background: oklch(1 0 0);
-    --foreground: oklch(0.145 0 0);
-    --card: oklch(1 0 0);
-    --card-foreground: oklch(0.145 0 0);
-    --popover: oklch(1 0 0);
-    --popover-foreground: oklch(0.145 0 0);
-    --primary: oklch(0.205 0 0);
-    --primary-foreground: oklch(0.985 0 0);
-    --secondary: oklch(0.97 0 0);
-    --secondary-foreground: oklch(0.205 0 0);
-    --muted: oklch(0.97 0 0);
-    --muted-foreground: oklch(0.556 0 0);
-    --accent: oklch(0.97 0 0);
-    --accent-foreground: oklch(0.205 0 0);
-    --destructive: oklch(0.577 0.245 27.325);
-    --border: oklch(0.922 0 0);
-    --input: oklch(0.922 0 0);
-    --ring: oklch(0.708 0 0);
-    --chart-1: oklch(0.87 0 0);
-    --chart-2: oklch(0.556 0 0);
-    --chart-3: oklch(0.439 0 0);
-    --chart-4: oklch(0.371 0 0);
-    --chart-5: oklch(0.269 0 0);
-    --sidebar: oklch(0.985 0 0);
-    --sidebar-foreground: oklch(0.145 0 0);
-    --sidebar-primary: oklch(0.205 0 0);
-    --sidebar-primary-foreground: oklch(0.985 0 0);
-    --sidebar-accent: oklch(0.97 0 0);
-    --sidebar-accent-foreground: oklch(0.205 0 0);
-    --sidebar-border: oklch(0.922 0 0);
-    --sidebar-ring: oklch(0.708 0 0);
+    /* Autohospidal brand (from autohospidal.ee): Rubik, ink #071C1F, red #C40408 */
+    --radius: 0.375rem;
+    --brand-red: #c40408;
+    --brand-ink: #071c1f;
+    --background: #ffffff;
+    --foreground: #071c1f;
+    --card: #ffffff;
+    --card-foreground: #071c1f;
+    --popover: #ffffff;
+    --popover-foreground: #071c1f;
+    --primary: #c40408;
+    --primary-foreground: #ffffff;
+    --secondary: #f2f6f7;
+    --secondary-foreground: #071c1f;
+    --muted: #f2f6f7;
+    --muted-foreground: #56676a;
+    --accent: #f2f6f7;
+    --accent-foreground: #071c1f;
+    --destructive: #b42318;
+    --border: #dde3e5;
+    --input: #cfd7da;
+    --ring: #c40408;
+    --chart-1: #c40408;
+    --chart-2: #071c1f;
+    --chart-3: #6d74a5;
+    --chart-4: #2f3967;
+    --chart-5: #9aa5a8;
+    --sidebar: #071c1f;
+    --sidebar-foreground: #e6ecee;
+    --sidebar-primary: #c40408;
+    --sidebar-primary-foreground: #ffffff;
+    --sidebar-accent: #12303a;
+    --sidebar-accent-foreground: #ffffff;
+    --sidebar-border: #12303a;
+    --sidebar-ring: #c40408;
 }
 
 .dark {

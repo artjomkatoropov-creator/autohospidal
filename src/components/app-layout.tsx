@@ -1,7 +1,8 @@
-import { HouseIcon, LogOutIcon, WrenchIcon, type LucideIcon } from 'lucide-react'
+import { ClockIcon, HouseIcon, LogOutIcon, PhoneIcon, WrenchIcon, type LucideIcon } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
-import { NavLink, Outlet } from 'react-router'
+import { Link, NavLink, Outlet } from 'react-router'
 
+import { BrandLogo } from '@/components/brand-logo'
 import { LanguageSwitcher } from '@/components/language-switcher'
 import { Button } from '@/components/ui/button'
 import { useSignOut } from '@/features/auth/use-auth-actions'
@@ -17,8 +18,8 @@ const NAV: NavItem[] = [
 ]
 
 /**
- * Main app shell. Desktop: header + left menu. Phone: header + bottom menu
- * (easy to reach with a thumb).
+ * Main app shell in Autohospidal style: white header with logo,
+ * dark side menu on desktop, bottom menu on phone.
  */
 export function AppLayout() {
   const { t } = useTranslation()
@@ -26,34 +27,52 @@ export function AppLayout() {
   const signOut = useSignOut()
 
   return (
-    <div className="min-h-svh bg-muted/40">
-      <header className="sticky top-0 z-20 flex items-center justify-between gap-2 border-b bg-background px-4 py-3">
-        <div className="min-w-0">
-          <p className="truncate font-semibold">{profile?.company?.name}</p>
-          <p className="truncate text-sm text-muted-foreground">
-            {profile?.full_name}
-            {profile && <> · {t(`roles.${profile.role as 'owner' | 'admin' | 'mechanic'}`)}</>}
-          </p>
+    <div className="min-h-svh bg-muted">
+      <header className="sticky top-0 z-30 border-b bg-background">
+        {/* Thin info bar like on autohospidal.ee */}
+        <div className="hidden bg-sidebar text-sidebar-foreground md:block">
+          <div className="flex justify-end gap-6 px-4 py-1 text-xs">
+            <span className="flex items-center gap-1.5">
+              <PhoneIcon className="size-3 text-primary" />
+              {t('brand.phone')}
+            </span>
+            <span className="flex items-center gap-1.5">
+              <ClockIcon className="size-3 text-primary" />
+              {t('brand.hours')}
+            </span>
+          </div>
         </div>
-        <div className="flex shrink-0 items-center gap-2">
-          <LanguageSwitcher />
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={() => signOut.mutate()}
-            disabled={signOut.isPending}
-            aria-label={t('nav.logout')}
-          >
-            <LogOutIcon />
-            <span className="hidden sm:inline">{t('nav.logout')}</span>
-          </Button>
+        <div className="flex items-center justify-between gap-3 px-4 py-2.5">
+          <Link to="/" className="shrink-0" aria-label={t('nav.home')}>
+            <BrandLogo className="h-7 md:h-8" />
+          </Link>
+          <div className="flex min-w-0 items-center gap-3">
+            <div className="hidden min-w-0 text-right sm:block">
+              <p className="truncate text-sm font-medium">{profile?.full_name}</p>
+              <p className="truncate text-xs text-muted-foreground">
+                {profile && t(`roles.${profile.role as 'owner' | 'admin' | 'mechanic'}`)}
+                {profile?.company && <> · {profile.company.name}</>}
+              </p>
+            </div>
+            <LanguageSwitcher />
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={() => signOut.mutate()}
+              disabled={signOut.isPending}
+              aria-label={t('nav.logout')}
+            >
+              <LogOutIcon />
+              <span className="hidden lg:inline">{t('nav.logout')}</span>
+            </Button>
+          </div>
         </div>
       </header>
 
-      <div className="mx-auto flex w-full max-w-6xl">
+      <div className="flex">
         <nav
           aria-label={t('nav.menu')}
-          className="sticky top-[65px] hidden h-[calc(100svh-65px)] w-56 shrink-0 flex-col gap-1 p-3 md:flex"
+          className="sticky top-[89px] hidden h-[calc(100svh-89px)] w-60 shrink-0 flex-col gap-1 bg-sidebar p-3 text-sidebar-foreground md:flex"
         >
           {NAV.map((item) => (
             <NavLink
@@ -62,8 +81,10 @@ export function AppLayout() {
               end={item.end}
               className={({ isActive }) =>
                 cn(
-                  'flex items-center gap-2 rounded-md px-3 py-2 text-sm font-medium',
-                  isActive ? 'bg-background shadow-sm' : 'text-muted-foreground hover:bg-background/60',
+                  'flex items-center gap-3 rounded-md border-l-4 px-3 py-2.5 text-sm font-medium transition-colors',
+                  isActive
+                    ? 'border-primary bg-sidebar-accent text-white'
+                    : 'border-transparent text-sidebar-foreground/75 hover:bg-sidebar-accent/60 hover:text-white',
                 )
               }
             >
@@ -73,14 +94,16 @@ export function AppLayout() {
           ))}
         </nav>
 
-        <main className="min-w-0 flex-1 p-4 pb-24 md:pb-4">
-          <Outlet />
+        <main className="min-w-0 flex-1 p-4 pb-24 md:p-6 md:pb-6">
+          <div className="mx-auto w-full max-w-5xl">
+            <Outlet />
+          </div>
         </main>
       </div>
 
       <nav
         aria-label={t('nav.menu')}
-        className="fixed inset-x-0 bottom-0 z-20 grid grid-cols-2 border-t bg-background pb-[env(safe-area-inset-bottom)] md:hidden"
+        className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-2 border-t bg-background pb-[env(safe-area-inset-bottom)] md:hidden"
       >
         {NAV.map((item) => (
           <NavLink
@@ -89,8 +112,8 @@ export function AppLayout() {
             end={item.end}
             className={({ isActive }) =>
               cn(
-                'flex flex-col items-center gap-1 py-2 text-xs font-medium',
-                isActive ? 'text-foreground' : 'text-muted-foreground',
+                'flex flex-col items-center gap-1 border-t-2 py-2 text-xs font-medium',
+                isActive ? 'border-primary text-primary' : 'border-transparent text-muted-foreground',
               )
             }
           >

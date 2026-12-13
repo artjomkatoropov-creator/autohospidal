@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
 
 import { ErrorState } from '@/components/error-state'
+import { PageHeader } from '@/components/page-header'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
@@ -44,23 +45,25 @@ export function CatalogPage() {
 
   return (
     <div className="flex flex-col gap-4">
-      <div className="flex flex-wrap items-end justify-between gap-3">
-        <div>
-          <h1 className="text-xl font-semibold">{t('catalog.title')}</h1>
-          <p className="text-sm text-muted-foreground">
+      <PageHeader
+        title={t('catalog.title')}
+        subtitle={
+          <>
             {t('catalog.subtitle')}
             {catalog.data && <> · {t('catalog.count', { count: total })}</>}
-          </p>
-        </div>
-        {isManager && (
-          <Button asChild>
-            <Link to="/catalog/new">
-              <PlusIcon />
-              {t('catalog.add')}
-            </Link>
-          </Button>
-        )}
-      </div>
+          </>
+        }
+        actions={
+          isManager && (
+            <Button asChild>
+              <Link to="/catalog/new">
+                <PlusIcon />
+                {t('catalog.add')}
+              </Link>
+            </Button>
+          )
+        }
+      />
 
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
         <div className="relative flex-1">
@@ -101,7 +104,7 @@ export function CatalogPage() {
           <section key={group.category} aria-labelledby={`cat-${group.category}`}>
             <h2
               id={`cat-${group.category}`}
-              className="mb-2 text-sm font-semibold tracking-wide text-muted-foreground uppercase"
+              className="mb-2 flex items-center gap-2 text-sm font-medium tracking-wide text-primary uppercase"
             >
               {t(`categories.${group.category as Category}`)}
             </h2>

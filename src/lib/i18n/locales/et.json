@@ -109,7 +109,12 @@
   },
   "dashboard": {
     "welcome": "Tere, {{name}}!",
-    "intro": "Siia tulevad peagi kliendid, töökäsud ja broneeringud."
+    "intro": "Siia tulevad peagi kliendid, töökäsud ja broneeringud.",
+    "openNow": "Töökoda on praegu avatud",
+    "closedNow": "Töökoda on praegu suletud",
+    "catalogTile": "Teenused ja hinnakiri",
+    "catalogTileHint": "{{count}} teenust, hinnad koos KM-ga",
+    "open": "Ava"
   },
   "config": {
     "title": "Rakendus pole seadistatud",
@@ -176,5 +181,13 @@
     "saved": "Salvestatud",
     "count_one": "{{count}} teenus",
     "count_other": "{{count}} teenust"
+  },
+  "brand": {
+    "tagline": "Autoremont ja hooldus Tartus",
+    "since": "Usaldusväärne partner alates 2009. aastast",
+    "address": "Aardla 25a, Tartu",
+    "phone": "7 310 321",
+    "hours": "E–R 9:00–18:00",
+    "workshop": "Töökoda"
   }
 }
