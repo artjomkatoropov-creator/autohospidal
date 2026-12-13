@@ -64,7 +64,8 @@ Autohospidal — CRM для автосервиса **Autohospidal OÜ** (Тар�
 - `work_order_items` — id, company_id, work_order_id, type (`service` | `part`), catalog_item_id, name, unit, quantity, unit_price_cents (с НДС), vat_rate, sort_order
 - `appointments` — id, company_id, customer_id или contact_name/contact_phone (новый звонящий), vehicle_id, assigned_to, service_id, title, starts_at, ends_at, status (`scheduled`|`arrived`|`no_show`|`cancelled`), work_order_id, notes; у одного мастера нет пересечений (exclusion constraint); `start_work_order_from_appointment()` превращает запись в заказ
 - `company_stats(from, to)` — статистика только для owner: выручка по выданным заказам (с НДС и без), число заказов, средний чек, поступившие деньги, работы/запчасти, по мастерам, топ услуг, долги.
-- `notifications` — id, company_id, customer_id, work_order_id, template, channel (`email`|`sms`), language, recipient (только email/телефон самого клиента — проверяет триггер), subject, body, status (`manual`|`queued`|`sent`|`failed`), error, sent_at; статус `sent`/`failed` ставит только Edge Function `send-notification` (service role). Настройка почты: `docs/email-setup.md`
+- `tire_sets` — id, company_id, customer_id, vehicle_id, season (`summer`|`winter_studded`|`winter_friction`|`all_season`), brand, size, quantity, with_rims, tread_mm, location (место хранения, одно место = один комплект), status (`stored`|`returned`), stored_at, returned_at, reminded_at, notes; смотрят и двигают все сотрудники, удаляют owner/admin
+- `notifications` — id, company_id, customer_id, work_order_id, template (`order_ready`|`tire_season`), channel (`email`|`sms`), language, recipient (только email/телефон самого клиента — проверяет триггер), subject, body, status (`manual`|`queued`|`sent`|`failed`), error, sent_at; статус `sent`/`failed` ставит только Edge Function `send-notification` (service role). Настройка почты: `docs/email-setup.md`
 
 Правила схемы:
 - Первичные ключи `uuid default gen_random_uuid()`, поля `created_at` и `updated_at` везде.
@@ -156,4 +157,4 @@ supabase/
 7. ✅ Календарь записей (Пн–Пт 9–18, по мастерам).
 8. ✅ Уведомление «машина готова» (автоотправка писем после подключения Resend, см. `docs/email-setup.md`).
 9. ✅ Статистика и долги.
-10. Шинный отель. 11. Аренда и подменный авто. 12. Эвакуатор. 13. Онлайн-запись для сайта.
+10. ✅ Шинный отель. 11. Аренда и подменный авто. 12. Эвакуатор. 13. Онлайн-запись для сайта.

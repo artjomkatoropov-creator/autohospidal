@@ -75,3 +75,49 @@ export function readyMessage(lang: MessageLanguage, channel: Channel, d: ReadyMe
     .join('\n')
   return { subject: tx.subject(d), body }
 }
+
+export type TireSeasonData = {
+  customerName: string
+  plate: string | null
+  kind: 'autumn' | 'spring'
+  companyName: string
+  companyPhone: string | null
+}
+
+const TIRE_TEXT = {
+  et: {
+    subject: (d: TireSeasonData) => `Rehvivahetuse aeg – ${d.companyName}`,
+    autumn: 'Talverehvid ootavad Teid meie rehvihotellis.',
+    spring: 'Suverehvid ootavad Teid meie rehvihotellis.',
+    car: (car: string) => `Auto: ${car}.`,
+    book: (phone: string | null) => (phone ? `Broneerige vahetusaeg: ${phone}.` : 'Broneerige vahetusaeg.'),
+    hello: (name: string) => `Tere, ${name}!`,
+  },
+  ru: {
+    subject: (d: TireSeasonData) => `Пора менять шины – ${d.companyName}`,
+    autumn: 'Ваши зимние шины ждут вас в нашем шинном отеле.',
+    spring: 'Ваши летние шины ждут вас в нашем шинном отеле.',
+    car: (car: string) => `Автомобиль: ${car}.`,
+    book: (phone: string | null) => (phone ? `Запишитесь на смену шин: ${phone}.` : 'Запишитесь на смену шин.'),
+    hello: (name: string) => `Здравствуйте, ${name}!`,
+  },
+  en: {
+    subject: (d: TireSeasonData) => `Time to change tyres – ${d.companyName}`,
+    autumn: 'Your winter tyres are waiting in our tyre hotel.',
+    spring: 'Your summer tyres are waiting in our tyre hotel.',
+    car: (car: string) => `Car: ${car}.`,
+    book: (phone: string | null) => (phone ? `Book a tyre change: ${phone}.` : 'Book a tyre change.'),
+    hello: (name: string) => `Hello ${name},`,
+  },
+} as const
+
+export function tireSeasonMessage(lang: MessageLanguage, channel: Channel, d: TireSeasonData) {
+  const tx = TIRE_TEXT[lang]
+  const car = d.plate ? tx.car(formatPlate(d.plate)) : null
+  const lines = [tx.hello(d.customerName), tx[d.kind], car, tx.book(d.companyPhone), d.companyName].filter(
+    (l): l is string => l !== null,
+  )
+  return channel === 'sms'
+    ? { subject: null, body: lines.join(' ') }
+    : { subject: tx.subject(d), body: [lines[0], '', ...lines.slice(1, -1), '', d.companyName].join('\n') }
+}

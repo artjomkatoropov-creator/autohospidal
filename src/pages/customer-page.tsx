@@ -2,6 +2,7 @@ import {
   Building2Icon,
   CalendarDaysIcon,
   CarIcon,
+  CircleDotIcon,
   ClipboardListIcon,
   MailIcon,
   PencilIcon,
@@ -23,6 +24,8 @@ import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { useCustomerAppointments } from '@/features/appointments/use-appointments'
+import { SeasonBadge } from '@/features/tires/season-badge'
+import { useCustomerTireSets } from '@/features/tires/use-tires'
 import { useIsManager } from '@/features/company/use-role'
 import type { CustomerKind, CustomerLanguage } from '@/features/customers/constants'
 import { useCustomer, useDeleteCustomer } from '@/features/customers/use-customers'
@@ -195,6 +198,7 @@ export function CustomerPage() {
       </section>
 
       <UpcomingAppointments customerId={c.id} />
+      <CustomerTires customerId={c.id} />
       <OrderHistory customerId={c.id} />
 
       {isManager && (
@@ -279,6 +283,44 @@ function UpcomingAppointments({ customerId }: { customerId: string }) {
           )
         })}
       </Card>
+    </section>
+  )
+}
+
+function CustomerTires({ customerId }: { customerId: string }) {
+  const { t } = useTranslation()
+  const sets = useCustomerTireSets(customerId)
+  return (
+    <section className="flex flex-col gap-2">
+      <div className="flex items-center justify-between gap-2">
+        <h2 className="flex items-center gap-2 text-sm font-medium tracking-wide text-primary uppercase">
+          <CircleDotIcon className="size-4" />
+          {t('tires.customerTitle')}
+        </h2>
+        <Button asChild variant="outline" size="sm">
+          <Link to={`/tires/new?customer=${customerId}`}>
+            <PlusIcon />
+            {t('tires.add')}
+          </Link>
+        </Button>
+      </div>
+      {sets.data && sets.data.length > 0 && (
+        <Card className="gap-0 divide-y py-0">
+          {sets.data.map((s) => (
+            <Link key={s.id} to={`/tires/${s.id}`} className="flex flex-wrap items-center gap-x-3 gap-y-1 px-4 py-3 text-sm hover:bg-muted/50">
+              {s.status === 'stored' ? (
+                <span className="rounded bg-sidebar px-2 py-0.5 font-mono font-medium text-white">{s.location}</span>
+              ) : (
+                <span className="text-xs text-muted-foreground">{t('tires.statuses.returned')}</span>
+              )}
+              <SeasonBadge season={s.season} />
+              <span className="text-muted-foreground">
+                {[s.size, s.brand, `${s.quantity} ${t('tires.pcs')}`, s.with_rims && t('tires.withRims')].filter(Boolean).join(' · ')}
+              </span>
+            </Link>
+          ))}
+        </Card>
+      )}
     </section>
   )
 }

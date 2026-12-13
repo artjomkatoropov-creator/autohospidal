@@ -125,7 +125,8 @@
     "orders": "Töökäsud",
     "calendar": "Kalender",
     "stats": "Statistika",
-    "debts": "Võlad"
+    "debts": "Võlad",
+    "tires": "Rehvihotell"
   },
   "dashboard": {
     "welcome": "Tere, {{name}}!",
@@ -151,7 +152,10 @@
     "debtsTileHint_other": "{{count}} tasumata tööd",
     "debtsTileNone": "Kõik on tasutud",
     "statsTile": "Statistika",
-    "statsTileHint": "Käive, keskmine arve, meistrid"
+    "statsTileHint": "Käive, keskmine arve, meistrid",
+    "tiresTile": "Rehvihotell",
+    "tiresTileHint_one": "{{count}} komplekt hoiul",
+    "tiresTileHint_other": "{{count}} komplekti hoiul"
   },
   "config": {
     "title": "Rakendus pole seadistatud",
@@ -545,5 +549,75 @@
     "noData": "Selles perioodis andmeid pole",
     "ordersCount_one": "{{count}} töö",
     "ordersCount_other": "{{count}} tööd"
+  },
+  "tires": {
+    "title": "Rehvihotell",
+    "subtitle": "Kelle rehvid, mis kohas ja millal vahetada",
+    "add": "Võta hoiule",
+    "newTitle": "Rehvid hoiule",
+    "editTitle": "Rehvikomplekt",
+    "store": "Võta hoiule",
+    "tabs": {
+      "stored": "Hoiul",
+      "reminders": "Vahetusaeg",
+      "returned": "Tagastatud"
+    },
+    "statuses": {
+      "stored": "Hoiul",
+      "returned": "Tagastatud"
+    },
+    "seasons": {
+      "summer": "Suverehvid",
+      "winter_studded": "Naastrehvid",
+      "winter_friction": "Lamellrehvid",
+      "all_season": "Lamellid/universaal"
+    },
+    "fields": {
+      "season": "Rehvid",
+      "location": "Hoiukoht",
+      "size": "Mõõt",
+      "brand": "Mark",
+      "quantity": "Kogus",
+      "tread": "Mustri sügavus, mm",
+      "withRims": "Koos velgedega",
+      "notes": "Märkused",
+      "notesPlaceholder": "nt üks rehv vigastatud, poldid kotis",
+      "storedAt": "Hoiule võetud"
+    },
+    "searchPlaceholder": "Otsi nime, numbri, hoiukoha või mõõdu järgi…",
+    "notFound": "Ei leitud midagi",
+    "emptyStored": "Hoiul pole veel ühtegi komplekti.",
+    "emptyReturned": "Tagastatud komplekte pole.",
+    "pcs": "tk",
+    "withRims": "velgedel",
+    "storedOn": "Hoiule võetud {{date}}",
+    "returnedOn": "Tagastatud {{date}}",
+    "needCustomer": "Vali klient",
+    "needLocation": "Sisesta hoiukoht",
+    "quantityRange": "Kogus 1–8",
+    "treadRange": "Mustri sügavus 0–20 mm",
+    "placeTaken": "See hoiukoht on juba kasutusel. Vali teine koht.",
+    "feeHint": "Hoiustamine {{price}} hooaeg (hinnakirja järgi). Lisa see töökäsule.",
+    "returnToCustomer": "Tagasta kliendile",
+    "returnTitle": "Tagastada rehvid kliendile?",
+    "returnDescription": "Koht {{location}} vabaneb.",
+    "returnConfirm": "Tagasta",
+    "storeAgain": "Võta uuesti hoiule",
+    "printLabel": "Prindi silt",
+    "delete": "Kustuta komplekt",
+    "deleteTitle": "Kustutada komplekt?",
+    "deleteDescription": "Komplekt ja selle ajalugu kustutatakse jäädavalt.",
+    "book": "Broneeri aeg",
+    "swapTitle": "Rehvivahetus",
+    "reminders": {
+      "autumn_one": "Talverehvid on hoiul veel {{count}} kliendil. Tuleta meelde ja broneeri vahetus.",
+      "autumn_other": "Talverehvid on hoiul veel {{count}} kliendil. Tuleta meelde ja broneeri vahetus.",
+      "spring_one": "Suverehvid on hoiul veel {{count}} kliendil. Tuleta meelde ja broneeri vahetus.",
+      "spring_other": "Suverehvid on hoiul veel {{count}} kliendil. Tuleta meelde ja broneeri vahetus.",
+      "none": "Kõik on sel hooajal oma rehvid kätte saanud.",
+      "done": "Meelde tuletatud {{date}}",
+      "markDone": "Märgi meelde tuletatuks"
+    },
+    "customerTitle": "Rehvihotell"
   }
 }
