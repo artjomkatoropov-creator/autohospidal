@@ -1,4 +1,4 @@
-import { ClipboardListIcon, ClockIcon, HouseIcon, LogOutIcon, PhoneIcon, UsersIcon, WrenchIcon, type LucideIcon } from 'lucide-react'
+import { CalendarDaysIcon, ClipboardListIcon, ClockIcon, HouseIcon, LogOutIcon, PhoneIcon, UsersIcon, WrenchIcon, type LucideIcon } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { Link, NavLink, Outlet } from 'react-router'
 
@@ -14,6 +14,7 @@ type NavItem = { to: string; label: TranslationKey; icon: LucideIcon; end?: bool
 
 const NAV: NavItem[] = [
   { to: '/', label: 'nav.home', icon: HouseIcon, end: true },
+  { to: '/calendar', label: 'nav.calendar', icon: CalendarDaysIcon },
   { to: '/orders', label: 'nav.orders', icon: ClipboardListIcon },
   { to: '/customers', label: 'nav.customers', icon: UsersIcon },
   { to: '/catalog', label: 'nav.catalog', icon: WrenchIcon },
@@ -105,7 +106,7 @@ export function AppLayout() {
 
       <nav
         aria-label={t('nav.menu')}
-        className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-4 border-t bg-background pb-[env(safe-area-inset-bottom)] md:hidden"
+        className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-5 border-t bg-background pb-[env(safe-area-inset-bottom)] md:hidden"
       >
         {NAV.map((item) => (
           <NavLink
@@ -114,7 +115,7 @@ export function AppLayout() {
             end={item.end}
             className={({ isActive }) =>
               cn(
-                'flex flex-col items-center gap-1 border-t-2 py-2 text-xs font-medium',
+                'flex min-w-0 flex-col items-center gap-1 border-t-2 py-2 text-[11px] font-medium',
                 isActive ? 'border-primary text-primary' : 'border-transparent text-muted-foreground',
               )
             }

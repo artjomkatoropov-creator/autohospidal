@@ -1,5 +1,6 @@
 import {
   Building2Icon,
+  CalendarDaysIcon,
   CarIcon,
   ClipboardListIcon,
   MailIcon,
@@ -21,6 +22,7 @@ import { LicensePlate } from '@/components/license-plate'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
+import { useCustomerAppointments } from '@/features/appointments/use-appointments'
 import { useIsManager } from '@/features/company/use-role'
 import type { CustomerKind, CustomerLanguage } from '@/features/customers/constants'
 import { useCustomer, useDeleteCustomer } from '@/features/customers/use-customers'
@@ -29,6 +31,7 @@ import { OrderStatusBadge } from '@/features/orders/order-status-badge'
 import { useCustomerOrders } from '@/features/orders/use-orders'
 import { errorToKey } from '@/lib/errors'
 import { formatDate, formatMoney } from '@/lib/format'
+import { formatIsoDate, toTallinn } from '@/lib/tallinn-time'
 
 export function CustomerPage() {
   const { id } = useParams()
@@ -191,6 +194,7 @@ export function CustomerPage() {
         )}
       </section>
 
+      <UpcomingAppointments customerId={c.id} />
       <OrderHistory customerId={c.id} />
 
       {isManager && (
@@ -247,6 +251,34 @@ function OrderHistory({ customerId }: { customerId: string }) {
           ))}
         </Card>
       )}
+    </section>
+  )
+}
+
+function UpcomingAppointments({ customerId }: { customerId: string }) {
+  const { t } = useTranslation()
+  const appointments = useCustomerAppointments(customerId)
+  if (!appointments.data?.length) return null
+  return (
+    <section className="flex flex-col gap-2">
+      <h2 className="flex items-center gap-2 text-sm font-medium tracking-wide text-primary uppercase">
+        <CalendarDaysIcon className="size-4" />
+        {t('calendar.upcoming')}
+      </h2>
+      <Card className="gap-0 divide-y py-0">
+        {appointments.data.map((a) => {
+          const start = toTallinn(a.starts_at)
+          return (
+            <Link key={a.id} to={`/calendar/${a.id}`} className="flex flex-wrap items-center gap-x-3 px-4 py-3 text-sm hover:bg-muted/50">
+              <span className="font-medium">
+                {formatIsoDate(start.date)} {start.time}
+              </span>
+              <span>{a.title}</span>
+              {a.assignee && <span className="text-muted-foreground">{a.assignee.full_name}</span>}
+            </Link>
+          )
+        })}
+      </Card>
     </section>
   )
 }

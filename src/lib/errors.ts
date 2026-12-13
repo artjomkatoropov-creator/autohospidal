@@ -28,6 +28,7 @@ export function errorToKey(error: unknown): TranslationKey {
   if (isPostgrestError(error)) {
     if (error.code === '42501') return 'errors.forbidden' // RLS / privileges
     if (error.code === '23505') return 'errors.duplicate' // unique value already exists
+    if (error.code === '23P01') return 'errors.timeConflict' // overlapping booking
     return 'errors.generic'
   }
   if (error instanceof Error && error.message === 'forbidden') return 'errors.forbidden'

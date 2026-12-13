@@ -14,6 +14,110 @@ export type Database = {
   }
   public: {
     Tables: {
+      appointments: {
+        Row: {
+          assigned_to: string | null
+          company_id: string
+          contact_name: string | null
+          contact_phone: string | null
+          created_at: string
+          created_by: string | null
+          customer_id: string | null
+          ends_at: string
+          id: string
+          notes: string | null
+          service_id: string | null
+          starts_at: string
+          status: string
+          title: string | null
+          updated_at: string
+          vehicle_id: string | null
+          work_order_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          assigned_to?: string | null
+          company_id: string
+          contact_name?: string | null
+          contact_phone?: string | null
+          created_at?: string
+          created_by?: string | null
+          customer_id?: string | null
+          ends_at: string
+          id?: string
+          notes?: string | null
+          service_id?: string | null
+          starts_at: string
+          status?: string
+          title?: string | null
+          updated_at?: string
+          vehicle_id?: string | null
+          work_order_id?: string | null
+        }
+        Update: {
+          assigned_to?: string | null
+          company_id?: string
+          contact_name?: string | null
+          contact_phone?: string | null
+          created_at?: string
+          created_by?: string | null
+          customer_id?: string | null
+          ends_at?: string
+          id?: string
+          notes?: string | null
+          service_id?: string | null
+          starts_at?: string
+          status?: string
+          title?: string | null
+          updated_at?: string
+          vehicle_id?: string | null
+          work_order_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "appointments_assigned_to_company_id_fkey"
+            columns: ["assigned_to", "company_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id", "company_id"]
+          },
+          {
+            foreignKeyName: "appointments_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "appointments_customer_id_company_id_fkey"
+            columns: ["customer_id", "company_id"]
+            isOneToOne: false
+            referencedRelation: "customers"
+            referencedColumns: ["id", "company_id"]
+          },
+          {
+            foreignKeyName: "appointments_service_id_fkey"
+            columns: ["service_id"]
+            isOneToOne: false
+            referencedRelation: "service_catalog"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "appointments_vehicle_id_company_id_fkey"
+            columns: ["vehicle_id", "company_id"]
+            isOneToOne: false
+            referencedRelation: "vehicles"
+            referencedColumns: ["id", "company_id"]
+          },
+          {
+            foreignKeyName: "appointments_work_order_id_company_id_fkey"
+            columns: ["work_order_id", "company_id"]
+            isOneToOne: false
+            referencedRelation: "work_orders"
+            referencedColumns: ["id", "company_id"]
+          },
+        ]
+      }
       companies: {
         Row: {
           address: string | null
@@ -472,6 +576,10 @@ export type Database = {
       current_company_id: { Args: Record<PropertyKey, never>; Returns: string }
       current_user_role: { Args: Record<PropertyKey, never>; Returns: string }
       is_manager: { Args: Record<PropertyKey, never>; Returns: boolean }
+      start_work_order_from_appointment: {
+        Args: { p_appointment_id: string }
+        Returns: string
+      }
       work_orders_recalculate: {
         Args: { p_order_id: string }
         Returns: undefined

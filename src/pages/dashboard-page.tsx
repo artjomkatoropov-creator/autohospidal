@@ -1,16 +1,19 @@
-import { ArrowRightIcon, ClipboardListIcon, ClockIcon, MapPinIcon, PhoneIcon, UsersIcon, WrenchIcon, type LucideIcon } from 'lucide-react'
+import { ArrowRightIcon, CalendarDaysIcon, ClipboardListIcon, ClockIcon, MapPinIcon, PhoneIcon, UsersIcon, WrenchIcon, type LucideIcon } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
 
 import building from '@/assets/brand/building.jpg'
 import heroAlignment from '@/assets/brand/hero-alignment.jpg'
 import { Card } from '@/components/ui/card'
+import { AppointmentBlock } from '@/features/appointments/appointment-block'
+import { useAppointments } from '@/features/appointments/use-appointments'
 import { useCatalog } from '@/features/catalog/use-catalog'
 import { useCurrentProfile } from '@/features/company/use-current-profile'
 import { PlateSearch } from '@/features/customers/plate-search'
 import { useOrderCounts } from '@/features/orders/use-orders'
 import { isWorkshopOpen } from '@/lib/business-hours'
 import { formatDate } from '@/lib/format'
+import { addDays, todayInTallinn } from '@/lib/tallinn-time'
 
 export function DashboardPage() {
   const { t } = useTranslation()
@@ -47,6 +50,8 @@ export function DashboardPage() {
       <Card className="p-4 md:p-5">
         <PlateSearch />
       </Card>
+
+      <TodayCard />
 
       <div className="grid gap-4 md:grid-cols-2">
         <NavTile
@@ -109,5 +114,33 @@ function NavTile({ to, icon: Icon, title, hint }: { to: string; icon: LucideIcon
         </div>
       </Card>
     </Link>
+  )
+}
+
+function TodayCard() {
+  const { t } = useTranslation()
+  const today = todayInTallinn()
+  const appointments = useAppointments(today, addDays(today, 1))
+  const active = (appointments.data ?? []).filter((a) => a.status === 'scheduled' || a.status === 'arrived')
+  return (
+    <Card className="gap-3 p-4 md:p-5">
+      <div className="flex items-center justify-between gap-2">
+        <h2 className="flex items-center gap-2 text-sm font-medium tracking-wide text-primary uppercase">
+          <CalendarDaysIcon className="size-4" />
+          {t('dashboard.todayTitle')}
+        </h2>
+        <Link to="/calendar" className="text-sm text-muted-foreground hover:text-foreground">
+          {t('dashboard.openCalendar')} →
+        </Link>
+      </div>
+      {appointments.data && active.length === 0 && (
+        <p className="text-sm text-muted-foreground">{t('dashboard.todayEmpty')}</p>
+      )}
+      <div className="grid gap-2 sm:grid-cols-2">
+        {active.slice(0, 6).map((a) => (
+          <AppointmentBlock key={a.id} appointment={a} colorClass="border-l-primary bg-background" className="py-2 text-sm" />
+        ))}
+      </div>
+    </Card>
   )
 }
