@@ -10,6 +10,10 @@ import { DashboardPage } from '@/pages/dashboard-page'
 import { ForgotPasswordPage } from '@/pages/forgot-password-page'
 import { LoginPage } from '@/pages/login-page'
 import { OnboardingPage } from '@/pages/onboarding-page'
+import { OrderNewPage } from '@/pages/order-new-page'
+import { OrderPage } from '@/pages/order-page'
+import { OrderPrintPage } from '@/pages/order-print-page'
+import { OrdersPage } from '@/pages/orders-page'
 import { ResetPasswordPage } from '@/pages/reset-password-page'
 import { SignupPage } from '@/pages/signup-page'
 import { VehicleFormPage } from '@/pages/vehicle-form-page'
@@ -38,10 +42,15 @@ export const router = createBrowserRouter([
       {
         element: <RequireCompany withCompany />,
         children: [
+          // Printed form: no menu around it
+          { path: '/orders/:id/print', element: <OrderPrintPage /> },
           {
             element: <AppLayout />,
             children: [
               { index: true, path: '/', element: <DashboardPage /> },
+              { path: '/orders', element: <OrdersPage /> },
+              { path: '/orders/new', element: <OrderNewPage /> },
+              { path: '/orders/:id', element: <OrderPage /> },
               { path: '/customers', element: <CustomersPage /> },
               { path: '/customers/new', element: <CustomerFormPage /> },
               { path: '/customers/:id', element: <CustomerPage /> },

@@ -127,3 +127,8 @@
     @apply bg-background text-foreground;
     }
 }
+/* Printed forms (work order): A4 with normal margins */
+@page {
+  size: A4;
+  margin: 12mm;
+}
