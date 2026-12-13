@@ -35,6 +35,7 @@ import { useIsManager } from '@/features/company/use-role'
 import { NEXT_STATUS, ORDER_STATUSES, type ItemType, type OrderStatus } from '@/features/orders/constants'
 import { commonVatRate, formatOrderNumber, formatQuantity, lineGrossCents } from '@/features/orders/format'
 import { ItemEditor } from '@/features/orders/item-editor'
+import { NotifyCard } from '@/features/notifications/notify-card'
 import { OrderStatusBadge } from '@/features/orders/order-status-badge'
 import { OrderTotals } from '@/features/orders/order-totals'
 import {
@@ -96,6 +97,7 @@ function OrderView({ order }: { order: OrderWithDetails }) {
       </div>
 
       <StatusControl orderId={order.id} status={status} />
+      <NotifyCard order={order} open={status === 'ready'} />
 
       <Card className="gap-3 py-4">
         <CardContent className="flex flex-col gap-3 px-4 text-sm sm:flex-row sm:gap-8">

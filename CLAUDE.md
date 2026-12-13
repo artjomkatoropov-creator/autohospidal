@@ -63,7 +63,7 @@ Autohospidal — CRM для автосервиса **Autohospidal OÜ** (Тар�
 - `work_orders` — id, company_id, number_year + number (2026-0001, ставит триггер), customer_id, vehicle_id (оба обнуляются при удалении клиента по GDPR), vehicle_label (марка/модель без номера), assigned_to, status, status_changed_at, delivered_at, mileage_km, complaint, notes, return_old_parts, total_net_cents / total_vat_cents / total_gross_cents (считает база из строк), created_by
 - `work_order_items` — id, company_id, work_order_id, type (`service` | `part`), catalog_item_id, name, unit, quantity, unit_price_cents (с НДС), vat_rate, sort_order
 - `appointments` — id, company_id, customer_id или contact_name/contact_phone (новый звонящий), vehicle_id, assigned_to, service_id, title, starts_at, ends_at, status (`scheduled`|`arrived`|`no_show`|`cancelled`), work_order_id, notes; у одного мастера нет пересечений (exclusion constraint); `start_work_order_from_appointment()` превращает запись в заказ
-- `notifications` — id, company_id, customer_id, work_order_id, channel, status, sent_at
+- `notifications` — id, company_id, customer_id, work_order_id, template, channel (`email`|`sms`), language, recipient (только email/телефон самого клиента — проверяет триггер), subject, body, status (`manual`|`queued`|`sent`|`failed`), error, sent_at; статус `sent`/`failed` ставит только Edge Function `send-notification` (service role). Настройка почты: `docs/email-setup.md`
 
 Правила схемы:
 - Первичные ключи `uuid default gen_random_uuid()`, поля `created_at` и `updated_at` везде.
@@ -153,6 +153,6 @@ supabase/
 5. ✅ `customers` и `vehicles` (поиск по госномеру).
 6. ✅ `work_orders` и `work_order_items` (НДС 24%, условия на бланке, печать).
 7. ✅ Календарь записей (Пн–Пт 9–18, по мастерам).
-8. Уведомление «машина готова».
+8. ✅ Уведомление «машина готова» (автоотправка писем после подключения Resend, см. `docs/email-setup.md`).
 9. Статистика и долги.
 10. Шинный отель. 11. Аренда и подменный авто. 12. Эвакуатор. 13. Онлайн-запись для сайта.
