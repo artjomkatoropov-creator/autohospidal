@@ -449,5 +449,38 @@
     "deleteDescription": "Broneering kustutatakse jäädavalt.",
     "readOnly": "Broneeringuid teeb omanik või administraator.",
     "upcoming": "Tulevased broneeringud"
+  },
+  "notify": {
+    "title": "Teavita klienti",
+    "subtitle": "Auto on valmis – anna kliendile teada.",
+    "channel": "Kanal",
+    "email": "E-kiri",
+    "sms": "SMS",
+    "to": "Saaja",
+    "message": "Sõnum",
+    "subject": "Teema",
+    "send": "Saada e-kiri",
+    "openMail": "Ava e-posti programm",
+    "openSms": "Ava SMS",
+    "call": "Helista",
+    "noContact": "Kliendil pole e-posti ega telefoni. Lisa need kliendi kaardile.",
+    "addContact": "Muuda klienti",
+    "languageHint": "Sõnum on kliendi keeles: {{language}}",
+    "sent": "E-kiri saadetud.",
+    "manualLogged": "Märgitud saadetuks. Lõpeta saatmine avanenud programmis.",
+    "notConfigured": "Automaatne e-kirjade saatmine pole veel seadistatud. Saada oma e-posti programmist – nupp all.",
+    "failed": "Saatmine ebaõnnestus. Proovi uuesti või saada oma e-posti programmist.",
+    "history": "Teavitused",
+    "statuses": {
+      "manual": "Saadetud käsitsi",
+      "queued": "Saatmisel",
+      "sent": "Saadetud",
+      "failed": "Ebaõnnestus"
+    },
+    "languages": {
+      "et": "eesti",
+      "ru": "vene",
+      "en": "inglise"
+    }
   }
 }

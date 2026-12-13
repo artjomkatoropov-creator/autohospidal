@@ -212,6 +212,86 @@ export type Database = {
           },
         ]
       }
+      notifications: {
+        Row: {
+          body: string
+          channel: string
+          company_id: string
+          created_at: string
+          created_by: string | null
+          customer_id: string
+          error: string | null
+          id: string
+          language: string
+          recipient: string
+          sent_at: string | null
+          status: string
+          subject: string | null
+          template: string
+          updated_at: string
+          work_order_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          body: string
+          channel: string
+          company_id: string
+          created_at?: string
+          created_by?: string | null
+          customer_id: string
+          error?: string | null
+          id?: string
+          language?: string
+          recipient: string
+          sent_at?: string | null
+          status: string
+          subject?: string | null
+          template?: string
+          updated_at?: string
+          work_order_id?: string | null
+        }
+        Update: {
+          body?: string
+          channel?: string
+          company_id?: string
+          created_at?: string
+          created_by?: string | null
+          customer_id?: string
+          error?: string | null
+          id?: string
+          language?: string
+          recipient?: string
+          sent_at?: string | null
+          status?: string
+          subject?: string | null
+          template?: string
+          updated_at?: string
+          work_order_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "notifications_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "notifications_customer_id_company_id_fkey"
+            columns: ["customer_id", "company_id"]
+            isOneToOne: false
+            referencedRelation: "customers"
+            referencedColumns: ["id", "company_id"]
+          },
+          {
+            foreignKeyName: "notifications_work_order_id_company_id_fkey"
+            columns: ["work_order_id", "company_id"]
+            isOneToOne: false
+            referencedRelation: "work_orders"
+            referencedColumns: ["id", "company_id"]
+          },
+        ]
+      }
       profiles: {
         Row: {
           company_id: string
