@@ -1,0 +1,20 @@
+{
+  "app": {
+    "name": "Autohospidal",
+    "tagline": "CRM для небольших автосервисов"
+  },
+  "language": {
+    "label": "Язык",
+    "et": "Eesti",
+    "ru": "Русский"
+  },
+  "home": {
+    "setupTitle": "Настройка проекта",
+    "setupDescription": "Если вы видите эту страницу, React, Tailwind, shadcn/ui и переводы работают.",
+    "formatTitle": "Пример форматирования",
+    "today": "Сегодня",
+    "sampleAmount": "Пример суммы",
+    "searchPlaceholder": "Поиск клиента или госномера…",
+    "primaryButton": "Новый заказ-наряд"
+  }
+}

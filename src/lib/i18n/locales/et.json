@@ -1,0 +1,20 @@
+{
+  "app": {
+    "name": "Autohospidal",
+    "tagline": "CRM väikestele autoteenindustele"
+  },
+  "language": {
+    "label": "Keel",
+    "et": "Eesti",
+    "ru": "Русский"
+  },
+  "home": {
+    "setupTitle": "Projekti seadistus",
+    "setupDescription": "Kui näed seda lehte, töötavad React, Tailwind, shadcn/ui ja tõlked.",
+    "formatTitle": "Vormingu näide",
+    "today": "Täna",
+    "sampleAmount": "Näidissumma",
+    "searchPlaceholder": "Otsi klienti või numbrimärki…",
+    "primaryButton": "Uus töökäsk"
+  }
+}

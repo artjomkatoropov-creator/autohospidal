@@ -1,0 +1,139 @@
+# Autohospidal — CRM для автосервисов
+
+## О проекте
+Autohospidal — мультиарендная (multi-tenant) CRM для небольших автосервисов в Эстонии.
+Цель: рабочий продукт для портфолио, который можно предлагать десяткам сервисов без переделки.
+Это отдельный эксперимент по сравнению Claude Code и Lovable. Существующие проекты не трогаем.
+
+Владелец: один разработчик (не программист по образованию), работает с помощью AI. Поэтому:
+- объясняй решения коротко и простым языком;
+- делай небольшие шаги, после каждого шага проверяемый результат;
+- перед крупными изменениями (схема БД, структура папок, новые зависимости) сначала предложи план и дождись подтверждения.
+
+## Стек
+- Frontend: React + Vite + TypeScript + Tailwind CSS
+- UI-компоненты: shadcn/ui
+- Backend/БД/Auth: Supabase (Postgres, Auth, RLS, Edge Functions)
+- Запросы к данным: TanStack Query
+- Формы и валидация: React Hook Form + Zod
+- Код: GitHub, ветка `main` защищена, работа через feature-ветки
+- Платежи (позже): Stripe. Автоматизация (позже): Make
+
+## Язык
+- Интерфейс: эстонский и русский (i18n с первого дня, строки не хардкодим), позже английский.
+- Валюта EUR, даты в формате DD.MM.YYYY, часовой пояс Europe/Tallinn.
+- Код, имена таблиц и переменных, коммиты: английский.
+
+## Роли
+- `owner` — владелец сервиса: всё, включая сотрудников и статистику выручки
+- `admin` — администратор: клиенты, заказы, записи, каталог услуг
+- `mechanic` — мастер: видит и ведёт только назначенные ему заказы, без финансовой статистики
+
+## MVP (первая версия)
+1. Авторизация, создание компании, приглашение сотрудников
+2. Клиенты и автомобили (марка, модель, год, VIN, госномер, пробег)
+3. Заказ-наряды со статусами: `accepted` → `in_progress` → `waiting_parts` → `ready` → `delivered`
+4. Услуги и запчасти в заказе, автоматический подсчёт суммы (с НДС и без)
+5. Записи на обслуживание (календарь по мастерам или постам)
+6. Каталог услуг компании
+7. Статистика: выручка за период, число заказов, средний чек
+8. Уведомление клиенту «машина готова» (email, SMS позже)
+9. Адаптивный интерфейс, mobile-first (мастера работают с телефона)
+
+Не делаем в MVP: склад, интеграции с поставщиками, бухгалтерия, личный кабинет клиента, платежи онлайн.
+
+## База данных (Supabase / Postgres)
+Все таблицы бизнес-данных содержат `company_id uuid not null` и включённый RLS.
+
+- `companies` — id, name, reg_code, vat_number, phone, email, address
+- `profiles` — id (= auth.users.id), company_id, full_name, role, phone
+- `customers` — id, company_id, name, phone, email, notes
+- `vehicles` — id, company_id, customer_id, make, model, year, vin, plate, mileage
+- `service_catalog` — id, company_id, name, default_price, duration_min, is_active
+- `work_orders` — id, company_id, number, customer_id, vehicle_id, assigned_to, status, description, total_net, total_vat, total_gross, created_at, delivered_at
+- `work_order_items` — id, company_id, work_order_id, type (`service` | `part`), name, quantity, unit_price, vat_rate
+- `appointments` — id, company_id, customer_id, vehicle_id, assigned_to, starts_at, ends_at, status, notes
+- `notifications` — id, company_id, customer_id, work_order_id, channel, status, sent_at
+
+Правила схемы:
+- Первичные ключи `uuid default gen_random_uuid()`, поля `created_at` и `updated_at` везде.
+- Деньги храним в центах (`integer`), не во float.
+- Все изменения схемы только через миграции в `supabase/migrations/`, руками в панели не правим.
+
+### Шаблон RLS
+```sql
+-- Вспомогательные функции
+create or replace function public.current_company_id()
+returns uuid language sql stable security definer set search_path = public as $$
+  select company_id from public.profiles where id = auth.uid()
+$$;
+
+create or replace function public.current_role()
+returns text language sql stable security definer set search_path = public as $$
+  select role from public.profiles where id = auth.uid()
+$$;
+
+-- Пример политики
+alter table public.customers enable row level security;
+
+create policy "customers_select_own_company" on public.customers
+  for select using (company_id = public.current_company_id());
+
+create policy "customers_write_admin" on public.customers
+  for all using (
+    company_id = public.current_company_id()
+    and public.current_role() in ('owner','admin')
+  ) with check (company_id = public.current_company_id());
+```
+Для каждой новой таблицы: включить RLS, написать политики, добавить тест, что пользователь компании A не видит данные компании B.
+
+## Безопасность (обязательные правила)
+- Никаких секретов в коде и в Git. Ключи только в `.env` (в `.gitignore`) и в переменных окружения хостинга. Всегда держим актуальный `.env.example` без значений.
+- `service_role` ключ Supabase никогда не попадает во фронтенд. Во фронтенде только `anon` ключ.
+- RLS включён на каждой таблице, без исключений. Таблица без политик считается незавершённой.
+- Валидируем весь ввод (Zod на клиенте, ограничения и проверки в БД).
+- Персональные данные клиентов (имя, телефон, email, госномер) защищены по GDPR: минимум данных, возможность удалить клиента, не логируем персональные данные.
+- Отдельные проекты Supabase для `dev` и `prod`.
+- Перед релизом: проверка RLS, зависимостей (`npm audit`), прав ролей, бэкапов.
+
+## Структура проекта
+```
+src/
+  components/     # переиспользуемые UI-компоненты
+  features/       # customers, vehicles, orders, appointments, stats, staff
+  lib/            # supabase client, утилиты, i18n
+  pages/
+  routes/
+supabase/
+  migrations/
+  seed.sql        # демо-данные Autohospidal
+```
+
+## Правила кода
+- TypeScript strict, без `any` без причины.
+- Типы БД генерируем из Supabase (`supabase gen types`), не пишем руками.
+- Компоненты небольшие, логика данных в хуках внутри `features/*`.
+- Повторно используемое выносим в `components/` — это база для будущих проектов агентства.
+- Обработка ошибок и состояния загрузки на каждом экране.
+- Коммиты небольшие, формат `feat:`, `fix:`, `chore:`, `docs:`.
+
+## Порядок работы
+1. План шага (что, какие файлы, какие риски) → подтверждение.
+2. Реализация.
+3. Проверка: сборка, типы, ручной тест, при изменении БД — проверка RLS.
+4. Коммит и короткое резюме: что сделано, что проверено, что дальше.
+
+## Журнал сравнения с Lovable
+После каждого этапа дописывай в `docs/comparison.md`:
+- затраченное время и число итераций (правок до рабочего результата);
+- расход токенов или стоимость подписки;
+- замечания по качеству кода, удобству правок, безопасности;
+- что получилось лучше или хуже, чем в Lovable.
+
+## Первые шаги (порядок)
+1. Инициализировать проект Vite + React + TS + Tailwind + shadcn/ui, подключить i18n.
+2. Подключить Supabase, создать миграции: `companies`, `profiles`, RLS и вспомогательные функции.
+3. Авторизация и онбординг (создание компании при регистрации).
+4. `customers` и `vehicles` с интерфейсом.
+5. `work_orders` и `work_order_items`.
+6. Остальные модули MVP по списку выше.
