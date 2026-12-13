@@ -59,7 +59,7 @@ Autohospidal — CRM для автосервиса **Autohospidal OÜ** (Тар�
 - `profiles` — id (= auth.users.id), company_id, full_name, role, phone
 - `customers` — id, company_id, name, phone, email, notes
 - `vehicles` — id, company_id, customer_id, make, model, year, vin, plate, mileage
-- `service_catalog` — id, company_id, name, default_price, duration_min, is_active
+- `service_catalog` — id, company_id, name, name_ru, description, description_ru, category, unit (`piece`|`hour`|`set`|`day`|`km`), price_cents (с НДС), vat_rate, price_is_from, min_charge_cents, duration_min, is_active, sort_order
 - `work_orders` — id, company_id, number, customer_id, vehicle_id, assigned_to, status, description, total_net, total_vat, total_gross, created_at, delivered_at
 - `work_order_items` — id, company_id, work_order_id, type (`service` | `part`), name, quantity, unit_price, vat_rate
 - `appointments` — id, company_id, customer_id, vehicle_id, assigned_to, starts_at, ends_at, status, notes

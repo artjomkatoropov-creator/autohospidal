@@ -25,5 +25,20 @@ export function errorToKey(error: unknown): TranslationKey {
     return 'errors.generic'
   }
   if (error instanceof TypeError) return 'errors.network' // fetch failed
+  if (isPostgrestError(error)) {
+    if (error.code === '42501') return 'errors.forbidden' // RLS / privileges
+    return 'errors.generic'
+  }
+  if (error instanceof Error && error.message === 'forbidden') return 'errors.forbidden'
   return 'errors.generic'
+}
+
+function isPostgrestError(error: unknown): error is { code: string; message: string } {
+  return (
+    typeof error === 'object' &&
+    error !== null &&
+    'code' in error &&
+    typeof (error as { code: unknown }).code === 'string' &&
+    'details' in error
+  )
 }

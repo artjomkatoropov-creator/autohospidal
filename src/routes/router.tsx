@@ -1,6 +1,8 @@
 import { createBrowserRouter, Navigate } from 'react-router'
 
 import { AppLayout } from '@/components/app-layout'
+import { CatalogItemPage } from '@/pages/catalog-item-page'
+import { CatalogPage } from '@/pages/catalog-page'
 import { DashboardPage } from '@/pages/dashboard-page'
 import { ForgotPasswordPage } from '@/pages/forgot-password-page'
 import { LoginPage } from '@/pages/login-page'
@@ -34,7 +36,12 @@ export const router = createBrowserRouter([
         children: [
           {
             element: <AppLayout />,
-            children: [{ index: true, path: '/', element: <DashboardPage /> }],
+            children: [
+              { index: true, path: '/', element: <DashboardPage /> },
+              { path: '/catalog', element: <CatalogPage /> },
+              { path: '/catalog/new', element: <CatalogItemPage /> },
+              { path: '/catalog/:id', element: <CatalogItemPage /> },
+            ],
           },
         ],
       },

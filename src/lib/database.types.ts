@@ -90,6 +90,75 @@ export type Database = {
           },
         ]
       }
+      service_catalog: {
+        Row: {
+          category: string
+          company_id: string
+          created_at: string
+          description: string | null
+          description_ru: string | null
+          duration_min: number | null
+          id: string
+          is_active: boolean
+          min_charge_cents: number | null
+          name: string
+          name_ru: string | null
+          price_cents: number
+          price_is_from: boolean
+          sort_order: number
+          unit: string
+          updated_at: string
+          vat_rate: number
+        }
+        ComputedFields: never
+        Insert: {
+          category?: string
+          company_id: string
+          created_at?: string
+          description?: string | null
+          description_ru?: string | null
+          duration_min?: number | null
+          id?: string
+          is_active?: boolean
+          min_charge_cents?: number | null
+          name: string
+          name_ru?: string | null
+          price_cents: number
+          price_is_from?: boolean
+          sort_order?: number
+          unit?: string
+          updated_at?: string
+          vat_rate?: number
+        }
+        Update: {
+          category?: string
+          company_id?: string
+          created_at?: string
+          description?: string | null
+          description_ru?: string | null
+          duration_min?: number | null
+          id?: string
+          is_active?: boolean
+          min_charge_cents?: number | null
+          name?: string
+          name_ru?: string | null
+          price_cents?: number
+          price_is_from?: boolean
+          sort_order?: number
+          unit?: string
+          updated_at?: string
+          vat_rate?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "service_catalog_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
     }
     Views: {
       [_ in never]: never
