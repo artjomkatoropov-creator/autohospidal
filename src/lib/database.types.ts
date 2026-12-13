@@ -541,11 +541,16 @@ export type Database = {
           created_by: string | null
           customer_id: string | null
           delivered_at: string | null
+          due_date: string | null
           id: string
           mileage_km: number | null
           notes: string | null
           number: number
           number_year: number
+          paid_at: string | null
+          payment_method: string | null
+          payment_note: string | null
+          reminded_at: string | null
           return_old_parts: boolean
           status: string
           status_changed_at: string
@@ -565,11 +570,16 @@ export type Database = {
           created_by?: string | null
           customer_id?: string | null
           delivered_at?: string | null
+          due_date?: string | null
           id?: string
           mileage_km?: number | null
           notes?: string | null
           number?: number
           number_year?: number
+          paid_at?: string | null
+          payment_method?: string | null
+          payment_note?: string | null
+          reminded_at?: string | null
           return_old_parts?: boolean
           status?: string
           status_changed_at?: string
@@ -588,11 +598,16 @@ export type Database = {
           created_by?: string | null
           customer_id?: string | null
           delivered_at?: string | null
+          due_date?: string | null
           id?: string
           mileage_km?: number | null
           notes?: string | null
           number?: number
           number_year?: number
+          paid_at?: string | null
+          payment_method?: string | null
+          payment_note?: string | null
+          reminded_at?: string | null
           return_old_parts?: boolean
           status?: string
           status_changed_at?: string
@@ -641,6 +656,7 @@ export type Database = {
     Functions: {
       can_edit_work_order: { Args: { p_order_id: string }; Returns: boolean }
       can_view_work_order: { Args: { p_order_id: string }; Returns: boolean }
+      company_stats: { Args: { p_from: string; p_to: string }; Returns: Json }
       create_company: {
         Args: {
           p_address?: string

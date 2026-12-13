@@ -60,9 +60,10 @@ Autohospidal — CRM для автосервиса **Autohospidal OÜ** (Тар�
 - `customers` — id, company_id, kind (`person`|`company`), name, reg_code, phone, email, language (`et`|`ru`|`en`), marketing_consent, consent_at, notes
 - `vehicles` — id, company_id, customer_id, plate (нормализован: «123ABC», уникален в компании), make, model, year, vin, mileage_km, notes
 - `service_catalog` — id, company_id, name, name_ru, description, description_ru, category, unit (`piece`|`hour`|`set`|`day`|`km`), price_cents (с НДС), vat_rate, price_is_from, min_charge_cents, duration_min, is_active, sort_order
-- `work_orders` — id, company_id, number_year + number (2026-0001, ставит триггер), customer_id, vehicle_id (оба обнуляются при удалении клиента по GDPR), vehicle_label (марка/модель без номера), assigned_to, status, status_changed_at, delivered_at, mileage_km, complaint, notes, return_old_parts, total_net_cents / total_vat_cents / total_gross_cents (считает база из строк), created_by
+- `work_orders` — id, company_id, number_year + number (2026-0001, ставит триггер), customer_id, vehicle_id (оба обнуляются при удалении клиента по GDPR), vehicle_label (марка/модель без номера), assigned_to, status, status_changed_at, delivered_at, mileage_km, complaint, notes, return_old_parts, total_net_cents / total_vat_cents / total_gross_cents (считает база из строк), paid_at + payment_method (`cash`|`card`|`transfer`), due_date (день выдачи, для фирм +14 дней), reminded_at, payment_note (оплату меняют только owner/admin), created_by
 - `work_order_items` — id, company_id, work_order_id, type (`service` | `part`), catalog_item_id, name, unit, quantity, unit_price_cents (с НДС), vat_rate, sort_order
 - `appointments` — id, company_id, customer_id или contact_name/contact_phone (новый звонящий), vehicle_id, assigned_to, service_id, title, starts_at, ends_at, status (`scheduled`|`arrived`|`no_show`|`cancelled`), work_order_id, notes; у одного мастера нет пересечений (exclusion constraint); `start_work_order_from_appointment()` превращает запись в заказ
+- `company_stats(from, to)` — статистика только для owner: выручка по выданным заказам (с НДС и без), число заказов, средний чек, поступившие деньги, работы/запчасти, по мастерам, топ услуг, долги.
 - `notifications` — id, company_id, customer_id, work_order_id, template, channel (`email`|`sms`), language, recipient (только email/телефон самого клиента — проверяет триггер), subject, body, status (`manual`|`queued`|`sent`|`failed`), error, sent_at; статус `sent`/`failed` ставит только Edge Function `send-notification` (service role). Настройка почты: `docs/email-setup.md`
 
 Правила схемы:
@@ -154,5 +155,5 @@ supabase/
 6. ✅ `work_orders` и `work_order_items` (НДС 24%, условия на бланке, печать).
 7. ✅ Календарь записей (Пн–Пт 9–18, по мастерам).
 8. ✅ Уведомление «машина готова» (автоотправка писем после подключения Resend, см. `docs/email-setup.md`).
-9. Статистика и долги.
+9. ✅ Статистика и долги.
 10. Шинный отель. 11. Аренда и подменный авто. 12. Эвакуатор. 13. Онлайн-запись для сайта.

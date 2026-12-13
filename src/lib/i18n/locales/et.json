@@ -123,7 +123,9 @@
     "menu": "Menüü",
     "customers": "Kliendid",
     "orders": "Töökäsud",
-    "calendar": "Kalender"
+    "calendar": "Kalender",
+    "stats": "Statistika",
+    "debts": "Võlad"
   },
   "dashboard": {
     "welcome": "Tere, {{name}}!",
@@ -143,7 +145,13 @@
     "ordersTileHint_other": "{{count}} autot töös",
     "todayTitle": "Täna töökojas",
     "todayEmpty": "Täna broneeringuid pole",
-    "openCalendar": "Ava kalender"
+    "openCalendar": "Ava kalender",
+    "debtsTile": "Võlad",
+    "debtsTileHint_one": "{{count}} tasumata töö",
+    "debtsTileHint_other": "{{count}} tasumata tööd",
+    "debtsTileNone": "Kõik on tasutud",
+    "statsTile": "Statistika",
+    "statsTileHint": "Käive, keskmine arve, meistrid"
   },
   "config": {
     "title": "Rakendus pole seadistatud",
@@ -482,5 +490,60 @@
       "ru": "vene",
       "en": "inglise"
     }
+  },
+  "finance": {
+    "paid": "Tasutud",
+    "unpaid": "Tasumata",
+    "markPaid": "Tasutud:",
+    "undoPayment": "Tühista makse",
+    "dueDate": "Maksetähtaeg",
+    "overdueSince": "Tähtaeg möödas ({{date}})",
+    "methods": {
+      "cash": "Sularaha",
+      "card": "Kaart",
+      "transfer": "Ülekanne"
+    },
+    "debtsTitle": "Võlad",
+    "debtsSubtitle": "Väljastatud, kuid tasumata tööd. Näha ainult töötajatele.",
+    "unpaidTotal_one": "Tasumata: {{count}} töö",
+    "unpaidTotal_other": "Tasumata: {{count}} tööd",
+    "overdueTotal_one": "Tähtaeg möödas: {{count}}",
+    "overdueTotal_other": "Tähtaeg möödas: {{count}}",
+    "noDebts": "Võlgu pole – kõik on tasutud.",
+    "daysOverdue_one": "{{count}} päev üle tähtaja",
+    "daysOverdue_other": "{{count}} päeva üle tähtaja",
+    "dueOn": "Tähtaeg {{date}}",
+    "lastReminder": "Viimati meelde tuletatud {{date}}",
+    "note": "Märge",
+    "notePlaceholder": "nt lubas reedel maksta",
+    "logReminder": "Meelde tuletatud",
+    "statsTitle": "Statistika",
+    "statsSubtitle": "Käive, tööd ja keskmine arve",
+    "presets": {
+      "thisMonth": "See kuu",
+      "lastMonth": "Eelmine kuu",
+      "last30": "30 päeva",
+      "thisYear": "See aasta"
+    },
+    "from": "Alates",
+    "to": "Kuni",
+    "invalidPeriod": "Vali õige periood (kuni 1 aasta).",
+    "basis": "käive väljastatud tööde järgi, hinnad koos KM-ga",
+    "revenue": "Käive",
+    "netVat": "ilma KM-ta {{net}} · KM {{vat}}",
+    "ordersDone": "Väljastatud töid",
+    "avgCheck": "Keskmine arve",
+    "received": "Laekunud raha",
+    "openOrders": "Pooleli töid praegu",
+    "debtNow_one": "Võlad praegu ({{count}})",
+    "debtNow_other": "Võlad praegu ({{count}})",
+    "split": "Tööd ja varuosad",
+    "byMechanic": "Meistrite kaupa",
+    "topServices": "Populaarsemad teenused",
+    "byDay": "Käive päevade kaupa",
+    "byMonth": "Käive kuude kaupa",
+    "noData": "Selles perioodis andmeid pole",
+    "ordersCount_one": "{{count}} töö",
+    "ordersCount_other": "{{count}} tööd"
   }
 }
