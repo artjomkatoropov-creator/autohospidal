@@ -61,7 +61,8 @@
     "loadFailed": "Andmete laadimine ebaõnnestus",
     "forbidden": "Sul pole selleks õigusi",
     "notFound": "Ei leitud",
-    "duplicate": "Selline kirje on juba olemas"
+    "duplicate": "Selline kirje on juba olemas",
+    "timeConflict": "Meister on sel ajal juba hõivatud. Vali teine aeg või meister."
   },
   "auth": {
     "login": {
@@ -121,7 +122,8 @@
     "catalog": "Teenused",
     "menu": "Menüü",
     "customers": "Kliendid",
-    "orders": "Töökäsud"
+    "orders": "Töökäsud",
+    "calendar": "Kalender"
   },
   "dashboard": {
     "welcome": "Tere, {{name}}!",
@@ -138,7 +140,10 @@
     "customersTileHint": "Otsi nime, telefoni või numbrimärgi järgi",
     "ordersTile": "Töökäsud",
     "ordersTileHint_one": "{{count}} auto töös",
-    "ordersTileHint_other": "{{count}} autot töös"
+    "ordersTileHint_other": "{{count}} autot töös",
+    "todayTitle": "Täna töökojas",
+    "todayEmpty": "Täna broneeringuid pole",
+    "openCalendar": "Ava kalender"
   },
   "config": {
     "title": "Rakendus pole seadistatud",
@@ -382,5 +387,67 @@
         "Tasumine auto kättesaamisel sularahas või pangakaardiga."
       ]
     }
+  },
+  "calendar": {
+    "title": "Kalender",
+    "subtitle": "Broneeringud meistrite kaupa",
+    "add": "Broneeri aeg",
+    "newTitle": "Uus broneering",
+    "editTitle": "Broneering",
+    "today": "Täna",
+    "prevWeek": "Eelmine nädal",
+    "nextWeek": "Järgmine nädal",
+    "prevDay": "Eelmine päev",
+    "nextDay": "Järgmine päev",
+    "allMechanics": "Kõik meistrid",
+    "unassigned": "Määramata",
+    "empty": "Sel päeval broneeringuid pole",
+    "week": "Nädal {{from}} – {{to}}",
+    "weekdays": [
+      "E",
+      "T",
+      "K",
+      "N",
+      "R",
+      "L",
+      "P"
+    ],
+    "statuses": {
+      "scheduled": "Broneeritud",
+      "arrived": "Klient saabus",
+      "no_show": "Ei tulnud",
+      "cancelled": "Tühistatud"
+    },
+    "fields": {
+      "customer": "Klient",
+      "orContact": "…või uus helistaja",
+      "contactName": "Nimi",
+      "contactPhone": "Telefon",
+      "vehicle": "Auto",
+      "noVehicle": "Auto pole valitud",
+      "service": "Teenus hinnakirjast",
+      "noService": "— vali teenus —",
+      "title": "Mis tööd",
+      "titlePlaceholder": "nt diagnostika, rehvivahetus",
+      "mechanic": "Meister",
+      "date": "Kuupäev",
+      "time": "Algus",
+      "duration": "Kestus",
+      "notes": "Märkmed"
+    },
+    "minutes": "{{count}} min",
+    "hours": "{{count}} h",
+    "outsideHours": "Väljaspool lahtiolekuaega (E–R 9:00–18:00).",
+    "needCustomer": "Vali klient või sisesta helistaja nimi",
+    "arrived": "Klient saabus → loo töökäsk",
+    "noShow": "Ei tulnud",
+    "cancel": "Tühista broneering",
+    "reopen": "Taasta broneering",
+    "openOrder": "Ava töökäsk",
+    "delete": "Kustuta broneering",
+    "deleteTitle": "Kustutada broneering?",
+    "deleteDescription": "Broneering kustutatakse jäädavalt.",
+    "readOnly": "Broneeringuid teeb omanik või administraator.",
+    "upcoming": "Tulevased broneeringud"
   }
 }
