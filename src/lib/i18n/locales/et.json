@@ -20,7 +20,9 @@
     "delete": "Kustuta",
     "add": "Lisa",
     "call": "Helista",
-    "write": "Kirjuta"
+    "write": "Kirjuta",
+    "print": "Prindi",
+    "close": "Sulge"
   },
   "fields": {
     "email": "E-post",
@@ -45,7 +47,8 @@
     "plate": "Ainult tähed ja numbrid, kuni 12 märki",
     "year": "Aasta vahemikus 1900 kuni järgmine aasta",
     "vin": "VIN on 17 märki, ilma tähtedeta I, O, Q",
-    "mileage": "Läbisõit kilomeetrites, ainult numbrid"
+    "mileage": "Läbisõit kilomeetrites, ainult numbrid",
+    "quantity": "Sisesta kogus, nt 1 või 1,5"
   },
   "errors": {
     "invalidCredentials": "Vale e-post või parool",
@@ -117,7 +120,8 @@
     "home": "Avaleht",
     "catalog": "Teenused",
     "menu": "Menüü",
-    "customers": "Kliendid"
+    "customers": "Kliendid",
+    "orders": "Töökäsud"
   },
   "dashboard": {
     "welcome": "Tere, {{name}}!",
@@ -131,7 +135,10 @@
     "plateSearchPlaceholder": "nt 123 ABC",
     "plateSearchButton": "Otsi",
     "customersTile": "Kliendid ja autod",
-    "customersTileHint": "Otsi nime, telefoni või numbrimärgi järgi"
+    "customersTileHint": "Otsi nime, telefoni või numbrimärgi järgi",
+    "ordersTile": "Töökäsud",
+    "ordersTileHint_one": "{{count}} auto töös",
+    "ordersTileHint_other": "{{count}} autot töös"
   },
   "config": {
     "title": "Rakendus pole seadistatud",
@@ -251,7 +258,8 @@
     "deleteTitle": "Kustutada klient?",
     "deleteDescription": "Klient ja tema autod kustutatakse jäädavalt (GDPR õigus olla unustatud). Seda ei saa tagasi võtta.",
     "deleteConfirm": "Jah, kustuta",
-    "noContacts": "Kontakte pole lisatud"
+    "noContacts": "Kontakte pole lisatud",
+    "newOrder": "Uus töökäsk"
   },
   "vehicles": {
     "newTitle": "Uus auto",
@@ -272,5 +280,107 @@
     "deleteTitle": "Kustutada auto?",
     "deleteDescription": "Auto andmed kustutatakse jäädavalt.",
     "owner": "Omanik"
+  },
+  "orders": {
+    "title": "Töökäsud",
+    "subtitle": "Autod töökojas ja tehtud tööd",
+    "add": "Uus töökäsk",
+    "newTitle": "Uus töökäsk",
+    "tabs": {
+      "active": "Kõik avatud"
+    },
+    "statuses": {
+      "accepted": "Vastu võetud",
+      "in_progress": "Töös",
+      "waiting_parts": "Ootab varuosi",
+      "ready": "Valmis",
+      "delivered": "Väljastatud"
+    },
+    "nextAction": {
+      "in_progress": "Alusta tööd",
+      "ready": "Märgi valmis",
+      "delivered": "Väljasta kliendile"
+    },
+    "changeStatus": "Muuda staatust",
+    "empty": "Siin töökäske pole",
+    "mechanicHint": "Näed ainult sulle määratud töökäske.",
+    "pickCustomer": "Vali klient",
+    "searchCustomer": "Otsi klienti nime, telefoni või numbrimärgi järgi…",
+    "changeCustomer": "Vaheta",
+    "newCustomer": "Uus klient",
+    "fields": {
+      "customer": "Klient",
+      "vehicle": "Auto",
+      "noVehicle": "Ilma autota",
+      "assignedTo": "Meister",
+      "unassigned": "Määramata",
+      "mileage": "Läbisõit vastuvõtul, km",
+      "complaint": "Kliendi kaebus / töö kirjeldus",
+      "complaintPlaceholder": "nt kolin eest paremalt, hooldus",
+      "notes": "Meistri märkmed",
+      "returnOldParts": "Klient soovib vahetatud detailid tagasi"
+    },
+    "details": "Andmed",
+    "customerDeleted": "Klient kustutatud (GDPR)",
+    "created": "Vastu võetud {{date}}",
+    "deliveredAt": "Väljastatud {{date}}",
+    "items": "Tööd ja varuosad",
+    "noItems": "Ridu veel pole. Lisa teenus hinnakirjast või varuosa.",
+    "addService": "Lisa teenus",
+    "addPart": "Lisa varuosa",
+    "itemTypes": {
+      "service": "Teenus",
+      "part": "Varuosa"
+    },
+    "itemFields": {
+      "catalog": "Teenus hinnakirjast",
+      "catalogSearch": "Otsi hinnakirjast…",
+      "name": "Nimetus",
+      "quantity": "Kogus",
+      "unit": "Ühik",
+      "unitPrice": "Ühiku hind koos KM-ga, €",
+      "vatRate": "KM %"
+    },
+    "lineTotal": "Rea summa: {{amount}}",
+    "locked": "Väljastatud töökäsku ei saa muuta. Ridade muutmiseks vaheta staatust.",
+    "totals": {
+      "net": "Summa ilma KM-ta",
+      "vat": "Käibemaks",
+      "vatRate": "KM {{rate}}%",
+      "gross": "Kokku"
+    },
+    "delete": "Kustuta töökäsk",
+    "deleteTitle": "Kustutada töökäsk?",
+    "deleteDescription": "Töökäsk ja selle read kustutatakse. Kustutada saab ainult vastu võetud töökäsku.",
+    "history": "Töökäskude ajalugu",
+    "noHistory": "Töökäske veel pole",
+    "print": {
+      "title": "Töökäsk",
+      "customer": "Klient",
+      "vehicle": "Sõiduk",
+      "plate": "Reg. nr",
+      "vin": "VIN",
+      "mileage": "Läbisõit",
+      "complaint": "Kliendi pöördumine",
+      "date": "Kuupäev",
+      "master": "Meister",
+      "no": "Nr",
+      "item": "Töö / varuosa",
+      "qty": "Kogus",
+      "price": "Hind",
+      "sum": "Summa",
+      "regCode": "Registrikood",
+      "vatNumber": "KMKR",
+      "oldPartsYes": "Vahetatud detailid antakse kliendile tagasi.",
+      "oldPartsNo": "Vahetatud detailid utiliseeritakse töökojas.",
+      "signMaster": "Töö üle andnud",
+      "signCustomer": "Kliendi allkiri",
+      "pricesNote": "Hinnad sisaldavad käibemaksu.",
+      "terms": [
+        "Auto ja võtmete jätmine töökotta tähendab nõusolekut töökäsus kirjeldatud tööde tegemiseks.",
+        "Lisatööd, mis ei ole töökäsus kirjas, tehakse ainult kliendi nõusolekul.",
+        "Tasumine auto kättesaamisel sularahas või pangakaardiga."
+      ]
+    }
   }
 }

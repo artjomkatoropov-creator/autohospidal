@@ -60,8 +60,8 @@ Autohospidal — CRM для автосервиса **Autohospidal OÜ** (Тар�
 - `customers` — id, company_id, kind (`person`|`company`), name, reg_code, phone, email, language (`et`|`ru`|`en`), marketing_consent, consent_at, notes
 - `vehicles` — id, company_id, customer_id, plate (нормализован: «123ABC», уникален в компании), make, model, year, vin, mileage_km, notes
 - `service_catalog` — id, company_id, name, name_ru, description, description_ru, category, unit (`piece`|`hour`|`set`|`day`|`km`), price_cents (с НДС), vat_rate, price_is_from, min_charge_cents, duration_min, is_active, sort_order
-- `work_orders` — id, company_id, number, customer_id, vehicle_id, assigned_to, status, description, total_net, total_vat, total_gross, created_at, delivered_at
-- `work_order_items` — id, company_id, work_order_id, type (`service` | `part`), name, quantity, unit_price, vat_rate
+- `work_orders` — id, company_id, number_year + number (2026-0001, ставит триггер), customer_id, vehicle_id (оба обнуляются при удалении клиента по GDPR), vehicle_label (марка/модель без номера), assigned_to, status, status_changed_at, delivered_at, mileage_km, complaint, notes, return_old_parts, total_net_cents / total_vat_cents / total_gross_cents (считает база из строк), created_by
+- `work_order_items` — id, company_id, work_order_id, type (`service` | `part`), catalog_item_id, name, unit, quantity, unit_price_cents (с НДС), vat_rate, sort_order
 - `appointments` — id, company_id, customer_id, vehicle_id, assigned_to, starts_at, ends_at, status, notes
 - `notifications` — id, company_id, customer_id, work_order_id, channel, status, sent_at
 
@@ -151,7 +151,7 @@ supabase/
 3. ✅ Авторизация и онбординг (создание компании при регистрации).
 4. ✅ Каталог услуг с прайсом Autohospidal + демо-данные компании.
 5. ✅ `customers` и `vehicles` (поиск по госномеру).
-6. `work_orders` и `work_order_items` (НДС 24%, условия на бланке, печать).
+6. ✅ `work_orders` и `work_order_items` (НДС 24%, условия на бланке, печать).
 7. Календарь записей (Пн–Пт 9–18, по мастерам).
 8. Уведомление «машина готова».
 9. Статистика и долги.

@@ -1,4 +1,4 @@
-import { ArrowRightIcon, ClockIcon, MapPinIcon, PhoneIcon, UsersIcon, WrenchIcon, type LucideIcon } from 'lucide-react'
+import { ArrowRightIcon, ClipboardListIcon, ClockIcon, MapPinIcon, PhoneIcon, UsersIcon, WrenchIcon, type LucideIcon } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
 
@@ -8,6 +8,7 @@ import { Card } from '@/components/ui/card'
 import { useCatalog } from '@/features/catalog/use-catalog'
 import { useCurrentProfile } from '@/features/company/use-current-profile'
 import { PlateSearch } from '@/features/customers/plate-search'
+import { useOrderCounts } from '@/features/orders/use-orders'
 import { isWorkshopOpen } from '@/lib/business-hours'
 import { formatDate } from '@/lib/format'
 
@@ -15,6 +16,7 @@ export function DashboardPage() {
   const { t } = useTranslation()
   const { data: profile } = useCurrentProfile()
   const catalog = useCatalog()
+  const orderCounts = useOrderCounts()
   const open = isWorkshopOpen()
   const serviceCount = catalog.data?.filter((i) => i.is_active).length
 
@@ -48,6 +50,12 @@ export function DashboardPage() {
 
       <div className="grid gap-4 md:grid-cols-2">
         <NavTile
+          to="/orders"
+          icon={ClipboardListIcon}
+          title={t('dashboard.ordersTile')}
+          hint={orderCounts.data ? t('dashboard.ordersTileHint', { count: orderCounts.data.active ?? 0 }) : undefined}
+        />
+        <NavTile
           to="/customers"
           icon={UsersIcon}
           title={t('dashboard.customersTile')}
@@ -60,7 +68,7 @@ export function DashboardPage() {
           hint={serviceCount === undefined ? undefined : t('dashboard.catalogTileHint', { count: serviceCount })}
         />
 
-        <Card className="flex-row gap-0 overflow-hidden p-0 md:col-span-2">
+        <Card className="flex-row gap-0 overflow-hidden p-0">
           <img src={building} alt="" className="w-28 shrink-0 object-cover sm:w-36" />
           <div className="flex flex-col justify-center gap-2 p-4 text-sm">
             <p className="text-lg font-medium">{profile?.company?.name ?? t('brand.workshop')}</p>

@@ -1,6 +1,7 @@
 import {
   Building2Icon,
   CarIcon,
+  ClipboardListIcon,
   MailIcon,
   PencilIcon,
   PhoneIcon,
@@ -23,8 +24,11 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { useIsManager } from '@/features/company/use-role'
 import type { CustomerKind, CustomerLanguage } from '@/features/customers/constants'
 import { useCustomer, useDeleteCustomer } from '@/features/customers/use-customers'
+import { formatOrderNumber } from '@/features/orders/format'
+import { OrderStatusBadge } from '@/features/orders/order-status-badge'
+import { useCustomerOrders } from '@/features/orders/use-orders'
 import { errorToKey } from '@/lib/errors'
-import { formatDate } from '@/lib/format'
+import { formatDate, formatMoney } from '@/lib/format'
 
 export function CustomerPage() {
   const { id } = useParams()
@@ -59,12 +63,20 @@ export function CustomerPage() {
           </div>
         </div>
         {isManager && (
-          <Button asChild variant="outline">
-            <Link to={`/customers/${c.id}/edit`}>
-              <PencilIcon />
-              {t('common.edit')}
-            </Link>
-          </Button>
+          <div className="flex gap-2">
+            <Button asChild>
+              <Link to={`/orders/new?customer=${c.id}`}>
+                <ClipboardListIcon />
+                {t('customers.newOrder')}
+              </Link>
+            </Button>
+            <Button asChild variant="outline">
+              <Link to={`/customers/${c.id}/edit`}>
+                <PencilIcon />
+                {t('common.edit')}
+              </Link>
+            </Button>
+          </div>
         )}
       </div>
 
@@ -179,6 +191,8 @@ export function CustomerPage() {
         )}
       </section>
 
+      <OrderHistory customerId={c.id} />
+
       {isManager && (
         <div className="flex flex-col gap-2 border-t pt-4">
           {remove.error && <FormAlert variant="error" messageKey={errorToKey(remove.error)} />}
@@ -197,5 +211,42 @@ export function CustomerPage() {
         </div>
       )}
     </div>
+  )
+}
+
+function OrderHistory({ customerId }: { customerId: string }) {
+  const { t, i18n } = useTranslation()
+  const orders = useCustomerOrders(customerId)
+  if (!orders.data) return null
+  return (
+    <section className="flex flex-col gap-2">
+      <h2 className="flex items-center gap-2 text-sm font-medium tracking-wide text-primary uppercase">
+        <ClipboardListIcon className="size-4" />
+        {t('orders.history')}
+      </h2>
+      {orders.data.length === 0 ? (
+        <p className="rounded-md border border-dashed p-6 text-center text-sm text-muted-foreground">
+          {t('orders.noHistory')}
+        </p>
+      ) : (
+        <Card className="gap-0 divide-y py-0">
+          {orders.data.map((o) => (
+            <Link
+              key={o.id}
+              to={`/orders/${o.id}`}
+              className="flex flex-wrap items-center gap-x-3 gap-y-1 px-4 py-3 text-sm hover:bg-muted/50"
+            >
+              <span className="font-mono font-medium">{formatOrderNumber(o.number_year, o.number)}</span>
+              <span className="text-muted-foreground">{formatDate(o.created_at)}</span>
+              <OrderStatusBadge status={o.status} />
+              <span className="truncate text-muted-foreground">{o.vehicle_label}</span>
+              <span className="ml-auto font-semibold whitespace-nowrap">
+                {formatMoney(o.total_gross_cents, i18n.language)}
+              </span>
+            </Link>
+          ))}
+        </Card>
+      )}
+    </section>
   )
 }

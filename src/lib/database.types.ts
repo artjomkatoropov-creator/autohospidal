@@ -277,11 +277,186 @@ export type Database = {
           },
         ]
       }
+      work_order_items: {
+        Row: {
+          catalog_item_id: string | null
+          company_id: string
+          created_at: string
+          id: string
+          name: string
+          quantity: number
+          sort_order: number
+          type: string
+          unit: string
+          unit_price_cents: number
+          updated_at: string
+          vat_rate: number
+          work_order_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          catalog_item_id?: string | null
+          company_id: string
+          created_at?: string
+          id?: string
+          name: string
+          quantity: number
+          sort_order?: number
+          type: string
+          unit?: string
+          unit_price_cents: number
+          updated_at?: string
+          vat_rate?: number
+          work_order_id: string
+        }
+        Update: {
+          catalog_item_id?: string | null
+          company_id?: string
+          created_at?: string
+          id?: string
+          name?: string
+          quantity?: number
+          sort_order?: number
+          type?: string
+          unit?: string
+          unit_price_cents?: number
+          updated_at?: string
+          vat_rate?: number
+          work_order_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "work_order_items_catalog_item_id_fkey"
+            columns: ["catalog_item_id"]
+            isOneToOne: false
+            referencedRelation: "service_catalog"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "work_order_items_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "work_order_items_work_order_id_company_id_fkey"
+            columns: ["work_order_id", "company_id"]
+            isOneToOne: false
+            referencedRelation: "work_orders"
+            referencedColumns: ["id", "company_id"]
+          },
+        ]
+      }
+      work_orders: {
+        Row: {
+          assigned_to: string | null
+          company_id: string
+          complaint: string | null
+          created_at: string
+          created_by: string | null
+          customer_id: string | null
+          delivered_at: string | null
+          id: string
+          mileage_km: number | null
+          notes: string | null
+          number: number
+          number_year: number
+          return_old_parts: boolean
+          status: string
+          status_changed_at: string
+          total_gross_cents: number
+          total_net_cents: number
+          total_vat_cents: number
+          updated_at: string
+          vehicle_id: string | null
+          vehicle_label: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          assigned_to?: string | null
+          company_id: string
+          complaint?: string | null
+          created_at?: string
+          created_by?: string | null
+          customer_id?: string | null
+          delivered_at?: string | null
+          id?: string
+          mileage_km?: number | null
+          notes?: string | null
+          number?: number
+          number_year?: number
+          return_old_parts?: boolean
+          status?: string
+          status_changed_at?: string
+          total_gross_cents?: number
+          total_net_cents?: number
+          total_vat_cents?: number
+          updated_at?: string
+          vehicle_id?: string | null
+          vehicle_label?: string | null
+        }
+        Update: {
+          assigned_to?: string | null
+          company_id?: string
+          complaint?: string | null
+          created_at?: string
+          created_by?: string | null
+          customer_id?: string | null
+          delivered_at?: string | null
+          id?: string
+          mileage_km?: number | null
+          notes?: string | null
+          number?: number
+          number_year?: number
+          return_old_parts?: boolean
+          status?: string
+          status_changed_at?: string
+          total_gross_cents?: number
+          total_net_cents?: number
+          total_vat_cents?: number
+          updated_at?: string
+          vehicle_id?: string | null
+          vehicle_label?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "work_orders_assigned_to_company_id_fkey"
+            columns: ["assigned_to", "company_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id", "company_id"]
+          },
+          {
+            foreignKeyName: "work_orders_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "work_orders_customer_id_company_id_fkey"
+            columns: ["customer_id", "company_id"]
+            isOneToOne: false
+            referencedRelation: "customers"
+            referencedColumns: ["id", "company_id"]
+          },
+          {
+            foreignKeyName: "work_orders_vehicle_id_company_id_fkey"
+            columns: ["vehicle_id", "company_id"]
+            isOneToOne: false
+            referencedRelation: "vehicles"
+            referencedColumns: ["id", "company_id"]
+          },
+        ]
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
+      can_edit_work_order: { Args: { p_order_id: string }; Returns: boolean }
+      can_view_work_order: { Args: { p_order_id: string }; Returns: boolean }
       create_company: {
         Args: {
           p_address?: string
@@ -296,6 +471,11 @@ export type Database = {
       }
       current_company_id: { Args: Record<PropertyKey, never>; Returns: string }
       current_user_role: { Args: Record<PropertyKey, never>; Returns: string }
+      is_manager: { Args: Record<PropertyKey, never>; Returns: boolean }
+      work_orders_recalculate: {
+        Args: { p_order_id: string }
+        Returns: undefined
+      }
     }
     Enums: {
       [_ in never]: never
