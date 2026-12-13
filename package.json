@@ -12,8 +12,10 @@
     "db:types": "supabase gen types typescript --linked --schema public > src/lib/database.types.ts"
   },
   "dependencies": {
+    "@hookform/resolvers": "^7.0.16",
     "@supabase/supabase-js": "^2.120.0",
     "@tailwindcss/vite": "^4.3.5",
+    "@tanstack/react-query": "^5.108.7",
     "class-variance-authority": "^0.7.1",
     "cn": "^0.5.2",
     "i18next": "^27.2.11",
@@ -21,8 +23,11 @@
     "radix-ui": "^1.8.3",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
+    "react-hook-form": "^7.93.0",
     "react-i18next": "^18.0.3",
-    "tailwindcss": "^4.3.5"
+    "react-router": "^8.5.4",
+    "tailwindcss": "^4.3.5",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@types/node": "^26.6.6",

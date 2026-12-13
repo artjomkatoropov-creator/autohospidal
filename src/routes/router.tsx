@@ -1,0 +1,44 @@
+import { createBrowserRouter, Navigate } from 'react-router'
+
+import { AppLayout } from '@/components/app-layout'
+import { DashboardPage } from '@/pages/dashboard-page'
+import { ForgotPasswordPage } from '@/pages/forgot-password-page'
+import { LoginPage } from '@/pages/login-page'
+import { OnboardingPage } from '@/pages/onboarding-page'
+import { ResetPasswordPage } from '@/pages/reset-password-page'
+import { SignupPage } from '@/pages/signup-page'
+
+import { GuestOnly, RequireAuth, RequireCompany } from './guards'
+
+// Flow: not logged in → /login; logged in without company → /onboarding; else → app.
+export const router = createBrowserRouter([
+  {
+    element: <GuestOnly />,
+    children: [
+      { path: '/login', element: <LoginPage /> },
+      { path: '/signup', element: <SignupPage /> },
+      { path: '/forgot-password', element: <ForgotPasswordPage /> },
+    ],
+  },
+  // Opened from the email link; works whether or not the link logged the user in.
+  { path: '/reset-password', element: <ResetPasswordPage /> },
+  {
+    element: <RequireAuth />,
+    children: [
+      {
+        element: <RequireCompany withCompany={false} />,
+        children: [{ path: '/onboarding', element: <OnboardingPage /> }],
+      },
+      {
+        element: <RequireCompany withCompany />,
+        children: [
+          {
+            element: <AppLayout />,
+            children: [{ index: true, path: '/', element: <DashboardPage /> }],
+          },
+        ],
+      },
+    ],
+  },
+  { path: '*', element: <Navigate to="/" replace /> },
+])
