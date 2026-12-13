@@ -12,6 +12,7 @@
     "db:types": "supabase gen types typescript --linked --schema public > src/lib/database.types.ts"
   },
   "dependencies": {
+    "@fontsource-variable/rubik": "^5.3.1",
     "@hookform/resolvers": "^7.0.16",
     "@supabase/supabase-js": "^2.120.0",
     "@tailwindcss/vite": "^4.3.5",
