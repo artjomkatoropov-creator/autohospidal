@@ -1,4 +1,4 @@
-import { ArrowRightIcon, BanknoteIcon, CalendarDaysIcon, ChartColumnIcon, ClipboardListIcon, ClockIcon, MapPinIcon, PhoneIcon, UsersIcon, WrenchIcon, type LucideIcon } from 'lucide-react'
+import { ArrowRightIcon, BanknoteIcon, CalendarDaysIcon, ChartColumnIcon, CircleDotIcon, ClipboardListIcon, ClockIcon, MapPinIcon, PhoneIcon, UsersIcon, WrenchIcon, type LucideIcon } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
 
@@ -6,6 +6,7 @@ import building from '@/assets/brand/building.jpg'
 import heroAlignment from '@/assets/brand/hero-alignment.jpg'
 import { Card } from '@/components/ui/card'
 import { useDebts } from '@/features/finance/use-finance'
+import { useTireSets } from '@/features/tires/use-tires'
 import { AppointmentBlock } from '@/features/appointments/appointment-block'
 import { useAppointments } from '@/features/appointments/use-appointments'
 import { useCatalog } from '@/features/catalog/use-catalog'
@@ -24,6 +25,7 @@ export function DashboardPage() {
   const open = isWorkshopOpen()
   const isManager = profile?.role === 'owner' || profile?.role === 'admin'
   const debts = useDebts(isManager)
+  const tires = useTireSets('stored')
   const serviceCount = catalog.data?.filter((i) => i.is_active).length
 
   return (
@@ -68,6 +70,12 @@ export function DashboardPage() {
           icon={UsersIcon}
           title={t('dashboard.customersTile')}
           hint={t('dashboard.customersTileHint')}
+        />
+        <NavTile
+          to="/tires"
+          icon={CircleDotIcon}
+          title={t('dashboard.tiresTile')}
+          hint={tires.data ? t('dashboard.tiresTileHint', { count: tires.data.length }) : undefined}
         />
         <NavTile
           to="/catalog"

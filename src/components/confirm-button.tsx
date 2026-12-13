@@ -13,6 +13,7 @@ import {
   AlertDialogTrigger,
 } from '@/components/ui/alert-dialog'
 import { Button } from '@/components/ui/button'
+import { cn } from '@/lib/utils'
 
 type ConfirmButtonProps = {
   /** Button that opens the dialog. */
@@ -22,9 +23,12 @@ type ConfirmButtonProps = {
   confirmLabel: string
   onConfirm: () => void
   disabled?: boolean
+  /** Non-destructive action (e.g. "return to customer"): primary button, no red. */
+  primary?: boolean
+  className?: string
 }
 
-/** Destructive action with an "Are you sure?" dialog. */
+/** Action with an "Are you sure?" dialog (destructive by default). */
 export function ConfirmButton({
   children,
   title,
@@ -32,12 +36,19 @@ export function ConfirmButton({
   confirmLabel,
   onConfirm,
   disabled,
+  primary,
+  className,
 }: ConfirmButtonProps) {
   const { t } = useTranslation()
   return (
     <AlertDialog>
       <AlertDialogTrigger asChild>
-        <Button type="button" variant="outline" className="text-destructive" disabled={disabled}>
+        <Button
+          type="button"
+          variant={primary ? 'default' : 'outline'}
+          className={cn(!primary && 'text-destructive', className)}
+          disabled={disabled}
+        >
           {children}
         </Button>
       </AlertDialogTrigger>
@@ -48,7 +59,10 @@ export function ConfirmButton({
         </AlertDialogHeader>
         <AlertDialogFooter>
           <AlertDialogCancel>{t('common.cancel')}</AlertDialogCancel>
-          <AlertDialogAction className="bg-destructive text-white hover:bg-destructive/90" onClick={onConfirm}>
+          <AlertDialogAction
+            className={primary ? undefined : 'bg-destructive text-white hover:bg-destructive/90'}
+            onClick={onConfirm}
+          >
             {confirmLabel}
           </AlertDialogAction>
         </AlertDialogFooter>

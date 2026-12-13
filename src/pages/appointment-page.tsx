@@ -89,7 +89,7 @@ function AppointmentForm({ appointment }: { appointment?: AppointmentWithDetails
         vehicleId: '',
         assignedTo: params.get('mechanic') ?? '',
         serviceId: '',
-        title: '',
+        title: params.get('title')?.slice(0, 200) ?? '',
         date: params.get('date') ?? todayInTallinn(),
         time: params.get('time') ?? '09:00',
         duration: '60',

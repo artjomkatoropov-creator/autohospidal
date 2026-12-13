@@ -24,7 +24,8 @@ export function useOrderNotifications(orderId: string) {
 export type NewNotification = {
   companyId: string
   customerId: string
-  orderId: string
+  orderId: string | null
+  template?: 'order_ready' | 'tire_season'
   channel: Channel
   language: MessageLanguage
   recipient: string
@@ -45,6 +46,7 @@ export function useSendNotification() {
           company_id: n.companyId,
           customer_id: n.customerId,
           work_order_id: n.orderId,
+          template: n.template ?? 'order_ready',
           channel: n.channel,
           language: n.language,
           recipient: n.recipient,

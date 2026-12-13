@@ -400,6 +400,95 @@ export type Database = {
           },
         ]
       }
+      tire_sets: {
+        Row: {
+          brand: string | null
+          company_id: string
+          created_at: string
+          created_by: string | null
+          customer_id: string
+          id: string
+          location: string | null
+          notes: string | null
+          quantity: number
+          reminded_at: string | null
+          returned_at: string | null
+          season: string
+          size: string | null
+          status: string
+          stored_at: string | null
+          tread_mm: number | null
+          updated_at: string
+          vehicle_id: string | null
+          with_rims: boolean
+        }
+        ComputedFields: never
+        Insert: {
+          brand?: string | null
+          company_id: string
+          created_at?: string
+          created_by?: string | null
+          customer_id: string
+          id?: string
+          location?: string | null
+          notes?: string | null
+          quantity?: number
+          reminded_at?: string | null
+          returned_at?: string | null
+          season: string
+          size?: string | null
+          status?: string
+          stored_at?: string | null
+          tread_mm?: number | null
+          updated_at?: string
+          vehicle_id?: string | null
+          with_rims?: boolean
+        }
+        Update: {
+          brand?: string | null
+          company_id?: string
+          created_at?: string
+          created_by?: string | null
+          customer_id?: string
+          id?: string
+          location?: string | null
+          notes?: string | null
+          quantity?: number
+          reminded_at?: string | null
+          returned_at?: string | null
+          season?: string
+          size?: string | null
+          status?: string
+          stored_at?: string | null
+          tread_mm?: number | null
+          updated_at?: string
+          vehicle_id?: string | null
+          with_rims?: boolean
+        }
+        Relationships: [
+          {
+            foreignKeyName: "tire_sets_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "tire_sets_customer_id_company_id_fkey"
+            columns: ["customer_id", "company_id"]
+            isOneToOne: false
+            referencedRelation: "customers"
+            referencedColumns: ["id", "company_id"]
+          },
+          {
+            foreignKeyName: "tire_sets_vehicle_id_company_id_fkey"
+            columns: ["vehicle_id", "company_id"]
+            isOneToOne: false
+            referencedRelation: "vehicles"
+            referencedColumns: ["id", "company_id"]
+          },
+        ]
+      }
       vehicles: {
         Row: {
           company_id: string

@@ -5,6 +5,9 @@ import { AppointmentPage } from '@/pages/appointment-page'
 import { CalendarPage } from '@/pages/calendar-page'
 import { DebtsPage } from '@/pages/debts-page'
 import { StatsPage } from '@/pages/stats-page'
+import { TireLabelPage } from '@/pages/tire-label-page'
+import { TireSetPage } from '@/pages/tire-set-page'
+import { TiresPage } from '@/pages/tires-page'
 import { CatalogItemPage } from '@/pages/catalog-item-page'
 import { CatalogPage } from '@/pages/catalog-page'
 import { CustomerFormPage } from '@/pages/customer-form-page'
@@ -48,6 +51,7 @@ export const router = createBrowserRouter([
         children: [
           // Printed form: no menu around it
           { path: '/orders/:id/print', element: <OrderPrintPage /> },
+          { path: '/tires/:id/label', element: <TireLabelPage /> },
           {
             element: <AppLayout />,
             children: [
@@ -55,6 +59,9 @@ export const router = createBrowserRouter([
               { path: '/calendar', element: <CalendarPage /> },
               { path: '/calendar/new', element: <AppointmentPage /> },
               { path: '/calendar/:id', element: <AppointmentPage /> },
+              { path: '/tires', element: <TiresPage /> },
+              { path: '/tires/new', element: <TireSetPage /> },
+              { path: '/tires/:id', element: <TireSetPage /> },
               { path: '/stats', element: <StatsPage /> },
               { path: '/debts', element: <DebtsPage /> },
               { path: '/orders', element: <OrdersPage /> },
