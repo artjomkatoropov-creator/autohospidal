@@ -68,7 +68,8 @@ returns uuid language sql stable security definer set search_path = public as $$
   select company_id from public.profiles where id = auth.uid()
 $$;
 
-create or replace function public.current_role()
+-- Не current_role(): это встроенное слово Postgres, легко перепутать.
+create or replace function public.current_user_role()
 returns text language sql stable security definer set search_path = public as $$
   select role from public.profiles where id = auth.uid()
 $$;
@@ -82,8 +83,12 @@ create policy "customers_select_own_company" on public.customers
 create policy "customers_write_admin" on public.customers
   for all using (
     company_id = public.current_company_id()
-    and public.current_role() in ('owner','admin')
-  ) with check (company_id = public.current_company_id());
+    and public.current_user_role() in ('owner','admin')
+  ) with check (
+    -- Проверку роли повторяем и здесь: для INSERT работает только WITH CHECK.
+    company_id = public.current_company_id()
+    and public.current_user_role() in ('owner','admin')
+  );
 ```
 Для каждой новой таблицы: включить RLS, написать политики, добавить тест, что пользователь компании A не видит данные компании B.
 
