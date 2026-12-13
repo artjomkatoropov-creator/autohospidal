@@ -11,7 +11,11 @@
   "common": {
     "loading": "Laadimine…",
     "optional": "valikuline",
-    "retry": "Proovi uuesti"
+    "retry": "Proovi uuesti",
+    "save": "Salvesta",
+    "cancel": "Tühista",
+    "back": "Tagasi",
+    "search": "Otsi"
   },
   "fields": {
     "email": "E-post",
@@ -28,7 +32,10 @@
     "passwordMismatch": "Paroolid ei kattu",
     "tooLong": "Liiga pikk",
     "regCode": "Registrikood koosneb 8 numbrist",
-    "vatNumber": "KMKR number on kujul EE ja 9 numbrit"
+    "vatNumber": "KMKR number on kujul EE ja 9 numbrit",
+    "money": "Sisesta summa, nt 52 või 52,50",
+    "vatRate": "Sisesta protsent 0–100",
+    "duration": "Sisesta minutid 1–1440"
   },
   "errors": {
     "invalidCredentials": "Vale e-post või parool",
@@ -38,7 +45,9 @@
     "rateLimit": "Liiga palju katseid. Proovi mõne minuti pärast uuesti.",
     "network": "Ühendus puudub. Kontrolli internetiühendust.",
     "generic": "Midagi läks valesti. Proovi uuesti.",
-    "loadFailed": "Andmete laadimine ebaõnnestus"
+    "loadFailed": "Andmete laadimine ebaõnnestus",
+    "forbidden": "Sul pole selleks õigusi",
+    "notFound": "Ei leitud"
   },
   "auth": {
     "login": {
@@ -93,7 +102,10 @@
     "mechanic": "Mehaanik"
   },
   "nav": {
-    "logout": "Logi välja"
+    "logout": "Logi välja",
+    "home": "Avaleht",
+    "catalog": "Teenused",
+    "menu": "Menüü"
   },
   "dashboard": {
     "welcome": "Tere, {{name}}!",
@@ -103,5 +115,66 @@
     "title": "Rakendus pole seadistatud",
     "missing": ".env failis puuduvad Supabase'i aadress ja avalik võti.",
     "secret_key": "Ohtlik seadistus: .env failis on salajane võti. Kasuta avalikku (publishable) võtit."
+  },
+  "categories": {
+    "repair": "Remont ja hooldus",
+    "diagnostics": "Diagnostika ja kontroll",
+    "tires": "Rehvitööd",
+    "storage": "Hoiustamine",
+    "roadside": "Käivitusabi ja puksiir",
+    "rental": "Asendusauto",
+    "materials": "Materjalid",
+    "other": "Muu"
+  },
+  "units": {
+    "piece": "tk",
+    "hour": "h",
+    "set": "kompl",
+    "day": "ööp",
+    "km": "km"
+  },
+  "unitNames": {
+    "piece": "Tükk / kord",
+    "hour": "Tund",
+    "set": "Komplekt",
+    "day": "Ööpäev",
+    "km": "Kilomeeter"
+  },
+  "catalog": {
+    "title": "Teenused ja hinnakiri",
+    "subtitle": "Hinnad sisaldavad käibemaksu",
+    "add": "Lisa teenus",
+    "searchPlaceholder": "Otsi teenust…",
+    "showHidden": "Näita peidetud",
+    "empty": "Teenuseid pole veel lisatud",
+    "noResults": "Midagi ei leitud",
+    "from": "alates",
+    "hidden": "Peidetud",
+    "net": "ilma KM-ta {{amount}}",
+    "minCharge": "min {{amount}}",
+    "readOnly": "Hinnakirja saavad muuta omanik ja administraator.",
+    "newTitle": "Uus teenus",
+    "editTitle": "Muuda teenust",
+    "fields": {
+      "name": "Nimetus (eesti keeles)",
+      "nameRu": "Nimetus vene keeles",
+      "description": "Kirjeldus (eesti keeles)",
+      "descriptionRu": "Kirjeldus vene keeles",
+      "category": "Kategooria",
+      "unit": "Ühik",
+      "price": "Hind koos KM-ga, €",
+      "vatRate": "Käibemaks, %",
+      "priceIsFrom": "Hind „alates“ (lõplik hind võib olla suurem)",
+      "minCharge": "Miinimumarve, €",
+      "duration": "Kestus, min",
+      "durationHint": "Kasutatakse broneeringute kalendris",
+      "isActive": "Aktiivne (peidetud teenust ei saa töökäsule lisada)"
+    },
+    "netPreview": "Hind ilma KM-ta: {{amount}}",
+    "translationsLegend": "Tõlge vene keelde",
+    "priceLegend": "Hind",
+    "saved": "Salvestatud",
+    "count_one": "{{count}} teenus",
+    "count_other": "{{count}} teenust"
   }
 }
