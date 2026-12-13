@@ -51,6 +51,63 @@ export type Database = {
         }
         Relationships: []
       }
+      customers: {
+        Row: {
+          company_id: string
+          consent_at: string | null
+          created_at: string
+          email: string | null
+          id: string
+          kind: string
+          language: string
+          marketing_consent: boolean
+          name: string
+          notes: string | null
+          phone: string | null
+          reg_code: string | null
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          company_id: string
+          consent_at?: string | null
+          created_at?: string
+          email?: string | null
+          id?: string
+          kind?: string
+          language?: string
+          marketing_consent?: boolean
+          name: string
+          notes?: string | null
+          phone?: string | null
+          reg_code?: string | null
+          updated_at?: string
+        }
+        Update: {
+          company_id?: string
+          consent_at?: string | null
+          created_at?: string
+          email?: string | null
+          id?: string
+          kind?: string
+          language?: string
+          marketing_consent?: boolean
+          name?: string
+          notes?: string | null
+          phone?: string | null
+          reg_code?: string | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "customers_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       profiles: {
         Row: {
           company_id: string
@@ -156,6 +213,67 @@ export type Database = {
             isOneToOne: false
             referencedRelation: "companies"
             referencedColumns: ["id"]
+          },
+        ]
+      }
+      vehicles: {
+        Row: {
+          company_id: string
+          created_at: string
+          customer_id: string
+          id: string
+          make: string | null
+          mileage_km: number | null
+          model: string | null
+          notes: string | null
+          plate: string
+          updated_at: string
+          vin: string | null
+          year: number | null
+        }
+        ComputedFields: never
+        Insert: {
+          company_id: string
+          created_at?: string
+          customer_id: string
+          id?: string
+          make?: string | null
+          mileage_km?: number | null
+          model?: string | null
+          notes?: string | null
+          plate: string
+          updated_at?: string
+          vin?: string | null
+          year?: number | null
+        }
+        Update: {
+          company_id?: string
+          created_at?: string
+          customer_id?: string
+          id?: string
+          make?: string | null
+          mileage_km?: number | null
+          model?: string | null
+          notes?: string | null
+          plate?: string
+          updated_at?: string
+          vin?: string | null
+          year?: number | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "vehicles_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "vehicles_customer_id_company_id_fkey"
+            columns: ["customer_id", "company_id"]
+            isOneToOne: false
+            referencedRelation: "customers"
+            referencedColumns: ["id", "company_id"]
           },
         ]
       }

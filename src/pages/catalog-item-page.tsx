@@ -1,27 +1,20 @@
 import { zodResolver } from '@hookform/resolvers/zod'
 import { ArrowLeftIcon } from 'lucide-react'
-import { Controller, useForm, useWatch } from 'react-hook-form'
+import { useForm, useWatch } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 import { Link, Navigate, useNavigate, useParams } from 'react-router'
 
+import { CheckboxField } from '@/components/checkbox-field'
 import { ErrorState } from '@/components/error-state'
 import { FormAlert } from '@/components/form-alert'
 import { FullPageSpinner } from '@/components/full-page-spinner'
 import { SubmitButton } from '@/components/submit-button'
 import { TextField } from '@/components/text-field'
+import { TextareaField } from '@/components/textarea-field'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
-import { Checkbox } from '@/components/ui/checkbox'
-import {
-  Field,
-  FieldError,
-  FieldGroup,
-  FieldLabel,
-  FieldLegend,
-  FieldSet,
-} from '@/components/ui/field'
+import { Field, FieldGroup, FieldLabel, FieldLegend, FieldSet } from '@/components/ui/field'
 import { NativeSelect, NativeSelectOption } from '@/components/ui/native-select'
-import { Textarea } from '@/components/ui/textarea'
 import { CATEGORIES, DEFAULT_VAT_RATE, UNITS } from '@/features/catalog/constants'
 import { netCents, type CatalogItem } from '@/features/catalog/pricing'
 import {
@@ -34,7 +27,6 @@ import { useCatalog, useSaveCatalogItem } from '@/features/catalog/use-catalog'
 import { useIsManager } from '@/features/company/use-role'
 import { errorToKey } from '@/lib/errors'
 import { formatMoney } from '@/lib/format'
-import type { TranslationKey } from '@/lib/i18n/types'
 
 const EMPTY: CatalogItemValues = {
   name: '',
@@ -109,7 +101,7 @@ function CatalogItemForm({ item }: { item?: CatalogItem }) {
                 errorKey={errors.name?.message}
                 {...register('name')}
               />
-              <TextAreaField
+              <TextareaField
                 id="description"
                 label={t('catalog.fields.description')}
                 errorKey={errors.description?.message}
@@ -197,7 +189,7 @@ function CatalogItemForm({ item }: { item?: CatalogItem }) {
                     errorKey={errors.nameRu?.message}
                     {...register('nameRu')}
                   />
-                  <TextAreaField
+                  <TextareaField
                     id="descriptionRu"
                     label={t('catalog.fields.descriptionRu')}
                     errorKey={errors.descriptionRu?.message}
@@ -221,56 +213,5 @@ function CatalogItemForm({ item }: { item?: CatalogItem }) {
         </CardContent>
       </Card>
     </div>
-  )
-}
-
-function TextAreaField({
-  id,
-  label,
-  errorKey,
-  ...props
-}: React.ComponentProps<typeof Textarea> & { id: string; label: string; errorKey?: string }) {
-  const { t } = useTranslation()
-  const error = errorKey ? t(errorKey as TranslationKey) : undefined
-  return (
-    <Field data-invalid={!!error}>
-      <FieldLabel htmlFor={id}>
-        {label}
-        <span className="font-normal text-muted-foreground">({t('common.optional')})</span>
-      </FieldLabel>
-      <Textarea id={id} rows={2} aria-invalid={!!error} {...props} />
-      <FieldError>{error}</FieldError>
-    </Field>
-  )
-}
-
-function CheckboxField({
-  control,
-  name,
-  label,
-}: {
-  control: ReturnType<typeof useForm<CatalogItemValues>>['control']
-  name: 'priceIsFrom' | 'isActive'
-  label: string
-}) {
-  return (
-    <Controller
-      control={control}
-      name={name}
-      render={({ field }) => (
-        <Field orientation="horizontal">
-          <Checkbox
-            id={name}
-            checked={field.value}
-            onCheckedChange={(v) => field.onChange(v === true)}
-            onBlur={field.onBlur}
-            ref={field.ref}
-          />
-          <FieldLabel htmlFor={name} className="font-normal">
-            {label}
-          </FieldLabel>
-        </Field>
-      )}
-    />
   )
 }

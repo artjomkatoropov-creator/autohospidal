@@ -57,8 +57,8 @@ Autohospidal — CRM для автосервиса **Autohospidal OÜ** (Тар�
 
 - `companies` — id, name, reg_code, vat_number, phone, email, address
 - `profiles` — id (= auth.users.id), company_id, full_name, role, phone
-- `customers` — id, company_id, name, phone, email, notes
-- `vehicles` — id, company_id, customer_id, make, model, year, vin, plate, mileage
+- `customers` — id, company_id, kind (`person`|`company`), name, reg_code, phone, email, language (`et`|`ru`|`en`), marketing_consent, consent_at, notes
+- `vehicles` — id, company_id, customer_id, plate (нормализован: «123ABC», уникален в компании), make, model, year, vin, mileage_km, notes
 - `service_catalog` — id, company_id, name, name_ru, description, description_ru, category, unit (`piece`|`hour`|`set`|`day`|`km`), price_cents (с НДС), vat_rate, price_is_from, min_charge_cents, duration_min, is_active, sort_order
 - `work_orders` — id, company_id, number, customer_id, vehicle_id, assigned_to, status, description, total_net, total_vat, total_gross, created_at, delivered_at
 - `work_order_items` — id, company_id, work_order_id, type (`service` | `part`), name, quantity, unit_price, vat_rate
@@ -149,8 +149,8 @@ supabase/
 1. ✅ Vite + React + TS + Tailwind + shadcn/ui, i18n.
 2. ✅ Supabase: `companies`, `profiles`, RLS и вспомогательные функции.
 3. ✅ Авторизация и онбординг (создание компании при регистрации).
-4. Каталог услуг с прайсом Autohospidal + демо-данные компании.
-5. `customers` и `vehicles` (поиск по госномеру).
+4. ✅ Каталог услуг с прайсом Autohospidal + демо-данные компании.
+5. ✅ `customers` и `vehicles` (поиск по госномеру).
 6. `work_orders` и `work_order_items` (НДС 24%, условия на бланке, печать).
 7. Календарь записей (Пн–Пт 9–18, по мастерам).
 8. Уведомление «машина готова».
