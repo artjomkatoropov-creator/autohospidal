@@ -1,0 +1,201 @@
+import {
+  Building2Icon,
+  CarIcon,
+  MailIcon,
+  PencilIcon,
+  PhoneIcon,
+  PlusIcon,
+  Trash2Icon,
+  UserIcon,
+} from 'lucide-react'
+import { useTranslation } from 'react-i18next'
+import { Link, useNavigate, useParams } from 'react-router'
+
+import { BackLink } from '@/components/back-link'
+import { ConfirmButton } from '@/components/confirm-button'
+import { ErrorState } from '@/components/error-state'
+import { FormAlert } from '@/components/form-alert'
+import { FullPageSpinner } from '@/components/full-page-spinner'
+import { LicensePlate } from '@/components/license-plate'
+import { Badge } from '@/components/ui/badge'
+import { Button } from '@/components/ui/button'
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
+import { useIsManager } from '@/features/company/use-role'
+import type { CustomerKind, CustomerLanguage } from '@/features/customers/constants'
+import { useCustomer, useDeleteCustomer } from '@/features/customers/use-customers'
+import { errorToKey } from '@/lib/errors'
+import { formatDate } from '@/lib/format'
+
+export function CustomerPage() {
+  const { id } = useParams()
+  const { t, i18n } = useTranslation()
+  const navigate = useNavigate()
+  const isManager = useIsManager()
+  const customer = useCustomer(id)
+  const remove = useDeleteCustomer()
+
+  if (customer.isPending) return <FullPageSpinner />
+  if (customer.isError) return <ErrorState onRetry={() => void customer.refetch()} />
+  if (!customer.data) return <ErrorState messageKey="errors.notFound" />
+
+  const c = customer.data
+  const number = new Intl.NumberFormat(i18n.language === 'ru' ? 'ru-RU' : 'et-EE')
+
+  return (
+    <div className="mx-auto flex max-w-3xl flex-col gap-4">
+      <BackLink to="/customers" />
+
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <div className="flex items-center gap-3">
+          <span className="flex size-12 items-center justify-center rounded-md bg-primary text-white">
+            {c.kind === 'company' ? <Building2Icon className="size-6" /> : <UserIcon className="size-6" />}
+          </span>
+          <div>
+            <h1 className="text-2xl font-medium">{c.name}</h1>
+            <p className="text-sm text-muted-foreground">
+              {t(`customers.kinds.${c.kind as CustomerKind}`)}
+              {c.reg_code && <> · {c.reg_code}</>}
+            </p>
+          </div>
+        </div>
+        {isManager && (
+          <Button asChild variant="outline">
+            <Link to={`/customers/${c.id}/edit`}>
+              <PencilIcon />
+              {t('common.edit')}
+            </Link>
+          </Button>
+        )}
+      </div>
+
+      {/* One-tap call / email on the phone */}
+      {(c.phone || c.email) && (
+        <div className="grid grid-cols-2 gap-2 sm:flex">
+          {c.phone && (
+            <Button asChild>
+              <a href={`tel:${c.phone.replace(/[^\d+]/g, '')}`}>
+                <PhoneIcon />
+                {t('common.call')}
+              </a>
+            </Button>
+          )}
+          {c.email && (
+            <Button asChild variant="outline">
+              <a href={`mailto:${c.email}`}>
+                <MailIcon />
+                {t('common.write')}
+              </a>
+            </Button>
+          )}
+        </div>
+      )}
+
+      <Card>
+        <CardHeader>
+          <CardTitle>{t('customers.contacts')}</CardTitle>
+        </CardHeader>
+        <CardContent className="flex flex-col gap-2 text-sm">
+          {!c.phone && !c.email && <p className="text-muted-foreground">{t('customers.noContacts')}</p>}
+          {c.phone && (
+            <p className="flex items-center gap-2">
+              <PhoneIcon className="size-4 text-primary" />
+              {c.phone}
+            </p>
+          )}
+          {c.email && (
+            <p className="flex items-center gap-2 break-all">
+              <MailIcon className="size-4 shrink-0 text-primary" />
+              {c.email}
+            </p>
+          )}
+          <div className="flex flex-wrap gap-2 pt-1">
+            <Badge variant="secondary">
+              {t('customers.fields.language')}: {t(`customers.languages.${c.language as CustomerLanguage}`)}
+            </Badge>
+            <Badge variant={c.marketing_consent ? 'default' : 'outline'}>
+              {c.marketing_consent && c.consent_at
+                ? t('customers.consentSince', { date: formatDate(c.consent_at) })
+                : t('customers.consentNo')}
+            </Badge>
+          </div>
+          {c.notes && <p className="mt-2 whitespace-pre-line text-muted-foreground">{c.notes}</p>}
+        </CardContent>
+      </Card>
+
+      <section className="flex flex-col gap-2">
+        <div className="flex items-center justify-between gap-2">
+          <h2 className="flex items-center gap-2 text-sm font-medium tracking-wide text-primary uppercase">
+            <CarIcon className="size-4" />
+            {t('customers.vehiclesTitle')}
+          </h2>
+          {isManager && (
+            <Button asChild size="sm" variant="outline">
+              <Link to={`/customers/${c.id}/vehicles/new`}>
+                <PlusIcon />
+                {t('customers.addVehicle')}
+              </Link>
+            </Button>
+          )}
+        </div>
+        {c.vehicles.length === 0 ? (
+          <p className="rounded-md border border-dashed p-6 text-center text-sm text-muted-foreground">
+            {t('customers.noVehicles')}
+          </p>
+        ) : (
+          <Card className="gap-0 divide-y py-0">
+            {c.vehicles.map((v) => {
+              const body = (
+                <div className="flex flex-col gap-1.5 px-4 py-3 sm:flex-row sm:items-center sm:gap-4">
+                  <LicensePlate plate={v.plate} className="self-start sm:self-center" />
+                  <div className="min-w-0 flex-1 text-sm">
+                    <p className="font-medium">
+                      {[v.make, v.model].filter(Boolean).join(' ') || '—'}
+                      {v.year && <span className="font-normal text-muted-foreground"> · {v.year}</span>}
+                    </p>
+                    <p className="text-muted-foreground">
+                      {[
+                        v.mileage_km !== null && t('vehicles.mileageValue', { value: number.format(v.mileage_km) }),
+                        v.vin && `VIN ${v.vin}`,
+                      ]
+                        .filter(Boolean)
+                        .join(' · ')}
+                    </p>
+                  </div>
+                </div>
+              )
+              return isManager ? (
+                <Link
+                  key={v.id}
+                  to={`/customers/${c.id}/vehicles/${v.id}`}
+                  className="block hover:bg-muted/50 focus-visible:bg-muted/50 focus-visible:outline-none"
+                >
+                  {body}
+                </Link>
+              ) : (
+                <div key={v.id}>{body}</div>
+              )
+            })}
+          </Card>
+        )}
+      </section>
+
+      {isManager && (
+        <div className="flex flex-col gap-2 border-t pt-4">
+          {remove.error && <FormAlert variant="error" messageKey={errorToKey(remove.error)} />}
+          <ConfirmButton
+            title={t('customers.deleteTitle')}
+            description={t('customers.deleteDescription')}
+            confirmLabel={t('customers.deleteConfirm')}
+            disabled={remove.isPending}
+            onConfirm={() =>
+              remove.mutate(c.id, { onSuccess: () => void navigate('/customers', { replace: true }) })
+            }
+          >
+            <Trash2Icon />
+            {t('customers.delete')}
+          </ConfirmButton>
+        </div>
+      )}
+    </div>
+  )
+}

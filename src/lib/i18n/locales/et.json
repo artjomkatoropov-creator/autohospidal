@@ -15,7 +15,12 @@
     "save": "Salvesta",
     "cancel": "Tühista",
     "back": "Tagasi",
-    "search": "Otsi"
+    "search": "Otsi",
+    "edit": "Muuda",
+    "delete": "Kustuta",
+    "add": "Lisa",
+    "call": "Helista",
+    "write": "Kirjuta"
   },
   "fields": {
     "email": "E-post",
@@ -35,7 +40,12 @@
     "vatNumber": "KMKR number on kujul EE ja 9 numbrit",
     "money": "Sisesta summa, nt 52 või 52,50",
     "vatRate": "Sisesta protsent 0–100",
-    "duration": "Sisesta minutid 1–1440"
+    "duration": "Sisesta minutid 1–1440",
+    "phone": "Telefon kujul +372 5123 4567",
+    "plate": "Ainult tähed ja numbrid, kuni 12 märki",
+    "year": "Aasta vahemikus 1900 kuni järgmine aasta",
+    "vin": "VIN on 17 märki, ilma tähtedeta I, O, Q",
+    "mileage": "Läbisõit kilomeetrites, ainult numbrid"
   },
   "errors": {
     "invalidCredentials": "Vale e-post või parool",
@@ -47,7 +57,8 @@
     "generic": "Midagi läks valesti. Proovi uuesti.",
     "loadFailed": "Andmete laadimine ebaõnnestus",
     "forbidden": "Sul pole selleks õigusi",
-    "notFound": "Ei leitud"
+    "notFound": "Ei leitud",
+    "duplicate": "Selline kirje on juba olemas"
   },
   "auth": {
     "login": {
@@ -105,16 +116,22 @@
     "logout": "Logi välja",
     "home": "Avaleht",
     "catalog": "Teenused",
-    "menu": "Menüü"
+    "menu": "Menüü",
+    "customers": "Kliendid"
   },
   "dashboard": {
     "welcome": "Tere, {{name}}!",
-    "intro": "Siia tulevad peagi kliendid, töökäsud ja broneeringud.",
+    "intro": "Siia tulevad peagi töökäsud, broneeringud ja statistika.",
     "openNow": "Töökoda on praegu avatud",
     "closedNow": "Töökoda on praegu suletud",
     "catalogTile": "Teenused ja hinnakiri",
     "catalogTileHint": "{{count}} teenust, hinnad koos KM-ga",
-    "open": "Ava"
+    "open": "Ava",
+    "plateSearch": "Leia auto numbrimärgi järgi",
+    "plateSearchPlaceholder": "nt 123 ABC",
+    "plateSearchButton": "Otsi",
+    "customersTile": "Kliendid ja autod",
+    "customersTileHint": "Otsi nime, telefoni või numbrimärgi järgi"
   },
   "config": {
     "title": "Rakendus pole seadistatud",
@@ -189,5 +206,71 @@
     "phone": "7 310 321",
     "hours": "E–R 9:00–18:00",
     "workshop": "Töökoda"
+  },
+  "customers": {
+    "title": "Kliendid",
+    "subtitle": "Kliendid ja nende autod",
+    "count_one": "{{count}} klient",
+    "count_other": "{{count}} klienti",
+    "add": "Lisa klient",
+    "searchPlaceholder": "Otsi nime, telefoni või numbrimärgi järgi…",
+    "empty": "Kliente veel pole. Lisa esimene klient.",
+    "noResults": "Midagi ei leitud",
+    "readOnly": "Kliente saavad lisada ja muuta omanik ja administraator.",
+    "newTitle": "Uus klient",
+    "editTitle": "Muuda klienti",
+    "kinds": {
+      "person": "Eraisik",
+      "company": "Firma"
+    },
+    "languages": {
+      "et": "Eesti keel",
+      "ru": "Vene keel",
+      "en": "Inglise keel"
+    },
+    "fields": {
+      "kind": "Kliendi tüüp",
+      "name": "Nimi",
+      "companyName": "Firma nimi",
+      "regCode": "Registrikood",
+      "phone": "Telefon",
+      "email": "E-post",
+      "language": "Suhtluskeel",
+      "languageHint": "Selles keeles saadame teated (nt „auto on valmis“)",
+      "consent": "Nõustub meeldetuletustega (rehvivahetus, hooldus)",
+      "consentHint": "GDPR: ilma nõusolekuta meeldetuletusi ei saadeta",
+      "notes": "Märkmed"
+    },
+    "contacts": "Kontaktid",
+    "vehiclesTitle": "Autod",
+    "noVehicles": "Autosid pole veel lisatud",
+    "addVehicle": "Lisa auto",
+    "consentSince": "Meeldetuletused lubatud alates {{date}}",
+    "consentNo": "Meeldetuletusi ei saadeta",
+    "delete": "Kustuta klient",
+    "deleteTitle": "Kustutada klient?",
+    "deleteDescription": "Klient ja tema autod kustutatakse jäädavalt (GDPR õigus olla unustatud). Seda ei saa tagasi võtta.",
+    "deleteConfirm": "Jah, kustuta",
+    "noContacts": "Kontakte pole lisatud"
+  },
+  "vehicles": {
+    "newTitle": "Uus auto",
+    "editTitle": "Muuda autot",
+    "fields": {
+      "plate": "Numbrimärk",
+      "make": "Mark",
+      "model": "Mudel",
+      "year": "Aasta",
+      "vin": "VIN-kood",
+      "vinHint": "17 märki, tehnilisest passist",
+      "mileage": "Läbisõit, km",
+      "notes": "Märkmed"
+    },
+    "plateTaken": "Selle numbrimärgiga auto on juba olemas",
+    "mileageValue": "{{value}} km",
+    "delete": "Kustuta auto",
+    "deleteTitle": "Kustutada auto?",
+    "deleteDescription": "Auto andmed kustutatakse jäädavalt.",
+    "owner": "Omanik"
   }
 }

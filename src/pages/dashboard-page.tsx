@@ -1,4 +1,4 @@
-import { ArrowRightIcon, ClockIcon, MapPinIcon, PhoneIcon, WrenchIcon } from 'lucide-react'
+import { ArrowRightIcon, ClockIcon, MapPinIcon, PhoneIcon, UsersIcon, WrenchIcon, type LucideIcon } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
 
@@ -7,6 +7,7 @@ import heroAlignment from '@/assets/brand/hero-alignment.jpg'
 import { Card } from '@/components/ui/card'
 import { useCatalog } from '@/features/catalog/use-catalog'
 import { useCurrentProfile } from '@/features/company/use-current-profile'
+import { PlateSearch } from '@/features/customers/plate-search'
 import { isWorkshopOpen } from '@/lib/business-hours'
 import { formatDate } from '@/lib/format'
 
@@ -41,27 +42,25 @@ export function DashboardPage() {
         </div>
       </section>
 
-      <div className="grid gap-4 md:grid-cols-2">
-        <Link to="/catalog" className="group">
-          <Card className="h-full gap-3 border-l-4 border-l-primary p-5 transition-shadow group-hover:shadow-md">
-            <div className="flex items-center justify-between">
-              <span className="flex size-10 items-center justify-center rounded-md bg-primary/10 text-primary">
-                <WrenchIcon className="size-5" />
-              </span>
-              <ArrowRightIcon className="size-5 text-muted-foreground transition-transform group-hover:translate-x-1" />
-            </div>
-            <div>
-              <p className="text-lg font-medium">{t('dashboard.catalogTile')}</p>
-              {serviceCount !== undefined && (
-                <p className="text-sm text-muted-foreground">
-                  {t('dashboard.catalogTileHint', { count: serviceCount })}
-                </p>
-              )}
-            </div>
-          </Card>
-        </Link>
+      <Card className="p-4 md:p-5">
+        <PlateSearch />
+      </Card>
 
-        <Card className="flex-row gap-0 overflow-hidden p-0">
+      <div className="grid gap-4 md:grid-cols-2">
+        <NavTile
+          to="/customers"
+          icon={UsersIcon}
+          title={t('dashboard.customersTile')}
+          hint={t('dashboard.customersTileHint')}
+        />
+        <NavTile
+          to="/catalog"
+          icon={WrenchIcon}
+          title={t('dashboard.catalogTile')}
+          hint={serviceCount === undefined ? undefined : t('dashboard.catalogTileHint', { count: serviceCount })}
+        />
+
+        <Card className="flex-row gap-0 overflow-hidden p-0 md:col-span-2">
           <img src={building} alt="" className="w-28 shrink-0 object-cover sm:w-36" />
           <div className="flex flex-col justify-center gap-2 p-4 text-sm">
             <p className="text-lg font-medium">{profile?.company?.name ?? t('brand.workshop')}</p>
@@ -83,5 +82,24 @@ export function DashboardPage() {
 
       <p className="text-sm text-muted-foreground">{t('dashboard.intro')}</p>
     </div>
+  )
+}
+
+function NavTile({ to, icon: Icon, title, hint }: { to: string; icon: LucideIcon; title: string; hint?: string }) {
+  return (
+    <Link to={to} className="group">
+      <Card className="h-full gap-3 border-l-4 border-l-primary p-5 transition-shadow group-hover:shadow-md">
+        <div className="flex items-center justify-between">
+          <span className="flex size-10 items-center justify-center rounded-md bg-primary/10 text-primary">
+            <Icon className="size-5" />
+          </span>
+          <ArrowRightIcon className="size-5 text-muted-foreground transition-transform group-hover:translate-x-1" />
+        </div>
+        <div>
+          <p className="text-lg font-medium">{title}</p>
+          {hint && <p className="text-sm text-muted-foreground">{hint}</p>}
+        </div>
+      </Card>
+    </Link>
   )
 }

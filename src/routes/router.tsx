@@ -3,12 +3,16 @@ import { createBrowserRouter, Navigate } from 'react-router'
 import { AppLayout } from '@/components/app-layout'
 import { CatalogItemPage } from '@/pages/catalog-item-page'
 import { CatalogPage } from '@/pages/catalog-page'
+import { CustomerFormPage } from '@/pages/customer-form-page'
+import { CustomerPage } from '@/pages/customer-page'
+import { CustomersPage } from '@/pages/customers-page'
 import { DashboardPage } from '@/pages/dashboard-page'
 import { ForgotPasswordPage } from '@/pages/forgot-password-page'
 import { LoginPage } from '@/pages/login-page'
 import { OnboardingPage } from '@/pages/onboarding-page'
 import { ResetPasswordPage } from '@/pages/reset-password-page'
 import { SignupPage } from '@/pages/signup-page'
+import { VehicleFormPage } from '@/pages/vehicle-form-page'
 
 import { GuestOnly, RequireAuth, RequireCompany } from './guards'
 
@@ -38,6 +42,12 @@ export const router = createBrowserRouter([
             element: <AppLayout />,
             children: [
               { index: true, path: '/', element: <DashboardPage /> },
+              { path: '/customers', element: <CustomersPage /> },
+              { path: '/customers/new', element: <CustomerFormPage /> },
+              { path: '/customers/:id', element: <CustomerPage /> },
+              { path: '/customers/:id/edit', element: <CustomerFormPage /> },
+              { path: '/customers/:id/vehicles/new', element: <VehicleFormPage /> },
+              { path: '/customers/:id/vehicles/:vehicleId', element: <VehicleFormPage /> },
               { path: '/catalog', element: <CatalogPage /> },
               { path: '/catalog/new', element: <CatalogItemPage /> },
               { path: '/catalog/:id', element: <CatalogItemPage /> },
