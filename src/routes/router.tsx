@@ -8,6 +8,8 @@ import { FleetCarPage, FleetPage } from '@/pages/fleet-page'
 import { RentalPage } from '@/pages/rental-page'
 import { RentalPrintPage } from '@/pages/rental-print-page'
 import { RentalsPage } from '@/pages/rentals-page'
+import { RoadsideJobPage } from '@/pages/roadside-job-page'
+import { RoadsidePage } from '@/pages/roadside-page'
 import { StatsPage } from '@/pages/stats-page'
 import { TireLabelPage } from '@/pages/tire-label-page'
 import { TireSetPage } from '@/pages/tire-set-page'
@@ -73,6 +75,9 @@ export const router = createBrowserRouter([
               { path: '/rentals/cars/new', element: <FleetCarPage /> },
               { path: '/rentals/cars/:id', element: <FleetCarPage /> },
               { path: '/rentals/:id', element: <RentalPage /> },
+              { path: '/roadside', element: <RoadsidePage /> },
+              { path: '/roadside/new', element: <RoadsideJobPage /> },
+              { path: '/roadside/:id', element: <RoadsideJobPage /> },
               { path: '/stats', element: <StatsPage /> },
               { path: '/debts', element: <DebtsPage /> },
               { path: '/orders', element: <OrdersPage /> },

@@ -127,7 +127,8 @@
     "stats": "Statistika",
     "debts": "Võlad",
     "tires": "Rehvihotell",
-    "rentals": "Autorent"
+    "rentals": "Autorent",
+    "roadside": "Puksiir"
   },
   "dashboard": {
     "welcome": "Tere, {{name}}!",
@@ -160,7 +161,11 @@
     "rentalsTile": "Autorent",
     "rentalsTileHint_one": "{{count}} auto kliendi käes",
     "rentalsTileHint_other": "{{count}} autot kliendi käes",
-    "rentalsTileNone": "Kõik autod on platsil"
+    "rentalsTileNone": "Kõik autod on platsil",
+    "roadsideTile": "Puksiir ja käivitusabi",
+    "roadsideTileHint_one": "{{count}} aktiivne väljakutse",
+    "roadsideTileHint_other": "{{count}} aktiivset väljakutset",
+    "roadsideTileNone": "Aktiivseid väljakutseid pole"
   },
   "config": {
     "title": "Rakendus pole seadistatud",
@@ -722,5 +727,56 @@
       ]
     },
     "carBusy": "See auto on sel ajal juba broneeritud. Vali teine aeg või auto."
+  },
+  "roadside": {
+    "title": "Puksiir ja käivitusabi",
+    "subtitle": "Väljakutsed, hind arvutatakse ise",
+    "add": "Uus väljakutse",
+    "newTitle": "Uus väljakutse",
+    "editTitle": "Väljakutse",
+    "create": "Salvesta väljakutse",
+    "tabs": {
+      "open": "Aktiivsed",
+      "done": "Tehtud"
+    },
+    "kinds": {
+      "tow": "Puksiir",
+      "jump_start": "Käivitusabi"
+    },
+    "zones": {
+      "city": "Tartu linnas",
+      "outside": "Väljaspool Tartut"
+    },
+    "statuses": {
+      "new": "Uus",
+      "on_way": "Teel",
+      "done": "Tehtud",
+      "cancelled": "Tühistatud"
+    },
+    "fields": {
+      "car": "Auto",
+      "pickup": "Kust",
+      "dropoff": "Kuhu",
+      "dropoffPlaceholder": "nt meie töökoda",
+      "km": "Kilomeetrid",
+      "kmHint": "Arvestatavad kilomeetrid (hinnakirja järgi)",
+      "driver": "Juht"
+    },
+    "orCaller": "…või helistaja nimi ja telefon",
+    "needContact": "Vali klient või sisesta helistaja nimi või telefon",
+    "kmRange": "Kilomeetrid 0–2000",
+    "priceCity": "Hind Tartu linnas: {{price}}",
+    "priceOutside": "{{perKm}}/km × {{km}} km, miinimum {{min}}",
+    "emptyOpen": "Aktiivseid väljakutseid pole.",
+    "emptyDone": "Tehtud väljakutseid pole.",
+    "onWay": "Olen teel",
+    "done": "Tehtud",
+    "navigate": "Navigeeri",
+    "cancel": "Tühista",
+    "bill": "Loo töökäsk (arve)",
+    "doneAt": "tehtud {{date}}",
+    "delete": "Kustuta",
+    "deleteTitle": "Kustutada väljakutse?",
+    "deleteDescription": "Väljakutse kustutatakse jäädavalt."
   }
 }

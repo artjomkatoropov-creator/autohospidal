@@ -127,7 +127,8 @@
     "stats": "Статистика",
     "debts": "Долги",
     "tires": "Шины",
-    "rentals": "Аренда"
+    "rentals": "Аренда",
+    "roadside": "Эвакуатор"
   },
   "dashboard": {
     "welcome": "Здравствуйте, {{name}}!",
@@ -168,7 +169,13 @@
     "rentalsTileHint_few": "{{count}} машины у клиентов",
     "rentalsTileHint_many": "{{count}} машин у клиентов",
     "rentalsTileHint_other": "{{count}} машины у клиентов",
-    "rentalsTileNone": "Все машины на месте"
+    "rentalsTileNone": "Все машины на месте",
+    "roadsideTile": "Эвакуатор и запуск",
+    "roadsideTileHint_one": "{{count}} активный вызов",
+    "roadsideTileHint_few": "{{count}} активных вызова",
+    "roadsideTileHint_many": "{{count}} активных вызовов",
+    "roadsideTileHint_other": "{{count}} активного вызова",
+    "roadsideTileNone": "Активных вызовов нет"
   },
   "config": {
     "title": "Приложение не настроено",
@@ -752,5 +759,56 @@
       ]
     },
     "carBusy": "Эта машина на это время уже занята. Выберите другое время или машину."
+  },
+  "roadside": {
+    "title": "Эвакуатор и запуск двигателя",
+    "subtitle": "Вызовы, цена считается сама",
+    "add": "Новый вызов",
+    "newTitle": "Новый вызов",
+    "editTitle": "Вызов",
+    "create": "Сохранить вызов",
+    "tabs": {
+      "open": "Активные",
+      "done": "Выполненные"
+    },
+    "kinds": {
+      "tow": "Эвакуатор",
+      "jump_start": "Запуск двигателя"
+    },
+    "zones": {
+      "city": "По Тарту",
+      "outside": "За Тарту"
+    },
+    "statuses": {
+      "new": "Новый",
+      "on_way": "В пути",
+      "done": "Выполнен",
+      "cancelled": "Отменён"
+    },
+    "fields": {
+      "car": "Автомобиль",
+      "pickup": "Откуда",
+      "dropoff": "Куда",
+      "dropoffPlaceholder": "например наша мастерская",
+      "km": "Километры",
+      "kmHint": "Оплачиваемые километры (по прайсу)",
+      "driver": "Водитель"
+    },
+    "orCaller": "…или имя и телефон звонящего",
+    "needContact": "Выберите клиента или введите имя или телефон звонящего",
+    "kmRange": "Километры 0–2000",
+    "priceCity": "Цена по Тарту: {{price}}",
+    "priceOutside": "{{perKm}}/км × {{km}} км, минимум {{min}}",
+    "emptyOpen": "Активных вызовов нет.",
+    "emptyDone": "Выполненных вызовов нет.",
+    "onWay": "Выехал",
+    "done": "Выполнен",
+    "navigate": "Навигация",
+    "cancel": "Отменить",
+    "bill": "Создать заказ-наряд (счёт)",
+    "doneAt": "выполнен {{date}}",
+    "delete": "Удалить",
+    "deleteTitle": "Удалить вызов?",
+    "deleteDescription": "Вызов будет удалён навсегда."
   }
 }

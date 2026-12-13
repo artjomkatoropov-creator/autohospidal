@@ -67,6 +67,7 @@ Autohospidal — CRM для автосервиса **Autohospidal OÜ** (Тар�
 - `tire_sets` — id, company_id, customer_id, vehicle_id, season (`summer`|`winter_studded`|`winter_friction`|`all_season`), brand, size, quantity, with_rims, tread_mm, location (место хранения, одно место = один комплект), status (`stored`|`returned`), stored_at, returned_at, reminded_at, notes; смотрят и двигают все сотрудники, удаляют owner/admin
 - `fleet_cars` — машины компании для аренды: plate, make, model, year, description, daily_price_cents (25 €), replacement_price_cents (30 €), deposit_cents (200 €), is_active
 - `rentals` — car_id, customer_id (обнуляется при удалении клиента), work_order_id (подменная машина к ремонту), kind (`rental`|`replacement`), status (`booked`|`active`|`returned`|`cancelled`), starts_at/ends_at, handed_over_at/returned_at, daily_price_cents, days и total_cents (считает база, опоздание добавляет дни), deposit_cents + deposit_status, conditions_confirmed (21+, стаж 2+ — галочка, без личного кода), mileage_out/in; одна машина не бронируется дважды (exclusion constraint); только owner/admin
+- `roadside_jobs` — эвакуатор/запуск: kind (`tow`|`jump_start`), zone (`city`|`outside`), status (`new`|`on_way`|`done`|`cancelled`), customer_id или contact_name/contact_phone, vehicle_id или car_text, pickup/dropoff_address, distance_km, unit_price_cents + min_charge_cents (копия прайса), price_cents (считает база: по городу фиксированная, за городом км × цена, но не меньше минимума), assigned_to (водитель видит свои вызовы и меняет только статус, км, заметки), work_order_id; `roadside_to_work_order()` выставляет вызов заказ-нарядом
 - `notifications` — id, company_id, customer_id, work_order_id, template (`order_ready`|`tire_season`), channel (`email`|`sms`), language, recipient (только email/телефон самого клиента — проверяет триггер), subject, body, status (`manual`|`queued`|`sent`|`failed`), error, sent_at; статус `sent`/`failed` ставит только Edge Function `send-notification` (service role). Настройка почты: `docs/email-setup.md`
 
 Правила схемы:
@@ -159,4 +160,4 @@ supabase/
 7. ✅ Календарь записей (Пн–Пт 9–18, по мастерам).
 8. ✅ Уведомление «машина готова» (автоотправка писем после подключения Resend, см. `docs/email-setup.md`).
 9. ✅ Статистика и долги.
-10. ✅ Шинный отель. 11. ✅ Аренда и подменный авто. 12. Эвакуатор. 13. Онлайн-запись для сайта.
+10. ✅ Шинный отель. 11. ✅ Аренда и подменный авто. 12. ✅ Эвакуатор. 13. Онлайн-запись для сайта.

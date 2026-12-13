@@ -1,4 +1,4 @@
-import { ArrowRightIcon, BanknoteIcon, CalendarDaysIcon, CarFrontIcon, ChartColumnIcon, CircleDotIcon, ClipboardListIcon, ClockIcon, MapPinIcon, PhoneIcon, UsersIcon, WrenchIcon, type LucideIcon } from 'lucide-react'
+import { ArrowRightIcon, BanknoteIcon, CalendarDaysIcon, CarFrontIcon, ChartColumnIcon, CircleDotIcon, ClipboardListIcon, ClockIcon, MapPinIcon, PhoneIcon, TruckIcon, UsersIcon, WrenchIcon, type LucideIcon } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
 
@@ -7,6 +7,7 @@ import heroAlignment from '@/assets/brand/hero-alignment.jpg'
 import { Card } from '@/components/ui/card'
 import { useDebts } from '@/features/finance/use-finance'
 import { useOpenRentals } from '@/features/rentals/use-rentals'
+import { useRoadsideJobs } from '@/features/roadside/use-roadside'
 import { useTireSets } from '@/features/tires/use-tires'
 import { AppointmentBlock } from '@/features/appointments/appointment-block'
 import { useAppointments } from '@/features/appointments/use-appointments'
@@ -28,6 +29,7 @@ export function DashboardPage() {
   const debts = useDebts(isManager)
   const tires = useTireSets('stored')
   const rentals = useOpenRentals(isManager)
+  const roadside = useRoadsideJobs(true)
   const serviceCount = catalog.data?.filter((i) => i.is_active).length
 
   return (
@@ -99,6 +101,18 @@ export function DashboardPage() {
             }
           />
         )}
+        <NavTile
+          to="/roadside"
+          icon={TruckIcon}
+          title={t('dashboard.roadsideTile')}
+          hint={
+            roadside.data
+              ? roadside.data.length > 0
+                ? t('dashboard.roadsideTileHint', { count: roadside.data.length })
+                : t('dashboard.roadsideTileNone')
+              : undefined
+          }
+        />
         {isManager && (
           <NavTile
             to="/rentals"

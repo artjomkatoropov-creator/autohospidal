@@ -499,6 +499,124 @@ export type Database = {
           },
         ]
       }
+      roadside_jobs: {
+        Row: {
+          assigned_to: string | null
+          car_text: string | null
+          company_id: string
+          contact_name: string | null
+          contact_phone: string | null
+          created_at: string
+          created_by: string | null
+          customer_id: string | null
+          distance_km: number | null
+          done_at: string | null
+          dropoff_address: string | null
+          id: string
+          kind: string
+          min_charge_cents: number | null
+          notes: string | null
+          pickup_address: string | null
+          price_cents: number
+          scheduled_at: string | null
+          status: string
+          unit_price_cents: number
+          updated_at: string
+          vehicle_id: string | null
+          work_order_id: string | null
+          zone: string
+        }
+        ComputedFields: never
+        Insert: {
+          assigned_to?: string | null
+          car_text?: string | null
+          company_id: string
+          contact_name?: string | null
+          contact_phone?: string | null
+          created_at?: string
+          created_by?: string | null
+          customer_id?: string | null
+          distance_km?: number | null
+          done_at?: string | null
+          dropoff_address?: string | null
+          id?: string
+          kind: string
+          min_charge_cents?: number | null
+          notes?: string | null
+          pickup_address?: string | null
+          price_cents?: number
+          scheduled_at?: string | null
+          status?: string
+          unit_price_cents: number
+          updated_at?: string
+          vehicle_id?: string | null
+          work_order_id?: string | null
+          zone?: string
+        }
+        Update: {
+          assigned_to?: string | null
+          car_text?: string | null
+          company_id?: string
+          contact_name?: string | null
+          contact_phone?: string | null
+          created_at?: string
+          created_by?: string | null
+          customer_id?: string | null
+          distance_km?: number | null
+          done_at?: string | null
+          dropoff_address?: string | null
+          id?: string
+          kind?: string
+          min_charge_cents?: number | null
+          notes?: string | null
+          pickup_address?: string | null
+          price_cents?: number
+          scheduled_at?: string | null
+          status?: string
+          unit_price_cents?: number
+          updated_at?: string
+          vehicle_id?: string | null
+          work_order_id?: string | null
+          zone?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "roadside_jobs_assigned_to_company_id_fkey"
+            columns: ["assigned_to", "company_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id", "company_id"]
+          },
+          {
+            foreignKeyName: "roadside_jobs_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "roadside_jobs_customer_id_company_id_fkey"
+            columns: ["customer_id", "company_id"]
+            isOneToOne: false
+            referencedRelation: "customers"
+            referencedColumns: ["id", "company_id"]
+          },
+          {
+            foreignKeyName: "roadside_jobs_vehicle_id_company_id_fkey"
+            columns: ["vehicle_id", "company_id"]
+            isOneToOne: false
+            referencedRelation: "vehicles"
+            referencedColumns: ["id", "company_id"]
+          },
+          {
+            foreignKeyName: "roadside_jobs_work_order_id_company_id_fkey"
+            columns: ["work_order_id", "company_id"]
+            isOneToOne: false
+            referencedRelation: "work_orders"
+            referencedColumns: ["id", "company_id"]
+          },
+        ]
+      }
       service_catalog: {
         Row: {
           category: string
@@ -929,6 +1047,7 @@ export type Database = {
       current_company_id: { Args: Record<PropertyKey, never>; Returns: string }
       current_user_role: { Args: Record<PropertyKey, never>; Returns: string }
       is_manager: { Args: Record<PropertyKey, never>; Returns: boolean }
+      roadside_to_work_order: { Args: { p_job_id: string }; Returns: string }
       start_work_order_from_appointment: {
         Args: { p_appointment_id: string }
         Returns: string
