@@ -4,6 +4,7 @@ import { ErrorState } from '@/components/error-state'
 import { FullPageSpinner } from '@/components/full-page-spinner'
 import { useAuth } from '@/features/auth/auth-context'
 import { useCurrentProfile } from '@/features/company/use-current-profile'
+import { AccessDisabledPage } from '@/pages/access-disabled-page'
 
 /** Only for logged-out visitors (login, signup). Logged-in users go to the app. */
 export function GuestOnly() {
@@ -28,6 +29,7 @@ export function RequireCompany({ withCompany }: { withCompany: boolean }) {
   if (profile.isError) return <ErrorState onRetry={() => void profile.refetch()} />
 
   const hasCompany = profile.data !== null
+  if (withCompany && profile.data && !profile.data.is_active) return <AccessDisabledPage />
   if (withCompany && !hasCompany) return <Navigate to="/onboarding" replace />
   if (!withCompany && hasCompany) return <Navigate to="/" replace />
   return <Outlet />

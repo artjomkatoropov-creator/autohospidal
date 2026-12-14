@@ -400,12 +400,33 @@ export type Database = {
           },
         ]
       }
+      platform_settings: {
+        Row: {
+          key: string
+          updated_at: string
+          value: NonNullable<Json>
+        }
+        ComputedFields: never
+        Insert: {
+          key: string
+          updated_at?: string
+          value: NonNullable<Json>
+        }
+        Update: {
+          key?: string
+          updated_at?: string
+          value?: NonNullable<Json>
+        }
+        Relationships: []
+      }
       profiles: {
         Row: {
           company_id: string
           created_at: string
+          deactivated_at: string | null
           full_name: string
           id: string
+          is_active: boolean
           phone: string | null
           role: string
           updated_at: string
@@ -414,8 +435,10 @@ export type Database = {
         Insert: {
           company_id: string
           created_at?: string
+          deactivated_at?: string | null
           full_name: string
           id: string
+          is_active?: boolean
           phone?: string | null
           role: string
           updated_at?: string
@@ -423,8 +446,10 @@ export type Database = {
         Update: {
           company_id?: string
           created_at?: string
+          deactivated_at?: string | null
           full_name?: string
           id?: string
+          is_active?: boolean
           phone?: string | null
           role?: string
           updated_at?: string
@@ -730,6 +755,63 @@ export type Database = {
         Relationships: [
           {
             foreignKeyName: "service_catalog_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      staff_invitations: {
+        Row: {
+          accepted_at: string | null
+          accepted_by: string | null
+          company_id: string
+          created_at: string
+          created_by: string | null
+          email: string
+          expires_at: string
+          full_name: string
+          id: string
+          revoked_at: string | null
+          role: string
+          token_hash: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          accepted_at?: string | null
+          accepted_by?: string | null
+          company_id: string
+          created_at?: string
+          created_by?: string | null
+          email: string
+          expires_at?: string
+          full_name: string
+          id?: string
+          revoked_at?: string | null
+          role: string
+          token_hash: string
+          updated_at?: string
+        }
+        Update: {
+          accepted_at?: string | null
+          accepted_by?: string | null
+          company_id?: string
+          created_at?: string
+          created_by?: string | null
+          email?: string
+          expires_at?: string
+          full_name?: string
+          id?: string
+          revoked_at?: string | null
+          role?: string
+          token_hash?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "staff_invitations_company_id_fkey"
             columns: ["company_id"]
             isOneToOne: false
             referencedRelation: "companies"
@@ -1080,8 +1162,26 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      accept_staff_invitation: { Args: { p_token: string }; Returns: string }
       can_edit_work_order: { Args: { p_order_id: string }; Returns: boolean }
       can_view_work_order: { Args: { p_order_id: string }; Returns: boolean }
+      company_signup_open: {
+        Args: Record<PropertyKey, never>
+        Returns: boolean
+      }
+      company_staff: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          created_at: string
+          email: string
+          full_name: string
+          id: string
+          is_active: boolean
+          last_sign_in_at: string
+          phone: string
+          role: string
+        }[]
+      }
       company_stats: { Args: { p_from: string; p_to: string }; Returns: Json }
       create_company: {
         Args: {
@@ -1097,6 +1197,11 @@ export type Database = {
       }
       current_company_id: { Args: Record<PropertyKey, never>; Returns: string }
       current_user_role: { Args: Record<PropertyKey, never>; Returns: string }
+      hash_token: { Args: { p_token: string }; Returns: string }
+      invite_staff: {
+        Args: { p_email: string; p_full_name: string; p_role: string }
+        Returns: string
+      }
       is_manager: { Args: Record<PropertyKey, never>; Returns: boolean }
       public_book: {
         Args: {
@@ -1119,9 +1224,14 @@ export type Database = {
         Returns: string[]
       }
       roadside_to_work_order: { Args: { p_job_id: string }; Returns: string }
+      staff_invitation_info: { Args: { p_token: string }; Returns: Json }
       start_work_order_from_appointment: {
         Args: { p_appointment_id: string }
         Returns: string
+      }
+      update_staff_member: {
+        Args: { p_active: boolean; p_role: string; p_user: string }
+        Returns: undefined
       }
       work_orders_recalculate: {
         Args: { p_order_id: string }

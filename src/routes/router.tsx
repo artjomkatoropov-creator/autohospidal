@@ -26,6 +26,8 @@ import { OnboardingPage } from '@/pages/onboarding-page'
 import { OrderNewPage } from '@/pages/order-new-page'
 import { OrderPage } from '@/pages/order-page'
 import { OrderPrintPage } from '@/pages/order-print-page'
+import { InvitePage } from '@/pages/invite-page'
+import { StaffPage } from '@/pages/staff-page'
 import { OnlineBookingPage } from '@/pages/online-booking-page'
 import { OrdersPage } from '@/pages/orders-page'
 import { PublicBookingPage } from '@/pages/public-booking-page'
@@ -45,6 +47,8 @@ export const router = createBrowserRouter([
       { path: '/forgot-password', element: <ForgotPasswordPage /> },
     ],
   },
+  // Invitation link for new staff: works logged in or not.
+  { path: '/invite/:token', element: <InvitePage /> },
   // Public page for the company's website: works logged in or not.
   { path: '/book/:slug', element: <PublicBookingPage /> },
   // Opened from the email link; works whether or not the link logged the user in.
@@ -79,6 +83,7 @@ export const router = createBrowserRouter([
               { path: '/rentals/cars/new', element: <FleetCarPage /> },
               { path: '/rentals/cars/:id', element: <FleetCarPage /> },
               { path: '/rentals/:id', element: <RentalPage /> },
+              { path: '/staff', element: <StaffPage /> },
               { path: '/online-booking', element: <OnlineBookingPage /> },
               { path: '/roadside', element: <RoadsidePage /> },
               { path: '/roadside/new', element: <RoadsideJobPage /> },

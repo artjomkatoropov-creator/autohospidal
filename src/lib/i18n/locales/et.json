@@ -129,7 +129,8 @@
     "tires": "Rehvihotell",
     "rentals": "Autorent",
     "roadside": "Puksiir",
-    "onlineBooking": "Veebibroneering"
+    "onlineBooking": "Veebibroneering",
+    "staff": "Töötajad"
   },
   "dashboard": {
     "welcome": "Tere, {{name}}!",
@@ -843,6 +844,66 @@
         "rate_limited": "Liiga palju broneeringuid. Palun helistage meile.",
         "unknown": "Midagi läks valesti. Proovi uuesti või helista meile."
       }
+    }
+  },
+  "staff": {
+    "title": "Töötajad",
+    "subtitle": "Kutsed, ametid ja ligipääs",
+    "listTitle": "Meeskond",
+    "you": "Sina",
+    "inactive": "Ligipääs välja lülitatud",
+    "lastLogin": "Viimati sees {{date}}",
+    "neverLoggedIn": "Pole veel sisse loginud",
+    "role": "Amet",
+    "deactivate": "Lülita ligipääs välja",
+    "activate": "Lülita ligipääs sisse",
+    "deactivateTitle": "Lülitada {{name}} ligipääs välja?",
+    "deactivateText": "Töötaja ei pääse enam rakendusse. Tema töökäsud ja ajalugu jäävad alles. Ligipääsu saab hiljem tagasi lülitada.",
+    "inviteTitle": "Kutsu töötaja",
+    "inviteHint": "Rakendus loob ühekordse lingi (kehtib 7 päeva). Saada see töötajale WhatsAppis või e-postiga.",
+    "fullName": "Nimi",
+    "emailHint": "Selle e-postiga logib töötaja sisse",
+    "nameRequired": "Sisesta nimi",
+    "roleHints": {
+      "mechanic": "näeb ainult oma töökäske",
+      "admin": "kliendid, töökäsud, kalender, hinnakiri"
+    },
+    "createInvite": "Loo kutse link",
+    "alreadyStaff": "See inimene on juba töötaja",
+    "inviteReady": "Kutse {{name}} jaoks on valmis:",
+    "inviteOnce": "Link näidatakse ainult üks kord. Kui kaotad selle, loo uus kutse.",
+    "copyMessage": "Kopeeri sõnum",
+    "sendEmail": "Saada e-postiga",
+    "inviteAnother": "Kutsu veel keegi",
+    "inviteSubject": "Kutse Autohospidali rakendusse",
+    "inviteMessage": "Tere! {{company}} kutsub sind töötajana rakendusse. Ava link ja loo parool: {{link}}",
+    "openInvitations": "Ootel kutsed",
+    "validUntil": "kehtib kuni {{date}}",
+    "expired": "aegunud",
+    "revoke": "Tühista kutse",
+    "signupClosed": "Uute ettevõtete registreerimine on suletud. Kui oled töötaja, palu omanikult kutse link.",
+    "disabled": {
+      "title": "Ligipääs on välja lülitatud",
+      "text": "Omanik on sinu ligipääsu välja lülitanud. Küsimuste korral võta temaga ühendust."
+    },
+    "invite": {
+      "title": "Kutse töötajaks",
+      "subtitle": "{{company}} · {{role}}",
+      "invalid": "Kutse link on vale.",
+      "used": "Seda kutset on juba kasutatud. Logi sisse oma parooliga.",
+      "expired": "Kutse on aegunud. Palu omanikult uus link.",
+      "revoked": "Kutse on tühistatud. Palu omanikult uus link.",
+      "hello": "Tere, {{name}}!",
+      "newPassword": "Loo parool",
+      "createAndJoin": "Loo parool ja liitu",
+      "loginAndJoin": "Logi sisse ja liitu",
+      "haveAccount": "Mul on juba konto",
+      "noAccount": "Mul pole veel kontot",
+      "join": "Liitu: {{company}}",
+      "otherAccount": "Oled sisse loginud teise kontoga. See kutse on teisele e-postile.",
+      "loggedInAs": "Sisse logitud: {{email}}",
+      "alreadyMember": "See konto kuulub juba teise ettevõttesse.",
+      "checkEmail": "Saatsime kinnituslingi aadressile {{email}}. Kinnita e-post ja ava kutse link uuesti."
     }
   }
 }

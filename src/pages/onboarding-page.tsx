@@ -15,6 +15,7 @@ import {
   type OnboardingValues,
 } from '@/features/company/schemas'
 import { useCreateCompany } from '@/features/company/use-create-company'
+import { useSignupOpen } from '@/features/staff/use-staff'
 import { errorToKey } from '@/lib/errors'
 
 export function OnboardingPage() {
@@ -34,6 +35,7 @@ export function OnboardingPage() {
     },
   })
   const { errors } = formState
+  const signupOpen = useSignupOpen()
 
   return (
     <AuthLayout
@@ -45,7 +47,10 @@ export function OnboardingPage() {
         </Button>
       }
     >
-      {/* After success the profile reloads and the route guard opens the app. */}
+      {signupOpen.data === false ? (
+        <p className="text-muted-foreground">{t('staff.signupClosed')}</p>
+      ) : (
+      /* After success the profile reloads and the route guard opens the app. */
       <form noValidate onSubmit={handleSubmit((v) => createCompany.mutate(v))}>
         <FieldGroup>
           {createCompany.error && (
@@ -119,6 +124,7 @@ export function OnboardingPage() {
           <SubmitButton isPending={createCompany.isPending}>{t('onboarding.submit')}</SubmitButton>
         </FieldGroup>
       </form>
+      )}
     </AuthLayout>
   )
 }
