@@ -62,6 +62,7 @@ function SettingsCard({ settings }: { settings: Settings | null }) {
   const { data: profile } = useCurrentProfile()
   const save = useSaveBookingSettings()
   const [enabled, setEnabled] = useState(settings?.enabled ?? true)
+  const [accounts, setAccounts] = useState(settings?.accounts_enabled ?? true)
   const [slug, setSlug] = useState(settings?.slug ?? slugify(profile?.company?.name ?? ''))
   const [capacity, setCapacity] = useState(String(settings?.capacity ?? 2))
   const [daysAhead, setDaysAhead] = useState(String(settings?.days_ahead ?? 30))
@@ -77,7 +78,7 @@ function SettingsCard({ settings }: { settings: Settings | null }) {
     if (!Number.isInteger(days) || days < 1 || days > 90) return setError('booking.daysInvalid')
     setError(null)
     setSaved(false)
-    save.mutate({ enabled, slug, capacity: cap, days_ahead: days }, { onSuccess: () => setSaved(true) })
+    save.mutate({ enabled, slug, capacity: cap, days_ahead: days, accounts_enabled: accounts }, { onSuccess: () => setSaved(true) })
   }
 
   return (
@@ -95,6 +96,15 @@ function SettingsCard({ settings }: { settings: Settings | null }) {
               <FieldLabel htmlFor="enabled" className="font-normal">
                 {t('booking.enabled')}
               </FieldLabel>
+            </Field>
+            <Field orientation="horizontal">
+              <Checkbox id="accounts" checked={accounts} onCheckedChange={(v) => setAccounts(v === true)} />
+              <div className="flex flex-col gap-1">
+                <FieldLabel htmlFor="accounts" className="font-normal">
+                  {t('booking.accountsEnabled')}
+                </FieldLabel>
+                <p className="text-sm text-muted-foreground">{t('booking.accountsHint')}</p>
+              </div>
             </Field>
             <TextField
               id="slug"
@@ -139,6 +149,9 @@ function LinkCard({ slug, enabled }: { slug: string; enabled: boolean }) {
       </CardHeader>
       <CardContent className="flex flex-col gap-3 text-sm">
         <code className="rounded-md bg-muted px-3 py-2 break-all">{url}</code>
+        <p className="text-muted-foreground">
+          {t('booking.cabinetLink')} <code className="break-all">{`${window.location.origin}/c/${slug}`}</code>
+        </p>
         <div className="flex flex-wrap gap-2">
           <Button variant="outline" size="sm" onClick={() => copy(url)}>
             <CopyIcon />

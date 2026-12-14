@@ -129,6 +129,7 @@ export type Database = {
       }
       booking_settings: {
         Row: {
+          accounts_enabled: boolean
           capacity: number
           company_id: string
           created_at: string
@@ -139,6 +140,7 @@ export type Database = {
         }
         ComputedFields: never
         Insert: {
+          accounts_enabled?: boolean
           capacity?: number
           company_id: string
           created_at?: string
@@ -148,6 +150,7 @@ export type Database = {
           updated_at?: string
         }
         Update: {
+          accounts_enabled?: boolean
           capacity?: number
           company_id?: string
           created_at?: string
@@ -202,6 +205,46 @@ export type Database = {
           vat_number?: string | null
         }
         Relationships: []
+      }
+      customer_accounts: {
+        Row: {
+          company_id: string
+          created_at: string
+          customer_id: string
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          company_id: string
+          created_at?: string
+          customer_id: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          company_id?: string
+          created_at?: string
+          customer_id?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "customer_accounts_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "customer_accounts_customer_id_company_id_fkey"
+            columns: ["customer_id", "company_id"]
+            isOneToOne: false
+            referencedRelation: "customers"
+            referencedColumns: ["id", "company_id"]
+          },
+        ]
       }
       customers: {
         Row: {
@@ -1196,6 +1239,7 @@ export type Database = {
         Returns: string
       }
       current_company_id: { Args: Record<PropertyKey, never>; Returns: string }
+      current_customer_id: { Args: Record<PropertyKey, never>; Returns: string }
       current_user_role: { Args: Record<PropertyKey, never>; Returns: string }
       hash_token: { Args: { p_token: string }; Returns: string }
       invite_staff: {
@@ -1203,6 +1247,7 @@ export type Database = {
         Returns: string
       }
       is_manager: { Args: Record<PropertyKey, never>; Returns: boolean }
+      my_customer_account: { Args: Record<PropertyKey, never>; Returns: Json }
       public_book: {
         Args: {
           p_car: string
@@ -1222,6 +1267,17 @@ export type Database = {
       public_booking_slots: {
         Args: { p_date: string; p_service_id: string; p_slug: string }
         Returns: string[]
+      }
+      public_portal_info: { Args: { p_slug: string }; Returns: Json }
+      register_customer: {
+        Args: {
+          p_language: string
+          p_marketing: boolean
+          p_name: string
+          p_phone: string
+          p_slug: string
+        }
+        Returns: string
       }
       roadside_to_work_order: { Args: { p_job_id: string }; Returns: string }
       staff_invitation_info: { Args: { p_token: string }; Returns: Json }

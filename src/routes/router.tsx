@@ -28,6 +28,8 @@ import { OrderPage } from '@/pages/order-page'
 import { OrderPrintPage } from '@/pages/order-print-page'
 import { InvitePage } from '@/pages/invite-page'
 import { MePage } from '@/pages/me-page'
+import { PortalLoginPage, PortalSignupPage } from '@/pages/portal-auth-pages'
+import { PortalPage } from '@/pages/portal-page'
 import { StaffMemberPage } from '@/pages/staff-member-page'
 import { StaffPage } from '@/pages/staff-page'
 import { OnlineBookingPage } from '@/pages/online-booking-page'
@@ -49,6 +51,10 @@ export const router = createBrowserRouter([
       { path: '/forgot-password', element: <ForgotPasswordPage /> },
     ],
   },
+  // Customer cabinet: own login, never inside the CRM.
+  { path: '/c/:slug', element: <PortalPage /> },
+  { path: '/c/:slug/login', element: <PortalLoginPage /> },
+  { path: '/c/:slug/signup', element: <PortalSignupPage /> },
   // Invitation link for new staff: works logged in or not.
   { path: '/invite/:token', element: <InvitePage /> },
   // Public page for the company's website: works logged in or not.
