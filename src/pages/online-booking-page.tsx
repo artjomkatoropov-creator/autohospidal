@@ -63,6 +63,7 @@ function SettingsCard({ settings }: { settings: Settings | null }) {
   const save = useSaveBookingSettings()
   const [enabled, setEnabled] = useState(settings?.enabled ?? true)
   const [accounts, setAccounts] = useState(settings?.accounts_enabled ?? true)
+  const [requireAccount, setRequireAccount] = useState(settings?.require_account ?? false)
   const [slug, setSlug] = useState(settings?.slug ?? slugify(profile?.company?.name ?? ''))
   const [capacity, setCapacity] = useState(String(settings?.capacity ?? 2))
   const [daysAhead, setDaysAhead] = useState(String(settings?.days_ahead ?? 30))
@@ -78,7 +79,7 @@ function SettingsCard({ settings }: { settings: Settings | null }) {
     if (!Number.isInteger(days) || days < 1 || days > 90) return setError('booking.daysInvalid')
     setError(null)
     setSaved(false)
-    save.mutate({ enabled, slug, capacity: cap, days_ahead: days, accounts_enabled: accounts }, { onSuccess: () => setSaved(true) })
+    save.mutate({ enabled, slug, capacity: cap, days_ahead: days, accounts_enabled: accounts, require_account: accounts && requireAccount }, { onSuccess: () => setSaved(true) })
   }
 
   return (
@@ -106,6 +107,17 @@ function SettingsCard({ settings }: { settings: Settings | null }) {
                 <p className="text-sm text-muted-foreground">{t('booking.accountsHint')}</p>
               </div>
             </Field>
+            {accounts && (
+              <Field orientation="horizontal" className="pl-6">
+                <Checkbox id="requireAccount" checked={requireAccount} onCheckedChange={(v) => setRequireAccount(v === true)} />
+                <div className="flex flex-col gap-1">
+                  <FieldLabel htmlFor="requireAccount" className="font-normal">
+                    {t('booking.requireAccount')}
+                  </FieldLabel>
+                  <p className="text-sm text-muted-foreground">{t('booking.requireAccountHint')}</p>
+                </div>
+              </Field>
+            )}
             <TextField
               id="slug"
               label={t('booking.slug')}
@@ -230,8 +242,9 @@ function LatestCard() {
                 {formatDateTime(b.starts_at)} · {b.title}
               </span>
               <span className="text-muted-foreground">
-                {[b.contact_name, b.car_text].filter(Boolean).join(' · ')}
+                {[b.customer?.name ?? b.contact_name, b.vehicle?.plate ?? b.car_text].filter(Boolean).join(' · ')}
                 {b.status !== 'scheduled' && ` · ${t(`calendar.statuses.${b.status as 'scheduled'}`)}`}
+                {b.customer && <span className="ml-2 rounded bg-primary/10 px-1.5 py-0.5 text-xs text-primary">{t('booking.fromCabinet')}</span>}
               </span>
               <span className="text-xs text-muted-foreground">{t('booking.receivedAt', { date: formatDateTime(b.created_at) })}</span>
             </Link>

@@ -13,6 +13,7 @@ import { FieldGroup } from '@/components/ui/field'
 import { useAuth } from '@/features/auth/auth-context'
 import { ConsentBoxes } from '@/features/portal/consent-boxes'
 import { PortalLayout } from '@/features/portal/portal-layout'
+import { clearSignupPrefill, readSignupPrefill } from '@/features/portal/prefill'
 import { validPassword } from '@/features/portal/validation'
 import { portalLanguage, registerErrorKey, usePortalInfo, useRegisterCustomer } from '@/features/portal/use-portal'
 import { errorToKey } from '@/lib/errors'
@@ -89,7 +90,7 @@ export function PortalSignupPage() {
   const info = usePortalInfo(slug)
   const { session, isLoading } = useAuth()
   const register = useRegisterCustomer(slug)
-  const [f, setF] = useState({ name: '', phone: '', email: '', password: '', confirm: '' })
+  const [f, setF] = useState(() => ({ name: '', phone: '', email: '', ...readSignupPrefill(slug), password: '', confirm: '' }))
   const [consent, setConsent] = useState(false)
   const [marketing, setMarketing] = useState(false)
   const [error, setError] = useState<TranslationKey | null>(null)
@@ -115,6 +116,7 @@ export function PortalSignupPage() {
     setError(null)
     setPending(true)
     // Name and phone wait in this browser until the email is confirmed (no personal data in the URL).
+    clearSignupPrefill(slug)
     sessionStorage.setItem(`portal-signup:${slug}`, JSON.stringify({ name: f.name.trim(), phone: f.phone.trim(), marketing }))
     const { data, error: err } = await supabase.auth.signUp({
       email: f.email.trim(),
