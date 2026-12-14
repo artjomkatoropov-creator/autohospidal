@@ -25,7 +25,11 @@ body = body.replace(
     "select no_plan();\n"
     "create temp table _out (n serial, line text);\n"
     "grant all on _out to public;\n"
-    "grant all on sequence _out_n_seq to public;", 1)
+    "grant all on sequence _out_n_seq to public;\n"
+    # Tests create their own companies: open company sign-up inside the
+    # test transaction only (rolled back with everything else).
+    "insert into public.platform_settings (key, value) values ('company_signup_open', 'true'::jsonb)\n"
+    "  on conflict (key) do update set value = excluded.value;", 1)
 body = re.sub(
     r"^select (ok|isnt|is|throws_ok|lives_ok|results_eq|is_empty|isnt_empty)\(",
     r"insert into _out (line) select \1(", body, flags=re.M)

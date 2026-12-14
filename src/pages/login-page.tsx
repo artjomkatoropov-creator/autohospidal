@@ -8,6 +8,7 @@ import { SubmitButton } from '@/components/submit-button'
 import { TextField } from '@/components/text-field'
 import { TextLink } from '@/components/text-link'
 import { FieldGroup } from '@/components/ui/field'
+import { PORTAL_SLUG } from '@/features/staff/portal-slug'
 import { useSignupOpen } from '@/features/staff/use-staff'
 import { loginSchema, type LoginValues } from '@/features/auth/schemas'
 import { useSignIn } from '@/features/auth/use-auth-actions'
@@ -28,10 +29,18 @@ export function LoginPage() {
       title={t('auth.login.title')}
       description={t('auth.login.subtitle')}
       footer={
-        signupOpen.data !== false && (
+        signupOpen.data !== false ? (
           <p>
             {t('auth.login.noAccount')} <TextLink to="/signup">{t('auth.login.toSignup')}</TextLink>
           </p>
+        ) : (
+          PORTAL_SLUG && (
+            <p>
+              {t('staff.areYouCustomer')} <TextLink to={`/c/${PORTAL_SLUG}/login`}>{t('staff.toCustomerCabinet')}</TextLink>
+              {' · '}
+              <TextLink to={`/book/${PORTAL_SLUG}`}>{t('portal.guest.button')}</TextLink>
+            </p>
+          )
         )
       }
     >

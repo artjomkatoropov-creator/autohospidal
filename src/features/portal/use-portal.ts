@@ -13,6 +13,7 @@ const portalSchema = z.object({
   }),
   accounts_enabled: z.boolean(),
   booking_enabled: z.boolean(),
+  guest_booking: z.boolean(),
 })
 export type PortalInfo = z.infer<typeof portalSchema>
 

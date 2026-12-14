@@ -961,7 +961,12 @@
       "alreadyMember": "See konto kuulub juba teise ettevõttesse.",
       "checkEmail": "Saatsime kinnituslingi aadressile {{email}}. Kinnita e-post ja ava kutse link uuesti."
     },
-    "results": "Tulemused"
+    "results": "Tulemused",
+    "signupClosedStaff": "See on teeninduse töötajate sissepääs. Uusi teenindusi siin luua ei saa: töötajad saavad ligipääsu omaniku kutse kaudu.",
+    "areYouCustomer": "Oled klient?",
+    "customerHint": "Kliendikabinetis näed oma autode hoolduse ajalugu, remondi olekut ja saad aja broneerida.",
+    "toCustomerCabinet": "Kliendikabinet",
+    "closedTitle": "Tere tulemast!"
   },
   "me": {
     "title": "Minu kabinet",
@@ -1152,6 +1157,11 @@
       "expired": "Link on aegunud. Palu teenindusest uus.",
       "revoked": "Link on tühistatud. Palu teenindusest uus.",
       "valid": ""
+    },
+    "guest": {
+      "title": "Ei soovi registreeruda?",
+      "text": "Kabinet on vabatahtlik. Aja saab broneerida ka ilma kontota.",
+      "button": "Broneeri ilma registreerumata"
     }
   }
 }

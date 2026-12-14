@@ -1,6 +1,7 @@
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
+import { Navigate } from 'react-router'
 
 import { AuthLayout } from '@/components/auth-layout'
 import { FormAlert } from '@/components/form-alert'
@@ -10,6 +11,8 @@ import { TextLink } from '@/components/text-link'
 import { FieldGroup } from '@/components/ui/field'
 import { signupSchema, type SignupValues } from '@/features/auth/schemas'
 import { useSignUp } from '@/features/auth/use-auth-actions'
+import { ClosedSignupNotice } from '@/features/staff/closed-signup'
+import { PORTAL_SLUG } from '@/features/staff/portal-slug'
 import { useSignupOpen } from '@/features/staff/use-staff'
 import { errorToKey } from '@/lib/errors'
 
@@ -26,6 +29,9 @@ export function SignupPage() {
   // When email confirmation is on, there is no session yet: ask to check email.
   const needsEmailConfirmation = signUp.isSuccess && signUp.data === false
 
+  // One workshop, no new companies: whoever wants to sign up is a customer.
+  if (signupOpen.data === false && PORTAL_SLUG) return <Navigate to={`/c/${PORTAL_SLUG}/signup`} replace />
+
   return (
     <AuthLayout
       title={t('auth.signup.title')}
@@ -37,7 +43,7 @@ export function SignupPage() {
       }
     >
       {signupOpen.data === false ? (
-        <p className="text-muted-foreground">{t('staff.signupClosed')}</p>
+        <ClosedSignupNotice to="signup" />
       ) : needsEmailConfirmation ? (
         <FormAlert
           variant="success"

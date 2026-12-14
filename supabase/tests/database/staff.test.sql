@@ -87,7 +87,8 @@ select throws_ok($$ select public.update_staff_member('cccccccc-0000-4000-8000-0
 
 -- Closed company signup
 reset role;
-insert into public.platform_settings (key, value) values ('company_signup_open', 'false');
+insert into public.platform_settings (key, value) values ('company_signup_open', 'false')
+  on conflict (key) do update set value = excluded.value;
 set local role authenticated;
 select set_config('request.jwt.claims', '{"sub":"dddddddd-0000-4000-8000-000000000004","role":"authenticated","email":"other@test.invalid"}', true);
 select is(public.company_signup_open(), false, 'signup reported closed');
