@@ -12,6 +12,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { FieldGroup } from '@/components/ui/field'
 import { useAuth } from '@/features/auth/auth-context'
 import { ConsentBoxes } from '@/features/portal/consent-boxes'
+import { GuestBookingCard } from '@/features/portal/guest-booking-card'
 import { PortalLayout } from '@/features/portal/portal-layout'
 import { clearSignupPrefill, readSignupPrefill } from '@/features/portal/prefill'
 import { validPassword } from '@/features/portal/validation'
@@ -78,6 +79,7 @@ export function PortalLoginPage() {
           </form>
         </CardContent>
       </Card>
+      {info.data.guest_booking && <GuestBookingCard slug={slug} />}
     </PortalLayout>
   )
 }
@@ -181,6 +183,7 @@ export function PortalSignupPage() {
           )}
         </CardContent>
       </Card>
+      {info.data.guest_booking && <GuestBookingCard slug={slug} />}
     </PortalLayout>
   )
 }

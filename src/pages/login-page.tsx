@@ -37,6 +37,8 @@ export function LoginPage() {
           PORTAL_SLUG && (
             <p>
               {t('staff.areYouCustomer')} <TextLink to={`/c/${PORTAL_SLUG}/login`}>{t('staff.toCustomerCabinet')}</TextLink>
+              {' · '}
+              <TextLink to={`/book/${PORTAL_SLUG}`}>{t('portal.guest.button')}</TextLink>
             </p>
           )
         )

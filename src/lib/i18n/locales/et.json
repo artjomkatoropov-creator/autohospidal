@@ -1157,6 +1157,11 @@
       "expired": "Link on aegunud. Palu teenindusest uus.",
       "revoked": "Link on tühistatud. Palu teenindusest uus.",
       "valid": ""
+    },
+    "guest": {
+      "title": "Ei soovi registreeruda?",
+      "text": "Kabinet on vabatahtlik. Aja saab broneerida ka ilma kontota.",
+      "button": "Broneeri ilma registreerumata"
     }
   }
 }
