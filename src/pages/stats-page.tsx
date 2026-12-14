@@ -10,6 +10,7 @@ import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Spinner } from '@/components/ui/spinner'
 import { useCurrentProfile } from '@/features/company/use-current-profile'
+import { useCustomerStats } from '@/features/customers/use-customer-stats'
 import { useStats, type Stats } from '@/features/finance/use-finance'
 import { formatMoney } from '@/lib/format'
 import { addDays, formatIsoDate, todayInTallinn } from '@/lib/tallinn-time'
@@ -141,6 +142,8 @@ function StatsView({ from, to }: { from: string; to: string }) {
         </Link>
       </div>
 
+      <CustomerNumbers from={from} to={to} />
+
       <DayChart stats={s} from={from} to={to} />
 
       <div className="grid gap-4 md:grid-cols-2">
@@ -255,5 +258,36 @@ function DayChart({ stats, from, to }: { stats: Stats; from: string; to: string 
         </div>
       </CardContent>
     </Card>
+  )
+}
+
+/** How many customers, how many use the cabinet, how many book online. */
+function CustomerNumbers({ from, to }: { from: string; to: string }) {
+  const { t } = useTranslation()
+  const stats = useCustomerStats(from, to)
+  if (stats.isError) return <ErrorState onRetry={() => void stats.refetch()} />
+  if (!stats.data) return null
+  const c = stats.data
+  const share = c.total > 0 ? Math.round((c.with_cabinet / c.total) * 100) : 0
+  return (
+    <section className="flex flex-col gap-2">
+      <h2 className="text-sm font-medium tracking-wide text-primary uppercase">{t('finance.customers.title')}</h2>
+      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+        <Link to="/customers">
+          <Kpi label={t('finance.customers.total')} value={String(c.total)} hint={t('finance.customers.newInPeriod', { count: c.new })} />
+        </Link>
+        <Link to="/customers?cabinet=yes">
+          <Kpi label={t('finance.customers.withCabinet')} value={String(c.with_cabinet)} hint={t('finance.customers.share', { share })} />
+        </Link>
+        <Kpi label={t('finance.customers.newCabinets')} value={String(c.new_cabinets)} />
+        <Link to="/online-booking">
+          <Kpi
+            label={t('finance.customers.onlineBookings')}
+            value={String(c.online_bookings)}
+            hint={t('finance.customers.fromCabinet', { count: c.cabinet_bookings })}
+          />
+        </Link>
+      </div>
+    </section>
   )
 }

@@ -14,6 +14,7 @@ import { useAppointments } from '@/features/appointments/use-appointments'
 import { useCatalog } from '@/features/catalog/use-catalog'
 import { useCurrentProfile } from '@/features/company/use-current-profile'
 import { PlateSearch } from '@/features/customers/plate-search'
+import { useCustomerStats } from '@/features/customers/use-customer-stats'
 import { useOrderCounts } from '@/features/orders/use-orders'
 import { isWorkshopOpen } from '@/lib/business-hours'
 import { formatDate } from '@/lib/format'
@@ -31,6 +32,8 @@ export function DashboardPage() {
   const rentals = useOpenRentals(isManager)
   const roadside = useRoadsideJobs(true)
   const serviceCount = catalog.data?.filter((i) => i.is_active).length
+  const today = todayInTallinn()
+  const customerStats = useCustomerStats(addDays(today, -29), today, isManager)
 
   return (
     <div className="flex flex-col gap-6">
@@ -74,7 +77,15 @@ export function DashboardPage() {
           to="/customers"
           icon={UsersIcon}
           title={t('dashboard.customersTile')}
-          hint={t('dashboard.customersTileHint')}
+          hint={
+            customerStats.data
+              ? t('dashboard.customersTileStats', {
+                  total: customerStats.data.total,
+                  cabinet: customerStats.data.with_cabinet,
+                  new: customerStats.data.new,
+                })
+              : t('dashboard.customersTileHint')
+          }
         />
         <NavTile
           to="/tires"

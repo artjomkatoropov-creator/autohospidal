@@ -30,6 +30,7 @@ import { useIsManager } from '@/features/company/use-role'
 import type { CustomerKind, CustomerLanguage } from '@/features/customers/constants'
 import { useCustomer, useDeleteCustomer } from '@/features/customers/use-customers'
 import { formatOrderNumber } from '@/features/orders/format'
+import { CustomerCabinetCard } from '@/features/customers/customer-cabinet-card'
 import { OrderStatusBadge } from '@/features/orders/order-status-badge'
 import { useCustomerOrders } from '@/features/orders/use-orders'
 import { errorToKey } from '@/lib/errors'
@@ -139,6 +140,8 @@ export function CustomerPage() {
           {c.notes && <p className="mt-2 whitespace-pre-line text-muted-foreground">{c.notes}</p>}
         </CardContent>
       </Card>
+
+      {isManager && <CustomerCabinetCard customerId={c.id} email={c.email} />}
 
       <section className="flex flex-col gap-2">
         <div className="flex items-center justify-between gap-2">

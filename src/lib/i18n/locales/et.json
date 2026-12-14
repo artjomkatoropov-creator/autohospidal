@@ -170,7 +170,8 @@
     "roadsideTileHint_other": "{{count}} aktiivset väljakutset",
     "roadsideTileNone": "Aktiivseid väljakutseid pole",
     "meTile": "Minu kabinet",
-    "meTileHint": "Minu päev, tulemused, profiil"
+    "meTileHint": "Minu päev, tulemused, profiil",
+    "customersTileStats": "{{total}} klienti · {{cabinet}} kabinetiga · +{{new}} 30 päevaga"
   },
   "config": {
     "title": "Rakendus pole seadistatud",
@@ -291,7 +292,29 @@
     "deleteDescription": "Klient ja tema autod kustutatakse jäädavalt (GDPR õigus olla unustatud). Seda ei saa tagasi võtta.",
     "deleteConfirm": "Jah, kustuta",
     "noContacts": "Kontakte pole lisatud",
-    "newOrder": "Uus töökäsk"
+    "newOrder": "Uus töökäsk",
+    "cabinetFilter": "Kabinet",
+    "cabinet": {
+      "all": "Kõik",
+      "yes": "Kabinetiga",
+      "no": "Kabinetita",
+      "has": "Kliendil on kabinet",
+      "title": "Kliendi kabinet",
+      "hint": "Klient näeb kabinetis oma autosid, remondi olekut, ajalugu ja arveid.",
+      "since": "Kliendil on kabinet alates {{date}}.",
+      "off": "Klientide kabinetid on välja lülitatud.",
+      "settings": "Lülita sisse veebibroneeringu seadetes",
+      "alreadyHas": "Kliendil on juba kabinet.",
+      "emailHint": "Klient saab siseneda ainult selle e-postiga.",
+      "invite": "Kutsu kabinetti",
+      "newLink": "Loo uus link",
+      "pending": "Kutse saadetud aadressile {{email}}, kehtib kuni {{date}}.",
+      "revoke": "Tühista kutse",
+      "ready": "Link on valmis. Saada see aadressile {{email}}.",
+      "once": "Link on ühekordne ja kehtib 14 päeva. Teist korda seda ei näidata.",
+      "subject": "Sinu kliendikabinet",
+      "message": "Tere! {{company}} kutsub sind kliendikabinetti: seal näed oma autode hoolduse ajalugu, remondi olekut ja broneeringuid. Ava link ja loo parool: {{link}}"
+    }
   },
   "vehicles": {
     "newTitle": "Uus auto",
@@ -563,7 +586,19 @@
     "byMonth": "Käive kuude kaupa",
     "noData": "Selles perioodis andmeid pole",
     "ordersCount_one": "{{count}} töö",
-    "ordersCount_other": "{{count}} tööd"
+    "ordersCount_other": "{{count}} tööd",
+    "customers": {
+      "title": "Kliendid",
+      "total": "Kliente kokku",
+      "newInPeriod_one": "+{{count}} uus perioodis",
+      "newInPeriod_other": "+{{count}} uut perioodis",
+      "withCabinet": "Kabinetiga",
+      "share": "{{share}}% klientidest",
+      "newCabinets": "Uued kabinetid perioodis",
+      "onlineBookings": "Veebibroneeringud perioodis",
+      "fromCabinet_one": "{{count}} kabinetist",
+      "fromCabinet_other": "{{count}} kabinetist"
+    }
   },
   "tires": {
     "title": "Rehvihotell",
@@ -1101,6 +1136,22 @@
       "unpaid": "Tasumata. Tähtaeg {{date}}",
       "inProgress": "Arve koostatakse auto väljastamisel.",
       "print": "Prindi"
+    },
+    "join": {
+      "title": "Sinu kliendikabinet",
+      "subtitle": "{{company}} kutsub sind kabinetti. Seal on juba sinu autode hoolduse ajalugu.",
+      "hint": "Loo parool. E-post on see, millele kutse saadeti.",
+      "ready": "Kõik on valmis — ava oma kabinet.",
+      "open": "Ava kabinet",
+      "createAndOpen": "Loo parool ja ava kabinet",
+      "loginAndOpen": "Logi sisse ja ava kabinet",
+      "otherAccount": "Kutse on teisele e-postile. Logi välja ja ava link uuesti.",
+      "alreadyRegistered": "Sellel kontol või kliendil on juba kabinet. Palun helista teenindusse.",
+      "invalid": "Link on vigane.",
+      "used": "Seda linki on juba kasutatud. Logi kabinetti sisse.",
+      "expired": "Link on aegunud. Palu teenindusest uus.",
+      "revoked": "Link on tühistatud. Palu teenindusest uus.",
+      "valid": ""
     }
   }
 }

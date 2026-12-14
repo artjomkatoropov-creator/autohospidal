@@ -19,16 +19,21 @@ function cleanSearch(value: string): string {
  * Customers of the company with their cars.
  * Search matches name, phone, email or plate ("123abc" finds "123 ABC").
  */
-export function useCustomers(search: string) {
+export type CabinetFilter = 'all' | 'yes' | 'no'
+
+export function useCustomers(search: string, cabinet: CabinetFilter = 'all') {
   const term = cleanSearch(search)
   return useQuery({
-    queryKey: [...customersQueryKey, 'list', term],
+    queryKey: [...customersQueryKey, 'list', term, cabinet],
     queryFn: async () => {
+      // customer_accounts: one row per customer with a cabinet login (or none)
+      const account = cabinet === 'yes' ? 'customer_accounts!inner(created_at)' : 'customer_accounts(created_at)'
       let query = supabase
         .from('customers')
-        .select('id, kind, name, phone, email, vehicles(id, plate, make, model)')
+        .select(`id, kind, name, phone, email, vehicles(id, plate, make, model), ${account}`)
         .order('name')
         .limit(LIST_LIMIT)
+      if (cabinet === 'no') query = query.is('customer_accounts', null)
 
       if (term) {
         const filters = [`name.ilike.*${term}*`, `phone.ilike.*${term}*`, `email.ilike.*${term}*`]
