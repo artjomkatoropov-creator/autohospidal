@@ -15,6 +15,7 @@ import {
   type OnboardingValues,
 } from '@/features/company/schemas'
 import { useCreateCompany } from '@/features/company/use-create-company'
+import { ClosedSignupNotice } from '@/features/staff/closed-signup'
 import { useSignupOpen } from '@/features/staff/use-staff'
 import { errorToKey } from '@/lib/errors'
 
@@ -39,8 +40,8 @@ export function OnboardingPage() {
 
   return (
     <AuthLayout
-      title={t('onboarding.title')}
-      description={t('onboarding.subtitle')}
+      title={signupOpen.data === false ? t('staff.closedTitle') : t('onboarding.title')}
+      description={signupOpen.data === false ? undefined : t('onboarding.subtitle')}
       footer={
         <Button variant="ghost" size="sm" onClick={() => signOut.mutate()}>
           {t('nav.logout')}
@@ -48,7 +49,7 @@ export function OnboardingPage() {
       }
     >
       {signupOpen.data === false ? (
-        <p className="text-muted-foreground">{t('staff.signupClosed')}</p>
+        <ClosedSignupNotice to="cabinet" />
       ) : (
       /* After success the profile reloads and the route guard opens the app. */
       <form noValidate onSubmit={handleSubmit((v) => createCompany.mutate(v))}>
