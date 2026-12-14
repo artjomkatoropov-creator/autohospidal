@@ -114,7 +114,8 @@ function rpcQuery<T>(name: string, fn: () => PromiseLike<{ data: unknown; error:
   }
 }
 
-export const useMyVehicles = () => useQuery(rpcQuery('vehicles', () => supabase.rpc('my_vehicles'), z.array(vehicle)))
+export const useMyVehicles = (enabled = true) =>
+  useQuery({ ...rpcQuery('vehicles', () => supabase.rpc('my_vehicles'), z.array(vehicle)), enabled })
 export const useMyOrders = () => useQuery(rpcQuery('orders', () => supabase.rpc('my_orders'), z.array(order)))
 export const useMyAppointments = () =>
   useQuery(rpcQuery('appointments', () => supabase.rpc('my_appointments'), z.array(appointment)))

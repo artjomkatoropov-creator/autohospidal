@@ -845,12 +845,27 @@
         "consent": "Broneerimiseks on nõusolek vajalik",
         "slot_taken": "See aeg sai just täis. Vali palun teine aeg.",
         "rate_limited": "Liiga palju broneeringuid. Palun helistage meile.",
-        "unknown": "Midagi läks valesti. Proovi uuesti või helista meile."
-      }
+        "unknown": "Midagi läks valesti. Proovi uuesti või helista meile.",
+        "account_required": "Broneerimiseks logi sisse.",
+        "not_customer": "Logi sisse selle teeninduse kliendina."
+      },
+      "stepConfirm": "Kinnita broneering",
+      "bookingAs": "Broneerid nimega {{name}}",
+      "addPhone": "Lisa kabinetis telefoninumber, et saaksime sinuga ühendust võtta.",
+      "otherCar": "Muu auto",
+      "accountRequired": "{{company}} võtab veebis broneeringuid ainult registreeritud klientidelt. Logi sisse või loo kabinet — see võtab minuti.",
+      "haveCabinet": "Kas sul on kabinet?",
+      "loginToBook": "Logi sisse ja broneeri ilma andmeid sisestamata",
+      "cabinetCtaTitle": "Loo endale kabinet",
+      "cabinetCtaText": "Näed oma broneeringuid, remondi olekut ja hoolduse ajalugu. Sinu andmed on juba täidetud.",
+      "cabinetCtaButton": "Loo kabinet"
     },
     "accountsEnabled": "Klientide isiklikud kabinetid on sisse lülitatud",
     "accountsHint": "Klient saab registreeruda ja näeb oma autode ajalugu ja remondi olekut.",
-    "cabinetLink": "Kliendi kabinet:"
+    "cabinetLink": "Kliendi kabinet:",
+    "requireAccount": "Broneerida saavad ainult registreeritud kliendid",
+    "requireAccountHint": "Külalised näevad vabu aegu, kuid broneerimiseks peavad nad sisse logima või registreeruma.",
+    "fromCabinet": "kabinetist"
   },
   "staff": {
     "title": "Töötajad",

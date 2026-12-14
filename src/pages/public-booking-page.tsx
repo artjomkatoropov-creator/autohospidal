@@ -1,7 +1,7 @@
 import { CalendarCheckIcon, ClockIcon, MapPinIcon, PhoneIcon, UserRoundIcon } from 'lucide-react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Link, useParams } from 'react-router'
+import { Link, useNavigate, useParams } from 'react-router'
 
 import { BrandLogo } from '@/components/brand-logo'
 import { ErrorState } from '@/components/error-state'
@@ -16,14 +16,19 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Checkbox } from '@/components/ui/checkbox'
 import { Field, FieldGroup, FieldLabel } from '@/components/ui/field'
 import { Spinner } from '@/components/ui/spinner'
+import { useAuth } from '@/features/auth/auth-context'
 import {
   bookingErrorCode,
+  useBookAsCustomer,
   usePublicBook,
   usePublicBookingInfo,
   usePublicSlots,
   type PublicBookingInfo,
   type PublicService,
 } from '@/features/booking/use-booking'
+import { saveSignupPrefill } from '@/features/portal/prefill'
+import { useMyVehicles } from '@/features/portal/use-cabinet'
+import { useMyCustomerAccount, type CustomerAccount } from '@/features/portal/use-portal'
 import { formatMoney } from '@/lib/format'
 import { addDays, formatIsoDate, todayInTallinn, weekdayOf } from '@/lib/tallinn-time'
 import { cn } from '@/lib/utils'
@@ -76,8 +81,15 @@ function BookingFlow({ slug, info }: { slug: string; info: PublicBookingInfo }) 
   const [consent, setConsent] = useState(false)
   const [errors, setErrors] = useState<Partial<Record<'name' | 'phone' | 'email' | 'consent', string>>>({})
   const slots = usePublicSlots(slug, service?.id ?? null, date)
-  const book = usePublicBook(slug)
+  const guestBook = usePublicBook(slug)
+  const customerBook = useBookAsCustomer(slug)
+  const navigate = useNavigate()
   const ru = i18n.language === 'ru'
+  // A logged-in customer of this company books without retyping their data.
+  const { session } = useAuth()
+  const account = useMyCustomerAccount(!!session)
+  const customer = account.data && account.data.slug === slug ? account.data : null
+  const booked = guestBook.data ?? customerBook.data
 
   // Working days from tomorrow… up to the limit (max 20 shown)
   const today = todayInTallinn()
@@ -89,27 +101,53 @@ function BookingFlow({ slug, info }: { slug: string; info: PublicBookingInfo }) 
   const weekday = (d: string) =>
     new Intl.DateTimeFormat(ru ? 'ru-RU' : 'et-EE', { weekday: 'short', timeZone: 'UTC' }).format(new Date(`${d}T12:00:00Z`))
 
-  if (book.data) {
+  if (booked) {
     return (
       <Card className="border-t-4 border-t-primary text-center">
         <CardContent className="flex flex-col items-center gap-3 py-6">
           <CalendarCheckIcon className="size-12 text-emerald-600" />
           <h1 className="text-2xl font-medium">{t('booking.public.doneTitle')}</h1>
           <p className="text-lg">
-            {book.data.service}
+            {booked.service}
             <br />
             <span className="font-medium">
-              {formatIsoDate(book.data.date)} {book.data.time}
+              {formatIsoDate(booked.date)} {booked.time}
             </span>
           </p>
           <p className="text-muted-foreground">{t('booking.public.doneText', { company: info.company.name })}</p>
-          <p className="text-sm text-muted-foreground">{t('booking.public.ref', { ref: book.data.ref })}</p>
-          <Button variant="outline" onClick={() => { book.reset(); setTime(null) }}>
-            {t('booking.public.another')}
-          </Button>
+          <p className="text-sm text-muted-foreground">{t('booking.public.ref', { ref: booked.ref })}</p>
+          <div className="flex flex-wrap justify-center gap-2">
+            {customer && (
+              <Button asChild>
+                <Link to={`/c/${slug}`}>{t('portal.myCabinet')}</Link>
+              </Button>
+            )}
+            <Button variant="outline" onClick={() => { guestBook.reset(); customerBook.reset(); setTime(null) }}>
+              {t('booking.public.another')}
+            </Button>
+          </div>
+          {!customer && !session && info.accounts_enabled && (
+            <div className="mt-2 flex w-full flex-col items-center gap-2 rounded-md bg-muted p-4">
+              <p className="font-medium">{t('booking.public.cabinetCtaTitle')}</p>
+              <p className="text-sm text-muted-foreground">{t('booking.public.cabinetCtaText')}</p>
+              <Button
+                onClick={() => {
+                  saveSignupPrefill(slug, { name: f.name.trim(), phone: f.phone.trim(), email: f.email.trim() })
+                  void navigate(`/c/${slug}/signup`)
+                }}
+              >
+                {t('booking.public.cabinetCtaButton')}
+              </Button>
+            </div>
+          )}
         </CardContent>
       </Card>
     )
+  }
+
+  function submitAsCustomer(r: { vehicleId: string | null; car: string; note: string }) {
+    if (!service || !date || !time) return
+    customerBook.mutate({ serviceId: service.id, date, time, ...r })
   }
 
   function submit(e: React.FormEvent) {
@@ -121,10 +159,11 @@ function BookingFlow({ slug, info }: { slug: string; info: PublicBookingInfo }) 
     if (!consent) next.consent = 'booking.public.consentRequired'
     setErrors(next)
     if (Object.keys(next).length > 0 || !service || !date || !time) return
-    book.mutate({ serviceId: service.id, date, time, ...f, consent })
+    guestBook.mutate({ serviceId: service.id, date, time, ...f, consent })
   }
 
-  const code = book.error ? bookingErrorCode(book.error) : null
+  const bookError = customer ? customerBook.error : guestBook.error
+  const code = bookError ? bookingErrorCode(bookError) : null
   const set = (k: keyof typeof f) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => setF({ ...f, [k]: e.target.value })
 
   return (
@@ -228,8 +267,42 @@ function BookingFlow({ slug, info }: { slug: string; info: PublicBookingInfo }) 
         </Step>
       )}
 
-      {service && date && time && (
+      {service && date && time && customer && (
+        <Step n={3} title={t('booking.public.stepConfirm')}>
+          <CustomerBookingForm
+            account={customer}
+            summary={`${(ru && service.name_ru) || service.name} · ${formatIsoDate(date)} ${time}`}
+            code={code}
+            isPending={customerBook.isPending}
+            onSubmit={submitAsCustomer}
+          />
+        </Step>
+      )}
+
+      {service && date && time && !customer && info.require_account && (
         <Step n={3} title={t('booking.public.stepContact')}>
+          <p>{t('booking.public.accountRequired', { company: info.company.name })}</p>
+          <div className="flex flex-wrap gap-2">
+            <Button asChild>
+              <Link to={`/c/${slug}/login`}>{t('portal.login.submit')}</Link>
+            </Button>
+            <Button asChild variant="outline">
+              <Link to={`/c/${slug}/signup`}>{t('portal.login.toSignup')}</Link>
+            </Button>
+          </div>
+        </Step>
+      )}
+
+      {service && date && time && !customer && !info.require_account && (
+        <Step n={3} title={t('booking.public.stepContact')}>
+          {info.accounts_enabled && !session && (
+            <p className="rounded-md border px-3 py-2 text-sm">
+              {t('booking.public.haveCabinet')}{' '}
+              <Link to={`/c/${slug}/login`} className="font-medium text-primary hover:underline">
+                {t('booking.public.loginToBook')}
+              </Link>
+            </p>
+          )}
           <form noValidate onSubmit={submit}>
             <FieldGroup>
               <p className="rounded-md bg-muted px-3 py-2 text-sm">
@@ -250,12 +323,74 @@ function BookingFlow({ slug, info }: { slug: string; info: PublicBookingInfo }) 
                   {errors.consent && <p className="text-sm text-destructive">{t('booking.public.consentRequired')}</p>}
                 </div>
               </Field>
-              <SubmitButton isPending={book.isPending}>{t('booking.public.submit')}</SubmitButton>
+              <SubmitButton isPending={guestBook.isPending}>{t('booking.public.submit')}</SubmitButton>
             </FieldGroup>
           </form>
         </Step>
       )}
     </>
+  )
+}
+
+/** Step 3 for a logged-in customer: pick one of their cars, add a note. */
+function CustomerBookingForm(p: {
+  account: CustomerAccount
+  summary: string
+  code: string | null
+  isPending: boolean
+  onSubmit: (r: { vehicleId: string | null; car: string; note: string }) => void
+}) {
+  const { t } = useTranslation()
+  const vehicles = useMyVehicles()
+  const [vehicleId, setVehicleId] = useState<string | 'other' | null>(null)
+  const [car, setCar] = useState('')
+  const [note, setNote] = useState('')
+  const cars = vehicles.data ?? []
+  const picked = vehicleId ?? cars[0]?.id ?? 'other'
+
+  return (
+    <form
+      noValidate
+      onSubmit={(e) => {
+        e.preventDefault()
+        p.onSubmit({ vehicleId: picked === 'other' ? null : picked, car: picked === 'other' ? car.trim() : '', note: note.trim() })
+      }}
+    >
+      <FieldGroup>
+        <p className="rounded-md bg-muted px-3 py-2 text-sm font-medium">{p.summary}</p>
+        {p.code && <FormAlert variant="error" messageKey={`booking.public.errors.${p.code as 'unknown'}`} />}
+        <p className="text-sm">
+          {t('booking.public.bookingAs', { name: p.account.name })}
+          {p.account.phone && <span className="text-muted-foreground"> · {p.account.phone}</span>}
+        </p>
+        {!p.account.phone && <p className="text-sm text-amber-700">{t('booking.public.addPhone')}</p>}
+        <fieldset className="flex flex-col gap-2">
+          <legend className="mb-2 text-sm font-medium">{t('booking.public.car')}</legend>
+          {vehicles.isPending ? (
+            <Spinner className="size-5" />
+          ) : (
+            <>
+              {cars.map((v) => (
+                <label key={v.id} className="flex items-center gap-2 rounded-md border px-3 py-2 text-sm has-checked:border-primary">
+                  <input type="radio" name="vehicle" checked={picked === v.id} onChange={() => setVehicleId(v.id)} className="accent-primary" />
+                  <span className="font-mono font-medium">{v.plate}</span>
+                  <span className="text-muted-foreground">{[v.make, v.model].filter(Boolean).join(' ')}</span>
+                </label>
+              ))}
+              <label className="flex items-center gap-2 rounded-md border px-3 py-2 text-sm has-checked:border-primary">
+                <input type="radio" name="vehicle" checked={picked === 'other'} onChange={() => setVehicleId('other')} className="accent-primary" />
+                {t('booking.public.otherCar')}
+              </label>
+            </>
+          )}
+        </fieldset>
+        {picked === 'other' && (
+          <TextField id="car" optional label={t('booking.public.car')} placeholder="Toyota Corolla, 123 ABC" value={car} onChange={(e) => setCar(e.target.value)} maxLength={100} />
+        )}
+        <TextareaField id="note" label={t('booking.public.note')} value={note} onChange={(e) => setNote(e.target.value)} maxLength={500} />
+        <SubmitButton isPending={p.isPending}>{t('booking.public.submit')}</SubmitButton>
+      </FieldGroup>
+    </form>
   )
 }
 

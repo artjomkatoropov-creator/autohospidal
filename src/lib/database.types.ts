@@ -135,6 +135,7 @@ export type Database = {
           created_at: string
           days_ahead: number
           enabled: boolean
+          require_account: boolean
           slug: string
           updated_at: string
         }
@@ -146,6 +147,7 @@ export type Database = {
           created_at?: string
           days_ahead?: number
           enabled?: boolean
+          require_account?: boolean
           slug: string
           updated_at?: string
         }
@@ -156,6 +158,7 @@ export type Database = {
           created_at?: string
           days_ahead?: number
           enabled?: boolean
+          require_account?: boolean
           slug?: string
           updated_at?: string
         }
@@ -1206,6 +1209,18 @@ export type Database = {
     }
     Functions: {
       accept_staff_invitation: { Args: { p_token: string }; Returns: string }
+      book_as_customer: {
+        Args: {
+          p_car?: string
+          p_date: string
+          p_note?: string
+          p_service_id: string
+          p_slug: string
+          p_time: string
+          p_vehicle_id?: string
+        }
+        Returns: Json
+      }
       can_edit_work_order: { Args: { p_order_id: string }; Returns: boolean }
       can_view_work_order: { Args: { p_order_id: string }; Returns: boolean }
       cancel_my_appointment: { Args: { p_id: string }; Returns: undefined }

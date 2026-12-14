@@ -13,6 +13,8 @@ import { supabase } from '@/lib/supabase'
 const infoSchema = z.object({
   company: z.object({ name: z.string(), phone: z.string().nullable(), address: z.string().nullable() }),
   days_ahead: z.number(),
+  accounts_enabled: z.boolean(),
+  require_account: z.boolean(),
   services: z.array(
     z.object({
       id: z.string(),
@@ -67,13 +69,15 @@ export type BookRequest = {
   consent: boolean
 }
 
-export const BOOKING_ERRORS = ['closed', 'invalid', 'consent', 'slot_taken', 'rate_limited'] as const
+export const BOOKING_ERRORS = ['closed', 'invalid', 'consent', 'slot_taken', 'rate_limited', 'account_required', 'not_customer'] as const
 export type BookingErrorCode = (typeof BOOKING_ERRORS)[number] | 'unknown'
 
 export function bookingErrorCode(error: unknown): BookingErrorCode {
   const message = (error as { message?: string } | null)?.message ?? ''
   return (BOOKING_ERRORS as readonly string[]).includes(message) ? (message as BookingErrorCode) : 'unknown'
 }
+
+const bookedSchema = z.object({ ref: z.string(), date: z.string(), time: z.string(), service: z.string() })
 
 export function usePublicBook(slug: string) {
   const queryClient = useQueryClient()
@@ -92,9 +96,35 @@ export function usePublicBook(slug: string) {
         p_consent: r.consent,
       })
       if (error) throw error
-      return z.object({ ref: z.string(), date: z.string(), time: z.string(), service: z.string() }).parse(data)
+      return bookedSchema.parse(data)
     },
     onSettled: () => queryClient.invalidateQueries({ queryKey: ['public-booking', slug, 'slots'] }),
+  })
+}
+
+export type CustomerBookRequest = { serviceId: string; date: string; time: string; vehicleId: string | null; car: string; note: string }
+
+/** Logged-in customer books: name and phone come from their cabinet. */
+export function useBookAsCustomer(slug: string) {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: async (r: CustomerBookRequest) => {
+      const { data, error } = await supabase.rpc('book_as_customer', {
+        p_slug: slug,
+        p_service_id: r.serviceId,
+        p_date: r.date,
+        p_time: r.time,
+        ...(r.vehicleId ? { p_vehicle_id: r.vehicleId } : { p_car: r.car }),
+        p_note: r.note,
+      })
+      if (error) throw error
+      return bookedSchema.parse(data)
+    },
+    onSettled: () =>
+      Promise.all([
+        queryClient.invalidateQueries({ queryKey: ['public-booking', slug, 'slots'] }),
+        queryClient.invalidateQueries({ queryKey: ['cabinet'] }),
+      ]),
   })
 }
 
@@ -115,7 +145,14 @@ export function useBookingSettings() {
   })
 }
 
-export type BookingSettingsInput = { enabled: boolean; slug: string; capacity: number; days_ahead: number; accounts_enabled: boolean }
+export type BookingSettingsInput = {
+  enabled: boolean
+  slug: string
+  capacity: number
+  days_ahead: number
+  accounts_enabled: boolean
+  require_account: boolean
+}
 
 export function useSaveBookingSettings() {
   const queryClient = useQueryClient()
@@ -153,7 +190,7 @@ export function useOnlineBookings() {
     queryFn: async () => {
       const { data, error } = await supabase
         .from('appointments')
-        .select('id, title, starts_at, status, contact_name, contact_phone, car_text, created_at')
+        .select('id, title, starts_at, status, contact_name, contact_phone, car_text, created_at, customer:customers(name), vehicle:vehicles(plate)')
         .eq('source', 'online')
         .order('created_at', { ascending: false })
         .limit(20)
