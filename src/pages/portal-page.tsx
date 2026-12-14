@@ -15,6 +15,7 @@ import { useCurrentProfile } from '@/features/company/use-current-profile'
 import { ConsentBoxes } from '@/features/portal/consent-boxes'
 import { PortalCabinet } from '@/features/portal/portal-cabinet'
 import { PortalLayout } from '@/features/portal/portal-layout'
+import { PortalOrder } from '@/features/portal/portal-order'
 import {
   portalLanguage,
   registerErrorKey,
@@ -29,7 +30,7 @@ import type { TranslationKey } from '@/lib/i18n/types'
 /** /c/:slug — the customer cabinet (login required). */
 export function PortalPage() {
   const { t } = useTranslation()
-  const { slug = '' } = useParams()
+  const { slug = '', orderId } = useParams()
   const { session, isLoading } = useAuth()
   const info = usePortalInfo(slug)
   const profile = useCurrentProfile()
@@ -72,7 +73,11 @@ export function PortalPage() {
       </Card>
     )
   } else {
-    content = <PortalCabinet slug={slug} account={account.data} info={info.data} />
+    content = orderId ? (
+      <PortalOrder slug={slug} orderId={orderId} />
+    ) : (
+      <PortalCabinet slug={slug} account={account.data} info={info.data} />
+    )
   }
   return (
     <PortalLayout slug={slug} info={info.data}>

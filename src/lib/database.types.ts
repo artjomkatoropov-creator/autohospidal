@@ -1208,6 +1208,7 @@ export type Database = {
       accept_staff_invitation: { Args: { p_token: string }; Returns: string }
       can_edit_work_order: { Args: { p_order_id: string }; Returns: boolean }
       can_view_work_order: { Args: { p_order_id: string }; Returns: boolean }
+      cancel_my_appointment: { Args: { p_id: string }; Returns: undefined }
       company_signup_open: {
         Args: Record<PropertyKey, never>
         Returns: boolean
@@ -1241,13 +1242,47 @@ export type Database = {
       current_company_id: { Args: Record<PropertyKey, never>; Returns: string }
       current_customer_id: { Args: Record<PropertyKey, never>; Returns: string }
       current_user_role: { Args: Record<PropertyKey, never>; Returns: string }
+      delete_my_account: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
+      delete_my_vehicle: { Args: { p_id: string }; Returns: undefined }
       hash_token: { Args: { p_token: string }; Returns: string }
       invite_staff: {
         Args: { p_email: string; p_full_name: string; p_role: string }
         Returns: string
       }
       is_manager: { Args: Record<PropertyKey, never>; Returns: boolean }
+      my_appointments: { Args: Record<PropertyKey, never>; Returns: Json }
       my_customer_account: { Args: Record<PropertyKey, never>; Returns: Json }
+      my_customer_or_fail: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          company_id: string
+          consent_at: string | null
+          created_at: string
+          email: string | null
+          id: string
+          kind: string
+          language: string
+          marketing_consent: boolean
+          name: string
+          notes: string | null
+          phone: string | null
+          reg_code: string | null
+          updated_at: string
+        }
+        SetofOptions: {
+          from: "*"
+          to: "customers"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
+      my_order: { Args: { p_id: string }; Returns: Json }
+      my_orders: { Args: Record<PropertyKey, never>; Returns: Json }
+      my_tire_sets: { Args: Record<PropertyKey, never>; Returns: Json }
+      my_vehicles: { Args: Record<PropertyKey, never>; Returns: Json }
       public_book: {
         Args: {
           p_car: string
@@ -1280,6 +1315,17 @@ export type Database = {
         Returns: string
       }
       roadside_to_work_order: { Args: { p_job_id: string }; Returns: string }
+      save_my_vehicle: {
+        Args: {
+          p_id?: string
+          p_make?: string
+          p_mileage?: number
+          p_model?: string
+          p_plate: string
+          p_year?: number
+        }
+        Returns: string
+      }
       staff_invitation_info: { Args: { p_token: string }; Returns: Json }
       staff_results: {
         Args: { p_from: string; p_to: string; p_user: string }
@@ -1288,6 +1334,15 @@ export type Database = {
       start_work_order_from_appointment: {
         Args: { p_appointment_id: string }
         Returns: string
+      }
+      update_my_profile: {
+        Args: {
+          p_language: string
+          p_marketing: boolean
+          p_name: string
+          p_phone: string
+        }
+        Returns: undefined
       }
       update_staff_member: {
         Args: { p_active: boolean; p_role: string; p_user: string }

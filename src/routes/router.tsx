@@ -53,6 +53,7 @@ export const router = createBrowserRouter([
   },
   // Customer cabinet: own login, never inside the CRM.
   { path: '/c/:slug', element: <PortalPage /> },
+  { path: '/c/:slug/orders/:orderId', element: <PortalPage /> },
   { path: '/c/:slug/login', element: <PortalLoginPage /> },
   { path: '/c/:slug/signup', element: <PortalSignupPage /> },
   // Invitation link for new staff: works logged in or not.

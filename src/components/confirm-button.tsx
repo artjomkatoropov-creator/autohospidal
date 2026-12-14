@@ -21,6 +21,8 @@ type ConfirmButtonProps = {
   title: string
   description: string
   confirmLabel: string
+  /** Text of the "no, keep it" button when "Cancel" would be ambiguous. */
+  cancelLabel?: string
   onConfirm: () => void
   disabled?: boolean
   /** Non-destructive action (e.g. "return to customer"): primary button, no red. */
@@ -34,6 +36,7 @@ export function ConfirmButton({
   title,
   description,
   confirmLabel,
+  cancelLabel,
   onConfirm,
   disabled,
   primary,
@@ -58,7 +61,7 @@ export function ConfirmButton({
           <AlertDialogDescription>{description}</AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
-          <AlertDialogCancel>{t('common.cancel')}</AlertDialogCancel>
+          <AlertDialogCancel>{cancelLabel ?? t('common.cancel')}</AlertDialogCancel>
           <AlertDialogAction
             className={primary ? undefined : 'bg-destructive text-white hover:bg-destructive/90'}
             onClick={onConfirm}
