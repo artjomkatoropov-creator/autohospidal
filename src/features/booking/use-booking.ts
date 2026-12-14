@@ -115,7 +115,7 @@ export function useBookingSettings() {
   })
 }
 
-export type BookingSettingsInput = { enabled: boolean; slug: string; capacity: number; days_ahead: number }
+export type BookingSettingsInput = { enabled: boolean; slug: string; capacity: number; days_ahead: number; accounts_enabled: boolean }
 
 export function useSaveBookingSettings() {
   const queryClient = useQueryClient()

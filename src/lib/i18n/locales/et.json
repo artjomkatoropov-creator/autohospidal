@@ -847,7 +847,10 @@
         "rate_limited": "Liiga palju broneeringuid. Palun helistage meile.",
         "unknown": "Midagi läks valesti. Proovi uuesti või helista meile."
       }
-    }
+    },
+    "accountsEnabled": "Klientide isiklikud kabinetid on sisse lülitatud",
+    "accountsHint": "Klient saab registreeruda ja näeb oma autode ajalugu ja remondi olekut.",
+    "cabinetLink": "Kliendi kabinet:"
   },
   "staff": {
     "title": "Töötajad",
@@ -954,5 +957,49 @@
       "confirmTitle": "Logida välja kõigis seadmetes?",
       "confirmText": "Ka see seade logitakse välja."
     }
+  },
+  "portal": {
+    "myCabinet": "Minu kabinet",
+    "notFound": "Sellist lehte pole.",
+    "fillLogin": "Sisesta e-post ja parool",
+    "login": {
+      "title": "Sisene kabinetti",
+      "subtitle": "{{company}} kliendi kabinet",
+      "submit": "Logi sisse",
+      "noAccount": "Pole veel kontot?",
+      "toSignup": "Registreeru"
+    },
+    "signup": {
+      "title": "Loo isiklik kabinet",
+      "subtitle": "{{company}} kliendi kabinet",
+      "benefit1": "remondi olek ilma helistamata",
+      "benefit2": "kõik hoolduse ajalugu ühes kohas",
+      "benefit3": "broneeri aeg paari klikiga",
+      "consent": "Nõustun, et {{company}} töötleb minu andmeid teeninduse osutamiseks.",
+      "marketing": "Soovin meeldetuletusi (rehvivahetus, hooldus). Saan alati loobuda.",
+      "submit": "Loo kabinet",
+      "haveAccount": "Konto juba olemas?",
+      "toLogin": "Logi sisse"
+    },
+    "complete": {
+      "title": "Lõpeta registreerimine",
+      "subtitle": "Veel paar andmet ja {{company}} kabinet on valmis.",
+      "submit": "Valmis"
+    },
+    "nameRequired": "Sisesta oma nimi",
+    "consentRequired": "Registreerumiseks on nõusolek vajalik",
+    "errors": {
+      "closed": "Kliendi kabinetid pole praegu saadaval.",
+      "invalid": "Kontrolli andmeid.",
+      "already": "Sul on juba kabinet.",
+      "staff": "See on töötaja konto. Kasuta kliendi kabineti jaoks teist e-posti."
+    },
+    "staffHere": "Oled sisse loginud töötajana. Kliendi kabinet on mõeldud klientidele.",
+    "openCrm": "Ava töötaja rakendus",
+    "otherCompany": "Sinu kabinet on ettevõttes {{company}}.",
+    "openMyCabinet": "Ava minu kabinet",
+    "hello": "Tere, {{name}}!",
+    "cabinetOf": "{{company}} kliendi kabinet",
+    "myData": "Minu andmed"
   }
 }

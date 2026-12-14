@@ -1,7 +1,7 @@
-import { CalendarCheckIcon, ClockIcon, MapPinIcon, PhoneIcon } from 'lucide-react'
+import { CalendarCheckIcon, ClockIcon, MapPinIcon, PhoneIcon, UserRoundIcon } from 'lucide-react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { useParams } from 'react-router'
+import { Link, useParams } from 'react-router'
 
 import { BrandLogo } from '@/components/brand-logo'
 import { ErrorState } from '@/components/error-state'
@@ -30,14 +30,23 @@ import { cn } from '@/lib/utils'
 
 /** /book/:slug — public page for the company's website (no login). */
 export function PublicBookingPage() {
+  const { t } = useTranslation()
   const { slug = '' } = useParams()
   const info = usePublicBookingInfo(slug)
 
   return (
     <div className="min-h-svh bg-muted">
-      <header className="flex items-center justify-between border-b bg-background px-4 py-3">
+      <header className="flex items-center justify-between gap-2 border-b bg-background px-4 py-3">
         <BrandLogo />
-        <LanguageSwitcher />
+        <div className="flex items-center gap-2">
+          <Button asChild variant="outline" size="sm">
+            <Link to={`/c/${slug}`}>
+              <UserRoundIcon />
+              <span className="hidden sm:inline">{t('portal.myCabinet')}</span>
+            </Link>
+          </Button>
+          <LanguageSwitcher />
+        </div>
       </header>
       <main className="mx-auto flex max-w-2xl flex-col gap-4 p-4 pb-12">
         {info.isPending ? (

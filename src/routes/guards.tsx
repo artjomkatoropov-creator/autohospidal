@@ -4,6 +4,7 @@ import { ErrorState } from '@/components/error-state'
 import { FullPageSpinner } from '@/components/full-page-spinner'
 import { useAuth } from '@/features/auth/auth-context'
 import { useCurrentProfile } from '@/features/company/use-current-profile'
+import { useMyCustomerAccount } from '@/features/portal/use-portal'
 import { AccessDisabledPage } from '@/pages/access-disabled-page'
 
 /** Only for logged-out visitors (login, signup). Logged-in users go to the app. */
@@ -24,9 +25,15 @@ export function RequireAuth() {
 /** Requires a company. Users without one are sent to onboarding (and back). */
 export function RequireCompany({ withCompany }: { withCompany: boolean }) {
   const profile = useCurrentProfile()
+  // Customers (no staff profile) go to their own cabinet, never to the CRM or onboarding.
+  const account = useMyCustomerAccount(profile.data === null)
 
   if (profile.isPending) return <FullPageSpinner />
   if (profile.isError) return <ErrorState onRetry={() => void profile.refetch()} />
+  if (profile.data === null) {
+    if (account.isPending) return <FullPageSpinner />
+    if (account.data?.slug) return <Navigate to={`/c/${account.data.slug}`} replace />
+  }
 
   const hasCompany = profile.data !== null
   if (withCompany && profile.data && !profile.data.is_active) return <AccessDisabledPage />
