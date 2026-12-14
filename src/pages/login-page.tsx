@@ -8,6 +8,7 @@ import { SubmitButton } from '@/components/submit-button'
 import { TextField } from '@/components/text-field'
 import { TextLink } from '@/components/text-link'
 import { FieldGroup } from '@/components/ui/field'
+import { useSignupOpen } from '@/features/staff/use-staff'
 import { loginSchema, type LoginValues } from '@/features/auth/schemas'
 import { useSignIn } from '@/features/auth/use-auth-actions'
 import { errorToKey } from '@/lib/errors'
@@ -20,15 +21,18 @@ export function LoginPage() {
     defaultValues: { email: '', password: '' },
   })
   const { errors } = formState
+  const signupOpen = useSignupOpen()
 
   return (
     <AuthLayout
       title={t('auth.login.title')}
       description={t('auth.login.subtitle')}
       footer={
-        <p>
-          {t('auth.login.noAccount')} <TextLink to="/signup">{t('auth.login.toSignup')}</TextLink>
-        </p>
+        signupOpen.data !== false && (
+          <p>
+            {t('auth.login.noAccount')} <TextLink to="/signup">{t('auth.login.toSignup')}</TextLink>
+          </p>
+        )
       }
     >
       {/* After success the route guard redirects automatically. */}

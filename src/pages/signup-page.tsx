@@ -10,6 +10,7 @@ import { TextLink } from '@/components/text-link'
 import { FieldGroup } from '@/components/ui/field'
 import { signupSchema, type SignupValues } from '@/features/auth/schemas'
 import { useSignUp } from '@/features/auth/use-auth-actions'
+import { useSignupOpen } from '@/features/staff/use-staff'
 import { errorToKey } from '@/lib/errors'
 
 export function SignupPage() {
@@ -20,6 +21,7 @@ export function SignupPage() {
     defaultValues: { email: '', password: '', confirmPassword: '' },
   })
   const { errors } = formState
+  const signupOpen = useSignupOpen()
 
   // When email confirmation is on, there is no session yet: ask to check email.
   const needsEmailConfirmation = signUp.isSuccess && signUp.data === false
@@ -34,7 +36,9 @@ export function SignupPage() {
         </p>
       }
     >
-      {needsEmailConfirmation ? (
+      {signupOpen.data === false ? (
+        <p className="text-muted-foreground">{t('staff.signupClosed')}</p>
+      ) : needsEmailConfirmation ? (
         <FormAlert
           variant="success"
           title={t('auth.signup.checkEmailTitle')}

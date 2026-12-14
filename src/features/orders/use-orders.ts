@@ -110,7 +110,7 @@ export function useStaff() {
   return useQuery({
     queryKey: ['staff'],
     queryFn: async () => {
-      const { data, error } = await supabase.from('profiles').select('id, full_name, role').order('full_name')
+      const { data, error } = await supabase.from('profiles').select('id, full_name, role').eq('is_active', true).order('full_name')
       if (error) throw error
       return data
     },

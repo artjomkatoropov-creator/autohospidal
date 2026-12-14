@@ -56,7 +56,9 @@ Autohospidal — CRM для автосервиса **Autohospidal OÜ** (Тар�
 Все таблицы бизнес-данных содержат `company_id uuid not null` и включённый RLS.
 
 - `companies` — id, name, reg_code, vat_number, phone, email, address
-- `profiles` — id (= auth.users.id), company_id, full_name, role, phone
+- `profiles` — id (= auth.users.id), company_id, full_name, role, phone, is_active + deactivated_at (отключённый сотрудник ничего не видит: `current_company_id()` возвращает null)
+- `staff_invitations` — приглашения сотрудников: email, full_name, role (`admin`|`mechanic`), token_hash (в базе только SHA-256 хэш секрета), expires_at (7 дней), accepted_at, revoked_at; приглашает, меняет должность и отключает доступ только owner (`invite_staff`, `accept_staff_invitation`, `company_staff`, `update_staff_member`)
+- `platform_settings` — настройки платформы без company_id и без доступа из приложения; `company_signup_open` = false закрывает создание новых компаний (рабочая версия, см. `docs/launch-checklist.md`)
 - `customers` — id, company_id, kind (`person`|`company`), name, reg_code, phone, email, language (`et`|`ru`|`en`), marketing_consent, consent_at, notes
 - `vehicles` — id, company_id, customer_id, plate (нормализован: «123ABC», уникален в компании), make, model, year, vin, mileage_km, notes
 - `service_catalog` — id, company_id, name, name_ru, description, description_ru, category, unit (`piece`|`hour`|`set`|`day`|`km`), price_cents (с НДС), vat_rate, price_is_from, min_charge_cents, duration_min, is_active, sort_order
@@ -162,3 +164,5 @@ supabase/
 8. ✅ Уведомление «машина готова» (автоотправка писем после подключения Resend, см. `docs/email-setup.md`).
 9. ✅ Статистика и долги.
 10. ✅ Шинный отель. 11. ✅ Аренда и подменный авто. 12. ✅ Эвакуатор. 13. ✅ Онлайн-запись для сайта.
+14. ✅ Сотрудники: приглашения, должности, отключение доступа, закрытие регистрации компаний.
+15. Кабинет сотрудника. 16. Аккаунты клиентов. 17. Кабинет клиента. 18. Запись через кабинет. 19. Клиенты для владельца.
