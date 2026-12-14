@@ -1000,6 +1000,92 @@
     "openMyCabinet": "Ava minu kabinet",
     "hello": "Tere, {{name}}!",
     "cabinetOf": "{{company}} kliendi kabinet",
-    "myData": "Minu andmed"
+    "myData": "Minu andmed",
+    "bookNow": "Broneeri aeg",
+    "tabs": {
+      "overview": "Ülevaade",
+      "cars": "Autod",
+      "history": "Ajalugu",
+      "tires": "Rehvid",
+      "profile": "Profiil"
+    },
+    "unpaid": {
+      "title_one": "{{count}} tasumata arve",
+      "title_other": "{{count}} tasumata arvet",
+      "due": "tähtaeg {{date}}",
+      "hint": "Küsimuste korral helista meile."
+    },
+    "repairs": {
+      "title": "Minu auto remondis",
+      "empty": "Praegu pole ühtegi autot remondis.",
+      "ready": "Auto on valmis! Võid järele tulla.",
+      "since": "Olek alates {{date}}",
+      "call": "Helista teenindusse"
+    },
+    "bookings": {
+      "title": "Minu broneeringud",
+      "empty": "Tulevasi broneeringuid pole.",
+      "cancel": "Tühista",
+      "cancelTitle": "Tühistada broneering?",
+      "cancelText": "Broneering {{date}} tühistatakse.",
+      "callToChange": "Muutmiseks helista",
+      "tooLate": "Hiljem kui 2 tundi enne aega saab broneeringut muuta ainult telefoni teel.",
+      "cancelConfirm": "Jah, tühista",
+      "keep": "Ei, jäta alles"
+    },
+    "cars": {
+      "title": "Minu autod",
+      "empty": "Autosid pole veel lisatud.",
+      "add": "Lisa auto",
+      "plate": "Registreerimisnumber",
+      "make": "Mark",
+      "model": "Mudel",
+      "year": "Aasta",
+      "mileageLabel": "Läbisõit, km",
+      "mileage": "{{km}} km",
+      "mileageInvalid": "Läbisõit 0–5 000 000 km",
+      "plateTaken": "See number on teenindusel juba teise kliendi all. Palun helista meile.",
+      "hasHistory": "Ajalooga autot ei saa eemaldada.",
+      "removeTitle": "Eemaldada auto?",
+      "removeText": "Auto eemaldatakse sinu kabinetist."
+    },
+    "history": {
+      "title": "Hoolduse ajalugu",
+      "empty": "Väljastatud töökäske veel pole.",
+      "unpaid": "tasumata"
+    },
+    "tires": {
+      "title": "Minu rehvid rehvihotellis",
+      "empty": "Rehvihotellis pole sinu rehve.",
+      "book": "Broneeri rehvivahetus",
+      "tread": "muster {{mm}} mm",
+      "storedSince": "hoiul alates {{date}}",
+      "returnedOn": "tagastatud {{date}}"
+    },
+    "profile": {
+      "language": "Sõnumite keel",
+      "languageHint": "Selles keeles saadame teated (nt „auto on valmis“).",
+      "unpaid": "Kontot ei saa kustutada, kuni on tasumata arveid. Palun tasu need või helista meile.",
+      "deleteTitle": "Kustuta konto",
+      "deleteText": "Kustutame sinu konto ja isikuandmed (nimi, kontaktid, autod). Töökäsud jäävad teenindusele raamatupidamise jaoks, kuid ilma sinu nimeta.",
+      "deleteButton": "Kustuta konto",
+      "deleteConfirmTitle": "Kustutada konto jäädavalt?",
+      "deleteConfirmText": "Seda ei saa tagasi võtta.",
+      "activeOrder": "Kontot ei saa kustutada, kuni auto on teeninduses. Proovi uuesti pärast auto kättesaamist."
+    },
+    "order": {
+      "title": "Töökäsk {{number}}",
+      "regCode": "reg. kood {{code}}",
+      "date": "Kuupäev",
+      "car": "Auto",
+      "complaint": "Probleem",
+      "item": "Töö / varuosa",
+      "qty": "Kogus",
+      "price": "Hind",
+      "paid": "Tasutud {{date}} {{method}}",
+      "unpaid": "Tasumata. Tähtaeg {{date}}",
+      "inProgress": "Arve koostatakse auto väljastamisel.",
+      "print": "Prindi"
+    }
   }
 }
