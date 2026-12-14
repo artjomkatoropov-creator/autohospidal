@@ -101,16 +101,16 @@ select is((select count(*) from public.customer_invitations where revoked_at is 
 select lives_ok($$ update public.customer_invitations set revoked_at = now() where accepted_at is null $$, 'owner can revoke');
 
 -- numbers
-select is(public.company_customer_stats(current_date - 30, current_date)->>'total', '2', 'two customers');
-select is(public.company_customer_stats(current_date - 30, current_date)->>'with_cabinet', '1', 'one with cabinet');
-select is(public.company_customer_stats(current_date - 30, current_date)->>'new', '2', 'two new this month');
-select is(public.company_customer_stats(current_date - 30, current_date)->>'online_bookings', '1', 'one online booking');
-select is(public.company_customer_stats(current_date - 400, current_date - 300)->>'new', '0', 'none in an old period');
-select throws_ok($$ select public.company_customer_stats(current_date, current_date - 1) $$, '22023', null, 'period is checked');
+select is(public.company_customer_stats((now() at time zone 'Europe/Tallinn')::date - 30, (now() at time zone 'Europe/Tallinn')::date)->>'total', '2', 'two customers');
+select is(public.company_customer_stats((now() at time zone 'Europe/Tallinn')::date - 30, (now() at time zone 'Europe/Tallinn')::date)->>'with_cabinet', '1', 'one with cabinet');
+select is(public.company_customer_stats((now() at time zone 'Europe/Tallinn')::date - 30, (now() at time zone 'Europe/Tallinn')::date)->>'new', '2', 'two new this month');
+select is(public.company_customer_stats((now() at time zone 'Europe/Tallinn')::date - 30, (now() at time zone 'Europe/Tallinn')::date)->>'online_bookings', '1', 'one online booking');
+select is(public.company_customer_stats((now() at time zone 'Europe/Tallinn')::date - 400, (now() at time zone 'Europe/Tallinn')::date - 300)->>'new', '0', 'none in an old period');
+select throws_ok($$ select public.company_customer_stats((now() at time zone 'Europe/Tallinn')::date, (now() at time zone 'Europe/Tallinn')::date - 1) $$, '22023', null, 'period is checked');
 select set_config('request.jwt.claims', '{"sub":"eeeeeeee-0000-4000-8000-000000000005","role":"authenticated","email":"mech-a@test.invalid"}', true);
-select throws_ok($$ select public.company_customer_stats(current_date - 30, current_date) $$, '42501', null, 'mechanic gets no customer numbers');
+select throws_ok($$ select public.company_customer_stats((now() at time zone 'Europe/Tallinn')::date - 30, (now() at time zone 'Europe/Tallinn')::date) $$, '42501', null, 'mechanic gets no customer numbers');
 select set_config('request.jwt.claims', '{"sub":"bbbbbbbb-0000-4000-8000-000000000002","role":"authenticated","email":"owner-b@test.invalid"}', true);
-select is(public.company_customer_stats(current_date - 30, current_date)->>'with_cabinet', '0', 'other company counts only its own');
+select is(public.company_customer_stats((now() at time zone 'Europe/Tallinn')::date - 30, (now() at time zone 'Europe/Tallinn')::date)->>'with_cabinet', '0', 'other company counts only its own');
 
 reset role;
 select * from finish();

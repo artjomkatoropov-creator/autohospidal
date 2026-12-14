@@ -102,7 +102,7 @@ export function CustomersPage() {
         </div>
       ) : customers.data.length === 0 ? (
         <p className="p-8 text-center text-muted-foreground">
-          {urlQuery ? t('customers.noResults') : t('customers.empty')}
+          {urlQuery ? t('customers.noResults') : cabinet === 'yes' ? t('customers.cabinet.emptyYes') : cabinet === 'no' ? t('customers.cabinet.emptyNo') : t('customers.empty')}
         </p>
       ) : (
         <Card className="gap-0 divide-y py-0">
