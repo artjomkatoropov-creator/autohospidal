@@ -142,6 +142,12 @@ select results_eq(
   'order gets customer car, mechanic and booked job; booking is marked arrived'
 );
 
+-- as if booked online: email and car typed by the guest
+reset role;
+update public.appointments set contact_email = 'guest@test.invalid', car_text = 'VW Golf, 555 GGG', source = 'online'
+where title = 'Rehvivahetus';
+set local role authenticated;
+select set_config('request.jwt.claims', '{"sub":"aaaaaaaa-0000-4000-8000-000000000001","role":"authenticated"}', true);
 select isnt(
   public.start_work_order_from_appointment((select id from public.appointments where title = 'Rehvivahetus')),
   null,
@@ -151,6 +157,16 @@ select is(
   (select c.phone from public.appointments a join public.customers c on c.id = a.customer_id where a.title = 'Rehvivahetus'),
   '+372 5555 5555',
   'first-time caller is saved as a customer'
+);
+select is(
+  (select c.email from public.appointments a join public.customers c on c.id = a.customer_id where a.title = 'Rehvivahetus'),
+  'guest@test.invalid',
+  'guest email goes to the customer card'
+);
+select is(
+  (select o.notes from public.appointments a join public.work_orders o on o.id = a.work_order_id where a.title = 'Rehvivahetus'),
+  'VW Golf, 555 GGG',
+  'car typed by the guest goes to the order notes'
 );
 
 select lives_ok($$ delete from public.customers where name = 'Jaan Tamm' $$, 'customer can be deleted');

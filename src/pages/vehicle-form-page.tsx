@@ -1,6 +1,6 @@
 import { zodResolver } from '@hookform/resolvers/zod'
 import { Trash2Icon } from 'lucide-react'
-import { useForm } from 'react-hook-form'
+import { useForm, useWatch } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 import { Link, Navigate, useNavigate, useParams } from 'react-router'
 
@@ -17,6 +17,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { FieldGroup } from '@/components/ui/field'
 import { useIsManager } from '@/features/company/use-role'
 import { CAR_MAKES } from '@/features/customers/constants'
+import { PlateMatch } from '@/features/customers/plate-match'
 import {
   EMPTY_VEHICLE,
   toVehicleFormValues,
@@ -60,11 +61,12 @@ function VehicleForm({
   const navigate = useNavigate()
   const save = useSaveVehicle(customerId, vehicle?.id)
   const remove = useDeleteVehicle()
-  const { register, handleSubmit, formState } = useForm<VehicleValues>({
+  const { register, handleSubmit, formState, control } = useForm<VehicleValues>({
     resolver: zodResolver(vehicleSchema),
     defaultValues: vehicle ? toVehicleFormValues(vehicle) : EMPTY_VEHICLE,
   })
   const { errors } = formState
+  const plate = useWatch({ control, name: 'plate' })
   const backTo = `/customers/${customerId}`
   const done = () => void navigate(backTo, { replace: true })
 
@@ -98,6 +100,13 @@ function VehicleForm({
                 className="font-mono text-lg tracking-wider uppercase"
                 errorKey={errors.plate?.message}
                 {...register('plate')}
+              />
+              <PlateMatch
+                plate={plate ?? ''}
+                customerId={customerId}
+                customerName={customerName}
+                currentVehicleId={vehicle?.id}
+                onMoved={done}
               />
               <div className="grid gap-4 sm:grid-cols-3">
                 <TextField

@@ -313,7 +313,9 @@
       "ready": "Link on valmis. Saada see aadressile {{email}}.",
       "once": "Link on ühekordne ja kehtib 14 päeva. Teist korda seda ei näidata.",
       "subject": "Sinu kliendikabinet",
-      "message": "Tere! {{company}} kutsub sind kliendikabinetti: seal näed oma autode hoolduse ajalugu, remondi olekut ja broneeringuid. Ava link ja loo parool: {{link}}"
+      "message": "Tere! {{company}} kutsub sind kliendikabinetti: seal näed oma autode hoolduse ajalugu, remondi olekut ja broneeringuid. Ava link ja loo parool: {{link}}",
+      "emptyYes": "Kabinetiga kliente veel pole.",
+      "emptyNo": "Kabinetita kliente pole."
     }
   },
   "vehicles": {
@@ -334,7 +336,17 @@
     "delete": "Kustuta auto",
     "deleteTitle": "Kustutada auto?",
     "deleteDescription": "Auto andmed kustutatakse jäädavalt.",
-    "owner": "Omanik"
+    "owner": "Omanik",
+    "match": {
+      "known": "See auto on juba andmebaasis",
+      "sameCustomer": "Sellel kliendil on see auto juba olemas",
+      "owner": "klient {{name}}",
+      "openCar": "Ava auto",
+      "openCustomer": "Ava klient",
+      "move": "Tõsta kliendile {{name}}",
+      "moveTitle": "Auto vahetas omanikku?",
+      "moveText": "Auto koos andmetega tõstetakse kliendile {{name}}. Varasemad töökäsud jäävad eelmisele kliendile."
+    }
   },
   "orders": {
     "title": "Töökäsud",
@@ -498,7 +510,8 @@
     "deleteTitle": "Kustutada broneering?",
     "deleteDescription": "Broneering kustutatakse jäädavalt.",
     "readOnly": "Broneeringuid teeb omanik või administraator.",
-    "upcoming": "Tulevased broneeringud"
+    "upcoming": "Tulevased broneeringud",
+    "guestHint": "Külaline: kliendikaart tekib, kui alustad töökäsku. Siis lähevad sinna nimi, telefon ja e-post."
   },
   "notify": {
     "title": "Teavita klienti",

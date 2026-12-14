@@ -394,7 +394,8 @@ function AppointmentReadOnly({ appointment: a }: { appointment: AppointmentWithD
 /** What the visitor typed on the website (car, email) — not part of the edit form. */
 function OnlineInfo({ appointment: a }: { appointment: AppointmentWithDetails }) {
   const { t } = useTranslation()
-  if (a.source !== 'online' && !a.car_text && !a.contact_email) return null
+  const guest = !a.customer && !a.work_order_id && !!a.contact_name
+  if (a.source !== 'online' && !a.car_text && !a.contact_email && !guest) return null
   return (
     <div className="flex flex-wrap items-center gap-x-4 gap-y-1 rounded-md border border-dashed bg-background px-4 py-2 text-sm">
       {a.source === 'online' && <Badge variant="outline">{t('booking.online')}</Badge>}
@@ -408,6 +409,7 @@ function OnlineInfo({ appointment: a }: { appointment: AppointmentWithDetails })
           {a.contact_email}
         </a>
       )}
+      {guest && <p className="w-full text-muted-foreground">{t('calendar.guestHint')}</p>}
     </div>
   )
 }
