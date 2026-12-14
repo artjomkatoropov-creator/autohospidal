@@ -27,6 +27,8 @@ import { OrderNewPage } from '@/pages/order-new-page'
 import { OrderPage } from '@/pages/order-page'
 import { OrderPrintPage } from '@/pages/order-print-page'
 import { InvitePage } from '@/pages/invite-page'
+import { MePage } from '@/pages/me-page'
+import { StaffMemberPage } from '@/pages/staff-member-page'
 import { StaffPage } from '@/pages/staff-page'
 import { OnlineBookingPage } from '@/pages/online-booking-page'
 import { OrdersPage } from '@/pages/orders-page'
@@ -83,7 +85,9 @@ export const router = createBrowserRouter([
               { path: '/rentals/cars/new', element: <FleetCarPage /> },
               { path: '/rentals/cars/:id', element: <FleetCarPage /> },
               { path: '/rentals/:id', element: <RentalPage /> },
+              { path: '/me', element: <MePage /> },
               { path: '/staff', element: <StaffPage /> },
+              { path: '/staff/:id', element: <StaffMemberPage /> },
               { path: '/online-booking', element: <OnlineBookingPage /> },
               { path: '/roadside', element: <RoadsidePage /> },
               { path: '/roadside/new', element: <RoadsideJobPage /> },

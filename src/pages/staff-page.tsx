@@ -1,6 +1,7 @@
 import { CopyIcon, MailIcon, UserPlusIcon, XIcon } from 'lucide-react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { Link } from 'react-router'
 
 import { ConfirmButton } from '@/components/confirm-button'
 import { ErrorState } from '@/components/error-state'
@@ -39,7 +40,7 @@ export function StaffPage() {
   return (
     <div className="flex flex-col gap-4">
       <PageHeader title={t('staff.title')} subtitle={t('staff.subtitle')} />
-      <div className="grid gap-4 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
         <StaffList />
         <div className="flex flex-col gap-4">
           <InviteCard />
@@ -82,7 +83,9 @@ function StaffRow({ member: m }: { member: StaffMember }) {
     <div className={cn('flex flex-col gap-2 rounded-md border p-3 text-sm xl:flex-row xl:items-center', !m.is_active && 'bg-muted/50')}>
       <div className="flex min-w-0 flex-1 flex-col">
         <span className="flex flex-wrap items-center gap-2 font-medium">
-          {m.full_name}
+          <Link to={`/staff/${m.id}`} className="hover:underline" title={t('staff.results')}>
+            {m.full_name}
+          </Link>
           {isSelf && <Badge variant="outline">{t('staff.you')}</Badge>}
           {!m.is_active && <Badge variant="secondary">{t('staff.inactive')}</Badge>}
         </span>

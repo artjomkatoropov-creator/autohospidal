@@ -1225,6 +1225,10 @@ export type Database = {
       }
       roadside_to_work_order: { Args: { p_job_id: string }; Returns: string }
       staff_invitation_info: { Args: { p_token: string }; Returns: Json }
+      staff_results: {
+        Args: { p_from: string; p_to: string; p_user: string }
+        Returns: Json
+      }
       start_work_order_from_appointment: {
         Args: { p_appointment_id: string }
         Returns: string

@@ -130,7 +130,8 @@
     "rentals": "Autorent",
     "roadside": "Puksiir",
     "onlineBooking": "Veebibroneering",
-    "staff": "Töötajad"
+    "staff": "Töötajad",
+    "me": "Minu kabinet"
   },
   "dashboard": {
     "welcome": "Tere, {{name}}!",
@@ -167,7 +168,9 @@
     "roadsideTile": "Puksiir ja käivitusabi",
     "roadsideTileHint_one": "{{count}} aktiivne väljakutse",
     "roadsideTileHint_other": "{{count}} aktiivset väljakutset",
-    "roadsideTileNone": "Aktiivseid väljakutseid pole"
+    "roadsideTileNone": "Aktiivseid väljakutseid pole",
+    "meTile": "Minu kabinet",
+    "meTileHint": "Minu päev, tulemused, profiil"
   },
   "config": {
     "title": "Rakendus pole seadistatud",
@@ -904,6 +907,52 @@
       "loggedInAs": "Sisse logitud: {{email}}",
       "alreadyMember": "See konto kuulub juba teise ettevõttesse.",
       "checkEmail": "Saatsime kinnituslingi aadressile {{email}}. Kinnita e-post ja ava kutse link uuesti."
+    },
+    "results": "Tulemused"
+  },
+  "me": {
+    "title": "Minu kabinet",
+    "day": {
+      "title": "Minu päev",
+      "appointments": "Minu broneeringud täna ja homme",
+      "noAppointments": "Täna ja homme broneeringuid pole.",
+      "orders": "Minu töökäsud",
+      "noOrders": "Avatud töökäske pole.",
+      "roadside": "Minu väljakutsed",
+      "today": "Täna",
+      "tomorrow": "Homme"
+    },
+    "results": {
+      "title": "Minu tulemused",
+      "hint": "Ainult töö, ilma rahata. Arvestatakse väljastatud töökäske.",
+      "periods": {
+        "week": "See nädal",
+        "month": "See kuu",
+        "lastMonth": "Eelmine kuu"
+      },
+      "ordersDelivered": "Väljastatud töökäske",
+      "workHours": "Töötunde",
+      "servicesDone": "Tehtud töid",
+      "appointments": "Saabunud kliente",
+      "roadside": "Väljakutseid",
+      "inProgress": "Praegu töös"
+    },
+    "profile": {
+      "title": "Minu andmed",
+      "emailHint": "E-posti muutmiseks pöördu omaniku poole",
+      "phone": "Telefon"
+    },
+    "password": {
+      "title": "Muuda parooli",
+      "submit": "Muuda parooli",
+      "changed": "Parool on muudetud"
+    },
+    "sessions": {
+      "title": "Turvalisus",
+      "hint": "Kui telefon kadus, logi välja kõigis seadmetes. Siis tuleb igal pool uuesti sisse logida.",
+      "button": "Logi välja kõigis seadmetes",
+      "confirmTitle": "Logida välja kõigis seadmetes?",
+      "confirmText": "Ka see seade logitakse välja."
     }
   }
 }
