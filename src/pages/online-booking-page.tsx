@@ -41,7 +41,7 @@ export function OnlineBookingPage() {
   return (
     <div className="flex flex-col gap-4">
       <PageHeader title={t('booking.title')} subtitle={t('booking.subtitle')} />
-      <div className="grid gap-4 lg:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
         <div className="flex flex-col gap-4">
           <SettingsCard settings={settings.data} />
           {settings.data && <LinkCard slug={settings.data.slug} enabled={settings.data.enabled} />}

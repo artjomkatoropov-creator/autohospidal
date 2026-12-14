@@ -1,4 +1,4 @@
-import { BanknoteIcon, CalendarDaysIcon, CarFrontIcon, ChartColumnIcon, CircleDotIcon, ClipboardListIcon, ClockIcon, GlobeIcon, IdCardIcon, TruckIcon, HouseIcon, LogOutIcon, PhoneIcon, UsersIcon, WrenchIcon, type LucideIcon } from 'lucide-react'
+import { BanknoteIcon, CalendarDaysIcon, CarFrontIcon, ChartColumnIcon, CircleDotIcon, ClipboardListIcon, ClockIcon, GlobeIcon, IdCardIcon, TruckIcon, HouseIcon, LogOutIcon, UserRoundIcon, PhoneIcon, UsersIcon, WrenchIcon, type LucideIcon } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { Link, NavLink, Outlet } from 'react-router'
 
@@ -60,13 +60,18 @@ export function AppLayout() {
             <BrandLogo className="h-7 md:h-8" />
           </Link>
           <div className="flex min-w-0 items-center gap-3">
-            <div className="hidden min-w-0 text-right sm:block">
+            <Link to="/me" className="hidden min-w-0 rounded-md px-2 py-1 text-right hover:bg-muted sm:block" title={t('nav.me')}>
               <p className="truncate text-sm font-medium">{profile?.full_name}</p>
               <p className="truncate text-xs text-muted-foreground">
                 {profile && t(`roles.${profile.role as 'owner' | 'admin' | 'mechanic'}`)}
                 {profile?.company && <> · {profile.company.name}</>}
               </p>
-            </div>
+            </Link>
+            <Button asChild variant="outline" size="icon" className="sm:hidden">
+              <Link to="/me" aria-label={t('nav.me')}>
+                <UserRoundIcon />
+              </Link>
+            </Button>
             <LanguageSwitcher />
             <Button
               variant="outline"
