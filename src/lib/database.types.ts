@@ -249,6 +249,67 @@ export type Database = {
           },
         ]
       }
+      customer_invitations: {
+        Row: {
+          accepted_at: string | null
+          accepted_by: string | null
+          company_id: string
+          created_at: string
+          created_by: string | null
+          customer_id: string
+          email: string
+          expires_at: string
+          id: string
+          revoked_at: string | null
+          token_hash: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          accepted_at?: string | null
+          accepted_by?: string | null
+          company_id: string
+          created_at?: string
+          created_by?: string | null
+          customer_id: string
+          email: string
+          expires_at?: string
+          id?: string
+          revoked_at?: string | null
+          token_hash: string
+          updated_at?: string
+        }
+        Update: {
+          accepted_at?: string | null
+          accepted_by?: string | null
+          company_id?: string
+          created_at?: string
+          created_by?: string | null
+          customer_id?: string
+          email?: string
+          expires_at?: string
+          id?: string
+          revoked_at?: string | null
+          token_hash?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "customer_invitations_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "customer_invitations_customer_id_company_id_fkey"
+            columns: ["customer_id", "company_id"]
+            isOneToOne: false
+            referencedRelation: "customers"
+            referencedColumns: ["id", "company_id"]
+          },
+        ]
+      }
       customers: {
         Row: {
           company_id: string
@@ -1208,6 +1269,7 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      accept_customer_invitation: { Args: { p_token: string }; Returns: string }
       accept_staff_invitation: { Args: { p_token: string }; Returns: string }
       book_as_customer: {
         Args: {
@@ -1224,6 +1286,10 @@ export type Database = {
       can_edit_work_order: { Args: { p_order_id: string }; Returns: boolean }
       can_view_work_order: { Args: { p_order_id: string }; Returns: boolean }
       cancel_my_appointment: { Args: { p_id: string }; Returns: undefined }
+      company_customer_stats: {
+        Args: { p_from: string; p_to: string }
+        Returns: Json
+      }
       company_signup_open: {
         Args: Record<PropertyKey, never>
         Returns: boolean
@@ -1257,12 +1323,17 @@ export type Database = {
       current_company_id: { Args: Record<PropertyKey, never>; Returns: string }
       current_customer_id: { Args: Record<PropertyKey, never>; Returns: string }
       current_user_role: { Args: Record<PropertyKey, never>; Returns: string }
+      customer_invitation_info: { Args: { p_token: string }; Returns: Json }
       delete_my_account: {
         Args: Record<PropertyKey, never>
         Returns: undefined
       }
       delete_my_vehicle: { Args: { p_id: string }; Returns: undefined }
       hash_token: { Args: { p_token: string }; Returns: string }
+      invite_customer: {
+        Args: { p_customer_id: string; p_email: string }
+        Returns: string
+      }
       invite_staff: {
         Args: { p_email: string; p_full_name: string; p_role: string }
         Returns: string

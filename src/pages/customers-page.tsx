@@ -1,4 +1,4 @@
-import { Building2Icon, ChevronRightIcon, PhoneIcon, PlusIcon, SearchIcon, UserIcon } from 'lucide-react'
+import { Building2Icon, ChevronRightIcon, KeyRoundIcon, PhoneIcon, PlusIcon, SearchIcon, UserIcon } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useSearchParams } from 'react-router'
@@ -11,7 +11,8 @@ import { Card } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
 import { Spinner } from '@/components/ui/spinner'
 import { useIsManager } from '@/features/company/use-role'
-import { useCustomers } from '@/features/customers/use-customers'
+import { useCustomers, type CabinetFilter } from '@/features/customers/use-customers'
+import { cn } from '@/lib/utils'
 
 const SEARCH_DELAY_MS = 300
 
@@ -25,12 +26,24 @@ export function CustomersPage() {
   // Write the search to the URL a moment after typing stops (back button keeps it).
   useEffect(() => {
     const timer = setTimeout(() => {
-      if (input !== urlQuery) setParams(input ? { q: input } : {}, { replace: true })
+      if (input === urlQuery) return
+      const next = new URLSearchParams(params)
+      if (input) next.set('q', input)
+      else next.delete('q')
+      setParams(next, { replace: true })
     }, SEARCH_DELAY_MS)
     return () => clearTimeout(timer)
-  }, [input, urlQuery, setParams])
+  }, [input, urlQuery, params, setParams])
 
-  const customers = useCustomers(urlQuery)
+  const cabinetParam = params.get('cabinet')
+  const cabinet: CabinetFilter = cabinetParam === 'yes' || cabinetParam === 'no' ? cabinetParam : 'all'
+  const customers = useCustomers(urlQuery, cabinet)
+  const setCabinet = (value: CabinetFilter) => {
+    const next = new URLSearchParams(params)
+    if (value === 'all') next.delete('cabinet')
+    else next.set('cabinet', value)
+    setParams(next, { replace: true })
+  }
 
   if (customers.isError) return <ErrorState onRetry={() => void customers.refetch()} />
 
@@ -64,6 +77,23 @@ export function CustomersPage() {
         />
       </div>
 
+      <div className="flex flex-wrap gap-2" role="group" aria-label={t('customers.cabinetFilter')}>
+        {(['all', 'yes', 'no'] as const).map((value) => (
+          <button
+            key={value}
+            type="button"
+            aria-pressed={cabinet === value}
+            onClick={() => setCabinet(value)}
+            className={cn(
+              'rounded-full border px-3 py-1 text-sm',
+              cabinet === value ? 'border-primary bg-primary text-primary-foreground' : 'bg-background hover:border-primary',
+            )}
+          >
+            {t(`customers.cabinet.${value}`)}
+          </button>
+        ))}
+      </div>
+
       {!isManager && <p className="text-sm text-muted-foreground">{t('customers.readOnly')}</p>}
 
       {customers.isPending ? (
@@ -86,7 +116,12 @@ export function CustomersPage() {
                 {c.kind === 'company' ? <Building2Icon className="size-4" /> : <UserIcon className="size-4" />}
               </span>
               <div className="min-w-0 flex-1">
-                <p className="truncate font-medium">{c.name}</p>
+                <p className="flex items-center gap-1.5 font-medium">
+                  <span className="truncate">{c.name}</span>
+                  {c.customer_accounts.length > 0 && (
+                    <KeyRoundIcon className="size-3.5 shrink-0 text-primary" aria-label={t('customers.cabinet.has')} />
+                  )}
+                </p>
                 {c.phone && (
                   <p className="flex items-center gap-1 text-sm text-muted-foreground">
                     <PhoneIcon className="size-3" />
