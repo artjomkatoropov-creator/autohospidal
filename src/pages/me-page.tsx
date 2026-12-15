@@ -20,6 +20,7 @@ import { formatOrderNumber } from '@/features/orders/format'
 import { OrderStatusBadge } from '@/features/orders/order-status-badge'
 import { ResultsCard } from '@/features/staff/results-card'
 import { useMyDay, useSignOutEverywhere, useUpdateMyProfile } from '@/features/staff/use-my-cabinet'
+import { SiteLinkButton } from '@/features/site/site-link'
 import { errorToKey } from '@/lib/errors'
 import type { TranslationKey } from '@/lib/i18n/types'
 import { todayInTallinn, toTallinn } from '@/lib/tallinn-time'
@@ -35,6 +36,8 @@ export function MePage() {
   return (
     <div className="flex flex-col gap-4">
       <PageHeader title={t('me.title')} subtitle={`${profile.full_name} · ${t(`roles.${profile.role as 'owner'}`)}`} />
+      {/* on phones the header has no room for it */}
+      <SiteLinkButton withLabel className="self-start sm:hidden" />
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
         <div className="flex flex-col gap-4">
           <MyDay />

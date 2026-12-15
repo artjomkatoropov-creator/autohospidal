@@ -1257,6 +1257,8 @@
       "book": "Broneeri",
       "call": "Helista"
     },
-    "perSeason": "hooaeg"
+    "perSeason": "hooaeg",
+    "openSite": "Ava koduleht",
+    "toCrm": "Ava CRM"
   }
 }
