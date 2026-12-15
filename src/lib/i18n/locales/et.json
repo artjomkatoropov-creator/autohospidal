@@ -976,7 +976,8 @@
       "otherAccount": "Oled sisse loginud teise kontoga. See kutse on teisele e-postile.",
       "loggedInAs": "Sisse logitud: {{email}}",
       "alreadyMember": "See konto kuulub juba teise ettevõttesse.",
-      "checkEmail": "Saatsime kinnituslingi aadressile {{email}}. Kinnita e-post ja ava kutse link uuesti."
+      "checkEmail": "Saatsime kinnituslingi aadressile {{email}}. Kinnita e-post ja ava kutse link uuesti.",
+      "knownEmail": "See e-post on juba registreeritud. Sisesta selle konto parool. Kui oled selle unustanud, taasta see sisselogimislehel („Unustasid parooli?“)."
     },
     "results": "Tulemused",
     "signupClosedStaff": "See on teeninduse töötajate sissepääs. Uusi teenindusi siin luua ei saa: töötajad saavad ligipääsu omaniku kutse kaudu.",
