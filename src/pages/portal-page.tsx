@@ -27,7 +27,7 @@ import {
 import { errorToKey } from '@/lib/errors'
 import type { TranslationKey } from '@/lib/i18n/types'
 
-/** /c/:slug — the customer cabinet (login required). */
+/** /c/:slug/me — the customer cabinet (login required). */
 export function PortalPage() {
   const { t } = useTranslation()
   const { slug = '', orderId } = useParams()
@@ -66,7 +66,7 @@ export function PortalPage() {
           <p>{t('portal.otherCompany', { company: account.data.company })}</p>
           {account.data.slug && (
             <Button asChild className="self-start">
-              <Link to={`/c/${account.data.slug}`}>{t('portal.openMyCabinet')}</Link>
+              <Link to={`/c/${account.data.slug}/me`}>{t('portal.openMyCabinet')}</Link>
             </Button>
           )}
         </CardContent>

@@ -63,7 +63,7 @@ function Join({ slug, token, info }: { slug: string; token: string; info: Custom
   const [pending, setPending] = useState(false)
   const [checkEmail, setCheckEmail] = useState(false)
 
-  const join = () => accept.mutate(token, { onSuccess: () => void navigate(`/c/${slug}`, { replace: true }) })
+  const join = () => accept.mutate(token, { onSuccess: () => void navigate(`/c/${slug}/me`, { replace: true }) })
   const acceptError = accept.error ? (joinErrorKey(accept.error) ?? errorToKey(accept.error)) : null
 
   if (user && !pending) {
@@ -115,7 +115,7 @@ function Join({ slug, token, info }: { slug: string; token: string; info: Custom
       return setCheckEmail(true)
     }
     accept.mutate(token, {
-      onSuccess: () => void navigate(`/c/${slug}`, { replace: true }),
+      onSuccess: () => void navigate(`/c/${slug}/me`, { replace: true }),
       onSettled: () => setPending(false),
     })
   }

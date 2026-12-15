@@ -1390,6 +1390,7 @@ export type Database = {
         Returns: string[]
       }
       public_portal_info: { Args: { p_slug: string }; Returns: Json }
+      public_site_info: { Args: { p_slug: string }; Returns: Json }
       register_customer: {
         Args: {
           p_language: string

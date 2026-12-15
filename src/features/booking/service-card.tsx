@@ -1,11 +1,14 @@
 import { ArrowLeftIcon, CheckIcon, CircleHelpIcon } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 
+import type { Unit } from '@/features/catalog/constants'
 import { formatMoney } from '@/lib/format'
 import { cn } from '@/lib/utils'
 
 import { ServiceIcon } from './service-icon'
 import type { PublicService } from './use-booking'
+
+const PER_UNIT = new Set(['hour', 'km', 'day'])
 
 /**
  * Service tile on the booking page. When the service has a description,
@@ -25,6 +28,7 @@ export function ServiceCard(p: {
   const s = p.service
   const name = (ru && s.name_ru) || s.name
   const description = (ru && s.description_ru) || s.description
+  const seasonal = s.category === 'storage'
   const face = 'col-start-1 row-start-1 rounded-md border bg-background p-3 [backface-visibility:hidden]'
   const ring = p.selected && 'border-primary ring-2 ring-primary/30'
 
@@ -60,10 +64,12 @@ export function ServiceCard(p: {
                 <>
                   {s.price_is_from && `${t('booking.public.from')} `}
                   {formatMoney(s.price_cents, i18n.language)}
-                  {' · '}
+                  {/* tire storage is paid per season; hourly / per-km prices show their unit */}
+                  {seasonal ? ` / ${t('site.perSeason')}` : PER_UNIT.has(s.unit) && ` / ${t(`units.${s.unit as Unit}`)}`}
+                  {!seasonal && ' · '}
                 </>
               )}
-              {t('booking.public.minutes', { count: s.duration_min })}
+              {!seasonal && t('booking.public.minutes', { count: s.duration_min })}
             </span>
             </span>
           </button>

@@ -30,6 +30,7 @@ import { InvitePage } from '@/pages/invite-page'
 import { MePage } from '@/pages/me-page'
 import { PortalLoginPage, PortalSignupPage } from '@/pages/portal-auth-pages'
 import { PortalJoinPage } from '@/pages/portal-join-page'
+import { PortalHomePage } from '@/pages/portal-home-page'
 import { PortalPage } from '@/pages/portal-page'
 import { StaffMemberPage } from '@/pages/staff-member-page'
 import { StaffPage } from '@/pages/staff-page'
@@ -52,8 +53,9 @@ export const router = createBrowserRouter([
       { path: '/forgot-password', element: <ForgotPasswordPage /> },
     ],
   },
-  // Customer cabinet: own login, never inside the CRM.
-  { path: '/c/:slug', element: <PortalPage /> },
+  // Public home page of the service + customer cabinet (own login, never inside the CRM).
+  { path: '/c/:slug', element: <PortalHomePage /> },
+  { path: '/c/:slug/me', element: <PortalPage /> },
   { path: '/c/:slug/orders/:orderId', element: <PortalPage /> },
   { path: '/c/:slug/join/:token', element: <PortalJoinPage /> },
   { path: '/c/:slug/login', element: <PortalLoginPage /> },
