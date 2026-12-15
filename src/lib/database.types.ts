@@ -1639,6 +1639,10 @@ export type Database = {
           isSetofReturn: false
         }
       }
+      set_appointment_attendance: {
+        Args: { p_id: string; p_status: string }
+        Returns: undefined
+      }
       set_hourly_rate: {
         Args: { p_rate_cents: number; p_user: string; p_valid_from?: string }
         Returns: {
@@ -1726,6 +1730,7 @@ export type Database = {
         }
         Returns: string
       }
+      take_work_order: { Args: { p_id: string }; Returns: undefined }
       update_my_profile: {
         Args: {
           p_language: string

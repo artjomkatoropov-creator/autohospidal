@@ -124,7 +124,9 @@ select throws_ok(
 -- ---------------------------------------------------------------------------
 select set_config('request.jwt.claims', '{"sub":"cccccccc-0000-4000-8000-000000000003","role":"authenticated"}', true);
 
-select is((select count(*) from public.work_orders)::int, 1, 'mechanic sees only own orders');
+-- own order + the free (unassigned) one; since the self-service step free orders are visible to all staff
+select is((select count(*) from public.work_orders)::int, 2, 'mechanic sees own and free orders');
+select is((select count(*) from public.work_orders where assigned_to is not null and assigned_to <> auth.uid())::int, 0, 'mechanic sees no colleague''s orders');
 select is((select count(*) from public.work_order_items)::int, 2, 'mechanic sees lines of own order');
 
 select lives_ok(
@@ -152,14 +154,14 @@ select throws_ok(
 );
 
 delete from public.work_orders;
-select is((select count(*) from public.work_orders)::int, 1, 'mechanic cannot delete orders');
+select is((select count(*) from public.work_orders)::int, 2, 'mechanic cannot delete orders');
 
 -- ---------------------------------------------------------------------------
 -- Not assigned mechanic
 -- ---------------------------------------------------------------------------
 select set_config('request.jwt.claims', '{"sub":"dddddddd-0000-4000-8000-000000000004","role":"authenticated"}', true);
 
-select is_empty($$ select * from public.work_orders $$, 'other mechanic does not see the order');
+select is_empty($$ select * from public.work_orders where assigned_to is not null $$, 'other mechanic does not see the assigned order');
 select is_empty($$ select * from public.work_order_items $$, 'other mechanic does not see the lines');
 select throws_ok(
   $$ insert into public.work_order_items (company_id, work_order_id, type, name, quantity, unit_price_cents)

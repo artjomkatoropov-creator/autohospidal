@@ -110,11 +110,7 @@ select throws_ok(
   '42501', null,
   'mechanic cannot book'
 );
-select throws_ok(
-  $$ select public.start_work_order_from_appointment((select id from public.appointments limit 1)) $$,
-  '42501', null,
-  'mechanic cannot turn a booking into an order'
-);
+-- Mechanics may mark arrivals since the self-service step: see mechanic_self_service.test.sql
 
 -- ---------------------------------------------------------------------------
 -- Owner B

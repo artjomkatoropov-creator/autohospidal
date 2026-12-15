@@ -91,6 +91,9 @@ export function OrdersPage() {
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="font-mono text-sm font-medium">{formatOrderNumber(o.number_year, o.number)}</span>
                   <OrderStatusBadge status={o.status} />
+                  {!o.assignee && o.status !== 'delivered' && (
+                    <span className="rounded-md bg-amber-100 px-1.5 py-0.5 text-xs font-medium text-amber-800">{t('orders.free.badge')}</span>
+                  )}
                   {o.vehicle && <LicensePlate plate={o.vehicle.plate} />}
                 </div>
                 <p className="mt-1 truncate text-sm">
