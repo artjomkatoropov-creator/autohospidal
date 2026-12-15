@@ -1,11 +1,12 @@
 export const APPOINTMENT_STATUSES = ['scheduled', 'arrived', 'no_show', 'cancelled'] as const
 export type AppointmentStatus = (typeof APPOINTMENT_STATUSES)[number]
 
-/** Workshop hours (Mon–Fri 9–18) and the visible calendar range. */
+/** Workshop hours (Mon–Fri 9–23) and the visible calendar range. */
+// DEMO: temporarily 9–23 for the sales demo (normal: 18). Revert before release, see docs/launch-checklist.md.
 export const OPEN_FROM_MIN = 9 * 60
-export const OPEN_TO_MIN = 18 * 60
+export const OPEN_TO_MIN = 23 * 60
 export const DAY_START_MIN = 8 * 60
-export const DAY_END_MIN = 19 * 60
+export const DAY_END_MIN = 24 * 60
 export const SLOT_MIN = 15
 
 export const DURATIONS = [15, 30, 45, 60, 90, 120, 180, 240, 300, 360, 480] as const

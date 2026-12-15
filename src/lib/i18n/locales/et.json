@@ -246,7 +246,7 @@
     "since": "Usaldusväärne partner alates 2009. aastast",
     "address": "Aardla 25a, Tartu",
     "phone": "7 310 321",
-    "hours": "E–R 9:00–18:00",
+    "hours": "E–R 9:00–23:00",
     "workshop": "Töökoda"
   },
   "customers": {
@@ -508,7 +508,7 @@
     },
     "minutes": "{{count}} min",
     "hours": "{{count}} h",
-    "outsideHours": "Väljaspool lahtiolekuaega (E–R 9:00–18:00).",
+    "outsideHours": "Väljaspool lahtiolekuaega (E–R 9:00–23:00).",
     "needCustomer": "Vali klient või sisesta helistaja nimi",
     "arrived": "Klient saabus → loo töökäsk",
     "noShow": "Ei tulnud",
@@ -856,7 +856,7 @@
     "daysAhead": "Mitu päeva ette",
     "daysInvalid": "Päevi ette 1–90",
     "saved": "Salvestatud",
-    "rules": "Aegu pakutakse E–R 9–18, vähemalt 1 tund ette. Ühelt telefoninumbrilt kuni 3 broneeringut päevas.",
+    "rules": "Aegu pakutakse E–R 9–23, vähemalt 1 tund ette. Ühelt telefoninumbrilt kuni 3 broneeringut päevas.",
     "linkTitle": "Link kodulehele",
     "linkHint": "Pange see link kodulehe nupule „Broneeri aeg” või lisage leht kodulehele koodiga.",
     "disabledHint": "Veebibroneering on välja lülitatud: leht ütleb, et broneerimine pole võimalik.",
@@ -1290,7 +1290,7 @@
     "nobody": "Praegu pole ükski töötaja tööl.",
     "reminder": {
       "title": "Oled veel tööl?",
-      "body": "Kell on 18:00 — ära unusta enne lahkumist taimerit peatada.",
+      "body": "Kell on 23:00 — ära unusta enne lahkumist taimerit peatada.",
       "elapsed": "Tööl: {{hours}} h.",
       "later": "Töötan veel",
       "overnight": "Taimer käib eelmisest päevast — peata see, kui sa pole enam tööl."

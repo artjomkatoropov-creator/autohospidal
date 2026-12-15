@@ -48,7 +48,7 @@ select is(public.public_booking_info('garage-a')->'company'->>'name', 'Garage A'
 select is(public.public_booking_info('nope'), null, 'unknown link shows nothing');
 select is(public.public_booking_info('garage-a')->'services'->0->>'description_ru', 'Поиск неисправностей', 'visitor sees what the service means');
 select ok('09:00' = any (public.public_booking_slots('garage-a', (select id from _svc), (select monday from _d))), 'Monday 09:00 is free');
-select ok(not ('17:30' = any (public.public_booking_slots('garage-a', (select id from _svc), (select monday from _d)))), 'a 60 min job cannot start at 17:30');
+select ok(not ('22:30' = any (public.public_booking_slots('garage-a', (select id from _svc), (select monday from _d)))), 'a 60 min job cannot start at 22:30');
 select is(cardinality(public.public_booking_slots('garage-a', (select id from _svc), (select monday from _d) - 2)), 0, 'no slots on Saturday');
 select is(cardinality(public.public_booking_slots('garage-a', (select id from _svc), current_date - 1)), 0, 'no slots in the past');
 
