@@ -18,6 +18,7 @@ import { useUpdatePassword } from '@/features/auth/use-auth-actions'
 import { useCurrentProfile } from '@/features/company/use-current-profile'
 import { formatOrderNumber } from '@/features/orders/format'
 import { OrderStatusBadge } from '@/features/orders/order-status-badge'
+import { MyRatingCard } from '@/features/reviews/my-rating-card'
 import { ShiftCard } from '@/features/shifts/shift-card'
 import { ResultsCard } from '@/features/staff/results-card'
 import { useMyDay, useSignOutEverywhere, useUpdateMyProfile } from '@/features/staff/use-my-cabinet'
@@ -44,6 +45,7 @@ export function MePage() {
           <ShiftCard />
           <MyDay />
           <ResultsCard userId={user.id} />
+          {profile.role === 'mechanic' && <MyRatingCard userId={user.id} />}
         </div>
         <div className="flex flex-col gap-4">
           <ProfileCard fullName={profile.full_name} phone={profile.phone} email={user.email ?? ''} />

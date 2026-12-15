@@ -10,6 +10,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { commonVatRate, formatOrderNumber, formatQuantity, lineGrossCents } from '@/features/orders/format'
 import { OrderStatusBadge } from '@/features/orders/order-status-badge'
 import { OrderTotals } from '@/features/orders/order-totals'
+import { ReviewCard } from '@/features/reviews/review-form'
 import { formatDate, formatMoney } from '@/lib/format'
 import { formatIsoDate } from '@/lib/tallinn-time'
 
@@ -116,6 +117,9 @@ export function PortalOrder({ slug, orderId }: { slug: string; orderId: string }
           </p>
         </CardContent>
       </Card>
+      <div id="review" className="scroll-mt-24">
+        <ReviewCard orderId={o.id} />
+      </div>
     </>
   )
 }

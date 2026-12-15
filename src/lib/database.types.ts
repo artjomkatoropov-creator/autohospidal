@@ -679,6 +679,81 @@ export type Database = {
           },
         ]
       }
+      reviews: {
+        Row: {
+          approved_at: string | null
+          comment: string | null
+          company_id: string
+          created_at: string
+          customer_id: string
+          id: string
+          is_public: boolean
+          mechanic_id: string | null
+          mechanic_rating: number | null
+          updated_at: string
+          work_order_id: string
+          workshop_rating: number
+        }
+        ComputedFields: never
+        Insert: {
+          approved_at?: string | null
+          comment?: string | null
+          company_id: string
+          created_at?: string
+          customer_id: string
+          id?: string
+          is_public?: boolean
+          mechanic_id?: string | null
+          mechanic_rating?: number | null
+          updated_at?: string
+          work_order_id: string
+          workshop_rating: number
+        }
+        Update: {
+          approved_at?: string | null
+          comment?: string | null
+          company_id?: string
+          created_at?: string
+          customer_id?: string
+          id?: string
+          is_public?: boolean
+          mechanic_id?: string | null
+          mechanic_rating?: number | null
+          updated_at?: string
+          work_order_id?: string
+          workshop_rating?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "reviews_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "reviews_customer_id_company_id_fkey"
+            columns: ["customer_id", "company_id"]
+            isOneToOne: false
+            referencedRelation: "customers"
+            referencedColumns: ["id", "company_id"]
+          },
+          {
+            foreignKeyName: "reviews_mechanic_id_fkey"
+            columns: ["mechanic_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "reviews_work_order_id_fkey"
+            columns: ["work_order_id"]
+            isOneToOne: true
+            referencedRelation: "work_orders"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       roadside_jobs: {
         Row: {
           assigned_to: string | null
@@ -1486,8 +1561,10 @@ export type Database = {
         }
       }
       my_order: { Args: { p_id: string }; Returns: Json }
+      my_order_review: { Args: { p_order: string }; Returns: Json }
       my_orders: { Args: Record<PropertyKey, never>; Returns: Json }
       my_tire_sets: { Args: Record<PropertyKey, never>; Returns: Json }
+      my_unreviewed_orders: { Args: Record<PropertyKey, never>; Returns: Json }
       my_vehicles: { Args: Record<PropertyKey, never>; Returns: Json }
       public_book: {
         Args: {
@@ -1522,6 +1599,7 @@ export type Database = {
         }
         Returns: string
       }
+      review_ratings: { Args: Record<PropertyKey, never>; Returns: Json }
       roadside_to_work_order: { Args: { p_job_id: string }; Returns: string }
       save_my_vehicle: {
         Args: {
@@ -1580,6 +1658,10 @@ export type Database = {
           isSetofReturn: false
         }
       }
+      set_review_public: {
+        Args: { p_id: string; p_public: boolean }
+        Returns: undefined
+      }
       staff_earnings: {
         Args: { p_from: string; p_to: string; p_user: string }
         Returns: Json
@@ -1634,6 +1716,15 @@ export type Database = {
           isOneToOne: true
           isSetofReturn: false
         }
+      }
+      submit_review: {
+        Args: {
+          p_comment: string
+          p_mechanic: number
+          p_order: string
+          p_workshop: number
+        }
+        Returns: string
       }
       update_my_profile: {
         Args: {

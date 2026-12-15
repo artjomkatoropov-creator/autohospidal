@@ -5,6 +5,7 @@ import { FullPageSpinner } from '@/components/full-page-spinner'
 import { useAuth } from '@/features/auth/auth-context'
 import { PortalHeader } from '@/features/portal/portal-layout'
 import { CabinetTeaser, Contacts, Hero, MobileActionBar, MoreServices, Services, WhyUs } from '@/features/site/site-sections'
+import { SiteReviews } from '@/features/site/site-reviews'
 import { useSiteInfo } from '@/features/site/use-site'
 
 /** /c/:slug — public home page of the service (no login), like their website. */
@@ -34,6 +35,7 @@ export function PortalHomePage() {
         <Services slug={slug} info={info.data} />
         <WhyUs />
         <MoreServices slug={slug} info={info.data} />
+        <SiteReviews info={info.data} />
         <CabinetTeaser slug={slug} info={info.data} loggedIn={!!session} />
         <Contacts info={info.data} />
       </main>

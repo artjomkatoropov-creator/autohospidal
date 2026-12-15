@@ -8,6 +8,7 @@ import { LicensePlate } from '@/components/license-plate'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
 import { formatOrderNumber } from '@/features/orders/format'
+import { ReviewPrompt } from '@/features/reviews/review-prompt'
 import { errorToKey } from '@/lib/errors'
 import { formatDate, formatMoney } from '@/lib/format'
 import { formatIsoDate, toTallinn } from '@/lib/tallinn-time'
@@ -48,6 +49,8 @@ export function CabinetOverview({ slug, info }: { slug: string; info: PortalInfo
           </CardContent>
         </Card>
       )}
+
+      <ReviewPrompt slug={slug} />
 
       <CabinetCard title={t('portal.repairs.title')} query={{ ...orders, data: active }} empty={t('portal.repairs.empty')}>
         {(items) => items.map((o) => <RepairStatus key={o.id} slug={slug} order={o} phone={info.company.phone} />)}
