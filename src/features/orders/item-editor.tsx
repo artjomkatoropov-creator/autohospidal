@@ -11,7 +11,7 @@ import { TextField } from '@/components/text-field'
 import { Button } from '@/components/ui/button'
 import { FieldGroup } from '@/components/ui/field'
 import { Input } from '@/components/ui/input'
-import { DEFAULT_VAT_RATE, UNITS, type Unit } from '@/features/catalog/constants'
+import { CATEGORIES, DEFAULT_VAT_RATE, UNITS, type Category, type Unit } from '@/features/catalog/constants'
 import { localized } from '@/features/catalog/pricing'
 import { useCatalog } from '@/features/catalog/use-catalog'
 import { errorToKey } from '@/lib/errors'
@@ -135,12 +135,14 @@ function CatalogPicker({ language, onPick }: { language: string; onPick: (item: 
   const catalog = useCatalog()
   const [query, setQuery] = useState('')
 
-  const matches = useMemo(() => {
+  // The whole price list, grouped like the catalog page; typing narrows it.
+  const groups = useMemo(() => {
     const q = query.trim().toLowerCase()
-    return (catalog.data ?? [])
+    const visible = (catalog.data ?? [])
       .filter((c) => c.is_active)
       .filter((c) => !q || [c.name, c.name_ru].some((v) => v?.toLowerCase().includes(q)))
-      .slice(0, 8)
+    return CATEGORIES.map((category) => ({ category, items: visible.filter((c) => c.category === category) }))
+      .filter((g) => g.items.length > 0)
   }, [catalog.data, query])
 
   return (
@@ -160,19 +162,29 @@ function CatalogPicker({ language, onPick }: { language: string; onPick: (item: 
           autoComplete="off"
         />
       </div>
-      <ul className="max-h-60 divide-y overflow-y-auto rounded-md border bg-background">
-        {matches.map((c) => (
-          <li key={c.id}>
-            <button
-              type="button"
-              onClick={() => onPick(c)}
-              className="flex w-full items-center justify-between gap-3 px-3 py-2 text-left text-sm hover:bg-muted"
-            >
-              <span>{localized(c, language).name}</span>
-              <span className="shrink-0 whitespace-nowrap text-muted-foreground">
-                {formatMoney(c.price_cents, language)} / {t(`units.${c.unit as Unit}`)}
-              </span>
-            </button>
+      <ul className="max-h-80 overflow-y-auto rounded-md border bg-background">
+        {groups.length === 0 && <li className="px-3 py-2 text-sm text-muted-foreground">{t('catalog.noResults')}</li>}
+        {groups.map((g) => (
+          <li key={g.category}>
+            <p className="sticky top-0 border-b bg-muted px-3 py-1 text-xs font-medium tracking-wide text-primary uppercase">
+              {t(`categories.${g.category as Category}`)}
+            </p>
+            <ul className="divide-y">
+              {g.items.map((c) => (
+                <li key={c.id}>
+                  <button
+                    type="button"
+                    onClick={() => onPick(c)}
+                    className="flex w-full items-center justify-between gap-3 px-3 py-2 text-left text-sm hover:bg-muted"
+                  >
+                    <span>{localized(c, language).name}</span>
+                    <span className="shrink-0 whitespace-nowrap text-muted-foreground">
+                      {formatMoney(c.price_cents, language)} / {t(`units.${c.unit as Unit}`)}
+                    </span>
+                  </button>
+                </li>
+              ))}
+            </ul>
           </li>
         ))}
       </ul>

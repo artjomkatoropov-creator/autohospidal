@@ -17,6 +17,7 @@ import { Checkbox } from '@/components/ui/checkbox'
 import { Field, FieldGroup, FieldLabel } from '@/components/ui/field'
 import { Spinner } from '@/components/ui/spinner'
 import { useAuth } from '@/features/auth/auth-context'
+import { ServiceCard } from '@/features/booking/service-card'
 import {
   bookingErrorCode,
   useBookAsCustomer,
@@ -29,7 +30,6 @@ import {
 import { saveSignupPrefill } from '@/features/portal/prefill'
 import { useMyVehicles } from '@/features/portal/use-cabinet'
 import { useMyCustomerAccount, type CustomerAccount } from '@/features/portal/use-portal'
-import { formatMoney } from '@/lib/format'
 import { addDays, formatIsoDate, todayInTallinn, weekdayOf } from '@/lib/tallinn-time'
 import { cn } from '@/lib/utils'
 
@@ -75,6 +75,7 @@ const EMAIL_RE = /^[^@\s]+@[^@\s]+\.[^@\s]+$/
 function BookingFlow({ slug, info }: { slug: string; info: PublicBookingInfo }) {
   const { t, i18n } = useTranslation()
   const [service, setService] = useState<PublicService | null>(null)
+  const [flipped, setFlipped] = useState<string | null>(null)
   const [date, setDate] = useState<string | null>(null)
   const [time, setTime] = useState<string | null>(null)
   const [f, setF] = useState({ name: '', phone: '', email: '', car: '', note: '' })
@@ -200,29 +201,14 @@ function BookingFlow({ slug, info }: { slug: string; info: PublicBookingInfo }) 
         ) : (
           <div className="grid gap-2 sm:grid-cols-2" role="radiogroup">
             {info.services.map((s) => (
-              <button
+              <ServiceCard
                 key={s.id}
-                type="button"
-                role="radio"
-                aria-checked={service?.id === s.id}
-                onClick={() => { setService(s); setTime(null) }}
-                className={cn(
-                  'flex flex-col items-start gap-1 rounded-md border bg-background p-3 text-left hover:border-primary',
-                  service?.id === s.id && 'border-primary ring-2 ring-primary/30',
-                )}
-              >
-                <span className="font-medium">{(ru && s.name_ru) || s.name}</span>
-                <span className="text-sm text-muted-foreground">
-                  {s.price_cents > 0 && (
-                    <>
-                      {s.price_is_from && `${t('booking.public.from')} `}
-                      {formatMoney(s.price_cents, i18n.language)}
-                      {' · '}
-                    </>
-                  )}
-                  {t('booking.public.minutes', { count: s.duration_min })}
-                </span>
-              </button>
+                service={s}
+                selected={service?.id === s.id}
+                flipped={flipped === s.id}
+                onFlip={(on) => setFlipped(on ? s.id : null)}
+                onSelect={() => { setService(s); setTime(null) }}
+              />
             ))}
           </div>
         )}

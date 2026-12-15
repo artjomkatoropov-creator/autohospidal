@@ -907,7 +907,10 @@
       "loginToBook": "Logi sisse ja broneeri ilma andmeid sisestamata",
       "cabinetCtaTitle": "Loo endale kabinet",
       "cabinetCtaText": "Näed oma broneeringuid, remondi olekut ja hoolduse ajalugu. Sinu andmed on juba täidetud.",
-      "cabinetCtaButton": "Loo kabinet"
+      "cabinetCtaButton": "Loo kabinet",
+      "whatIs": "Mis on „{{name}}“?",
+      "flipBack": "Tagasi",
+      "chooseThis": "Vali see"
     },
     "accountsEnabled": "Klientide isiklikud kabinetid on sisse lülitatud",
     "accountsHint": "Klient saab registreeruda ja näeb oma autode ajalugu ja remondi olekut.",

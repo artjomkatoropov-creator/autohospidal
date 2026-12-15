@@ -19,8 +19,8 @@ select set_config('request.jwt.claims', '{"sub":"bbbbbbbb-0000-4000-8000-0000000
 select public.create_company('Garage B', 'Owner B');
 
 reset role;
-insert into public.service_catalog (company_id, name, name_ru, category, unit, price_cents, vat_rate, duration_min)
-select id, 'Diagnostika', 'Диагностика', 'diagnostics', 'piece', 3000, 24, 60 from public.companies where name = 'Garage A';
+insert into public.service_catalog (company_id, name, name_ru, description_ru, category, unit, price_cents, vat_rate, duration_min)
+select id, 'Diagnostika', 'Диагностика', 'Поиск неисправностей', 'diagnostics', 'piece', 3000, 24, 60 from public.companies where name = 'Garage A';
 insert into public.service_catalog (company_id, name, category, unit, price_cents, vat_rate)
 select id, 'Secret', 'other', 'piece', 100, 24 from public.companies where name = 'Garage A';
 
@@ -46,6 +46,7 @@ select set_config('request.jwt.claims', '{"role":"anon"}', true);
 select is(jsonb_array_length(public.public_booking_info('Garage-A')->'services'), 1, 'visitor sees only bookable services');
 select is(public.public_booking_info('garage-a')->'company'->>'name', 'Garage A', 'visitor sees the company name');
 select is(public.public_booking_info('nope'), null, 'unknown link shows nothing');
+select is(public.public_booking_info('garage-a')->'services'->0->>'description_ru', 'Поиск неисправностей', 'visitor sees what the service means');
 select ok('09:00' = any (public.public_booking_slots('garage-a', (select id from _svc), (select monday from _d))), 'Monday 09:00 is free');
 select ok(not ('17:30' = any (public.public_booking_slots('garage-a', (select id from _svc), (select monday from _d)))), 'a 60 min job cannot start at 17:30');
 select is(cardinality(public.public_booking_slots('garage-a', (select id from _svc), (select monday from _d) - 2)), 0, 'no slots on Saturday');
