@@ -1,6 +1,12 @@
 import {
   CalendarPlusIcon,
   CarIcon,
+  Disc3Icon,
+  KeyRoundIcon,
+  PlugZapIcon,
+  SnowflakeIcon,
+  SunIcon,
+  WrenchIcon,
   ClockIcon,
   CreditCardIcon,
   ExternalLinkIcon,
@@ -11,14 +17,13 @@ import {
   ShieldCheckIcon,
   TruckIcon,
   UsersIcon,
-  WarehouseIcon,
+  type LucideIcon,
 } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
 
 import building from '@/assets/brand/building.jpg'
-import roadsideCar from '@/assets/brand/roadside-car.jpg'
 import { Button } from '@/components/ui/button'
 import type { Unit } from '@/features/catalog/constants'
 import { ServiceIcon } from '@/features/booking/service-icon'
@@ -45,12 +50,53 @@ function Section({ id, children, className }: { id: string; children: ReactNode;
   )
 }
 
-function usePrice() {
+function usePriceParts() {
   const { t, i18n } = useTranslation()
+  return (s: SiteService) => ({
+    main: `${s.price_is_from ? `${t('booking.public.from')} ` : ''}${formatMoney(s.price_cents, i18n.language)} / ${t(`units.${s.unit as Unit}`)}`,
+    min: s.min_charge_cents ? t('site.services.minCharge', { amount: formatMoney(s.min_charge_cents, i18n.language) }) : null,
+  })
+}
+
+function usePrice() {
+  const parts = usePriceParts()
   return (s: SiteService) => {
-    const price = `${s.price_is_from ? `${t('booking.public.from')} ` : ''}${formatMoney(s.price_cents, i18n.language)} / ${t(`units.${s.unit as Unit}`)}`
-    return s.min_charge_cents ? `${price} · ${t('site.services.minCharge', { amount: formatMoney(s.min_charge_cents, i18n.language) })}` : price
+    const p = parts(s)
+    return p.min ? `${p.main} · ${p.min}` : p.main
   }
+}
+
+/** Drawn banner on top of an offer card: dark brand colour, big white icon, red accents. */
+function Banner({ icon: Icon, accents }: { icon: LucideIcon; accents: LucideIcon[] }) {
+  return (
+    <div aria-hidden className="relative h-32 overflow-hidden bg-[#071c1f]">
+      <div className="absolute inset-y-0 left-0 w-1.5 bg-primary" />
+      <div className="absolute -right-10 -bottom-16 size-48 rounded-full border-[18px] border-primary/25" />
+      <div className="absolute top-4 -right-4 size-20 rounded-full bg-primary/15" />
+      <div className="absolute inset-x-0 bottom-0 h-px bg-white/10" />
+      <Icon className="absolute top-1/2 left-8 size-16 -translate-y-1/2 text-white" strokeWidth={1.25} />
+      <div className="absolute top-1/2 right-8 flex -translate-y-1/2 gap-3">
+        {accents.map((A, i) => (
+          <span key={i} className="grid size-10 place-items-center rounded-md bg-primary text-primary-foreground">
+            <A className="size-5" strokeWidth={1.75} />
+          </span>
+        ))}
+      </div>
+    </div>
+  )
+}
+
+/** Price line in an offer card: name left, price right, minimum charge under the name. */
+function PriceRow({ name, price, note }: { name: string; price: string; note?: string | null }) {
+  return (
+    <li className="flex items-baseline justify-between gap-3 border-b border-dashed py-1.5 last:border-b-0">
+      <span className="flex min-w-0 flex-col">
+        <span>{name}</span>
+        {note && <span className="text-xs text-muted-foreground">{note}</span>}
+      </span>
+      <span className="shrink-0 text-right font-medium whitespace-nowrap text-primary">{price}</span>
+    </li>
+  )
 }
 
 function useNames() {
@@ -196,8 +242,10 @@ export function WhyUs() {
 /** Rental + replacement car, roadside help and tire hotel side by side. */
 export function MoreServices({ info }: { info: SiteInfo }) {
   const { t, i18n } = useTranslation()
-  const price = usePrice()
+  const parts = usePriceParts()
   const names = useNames()
+  const card = 'flex flex-col overflow-hidden rounded-md border bg-background'
+  const cardBody = 'flex flex-1 flex-col gap-3 p-5'
   const money = (c: number | null) => (c === null ? null : formatMoney(c, i18n.language))
   const phone = info.company.phone
   const roadside = info.services.filter((s) => s.category === 'roadside')
@@ -221,84 +269,54 @@ export function MoreServices({ info }: { info: SiteInfo }) {
         <SectionTitle title={t('site.more.title')} />
       </div>
       <div className="grid gap-4 lg:grid-cols-3">
-        <article className="flex flex-col overflow-hidden rounded-md border bg-background">
-          <img src={roadsideCar} alt="" className="h-40 w-full object-cover" />
-          <div className="flex flex-1 flex-col gap-3 p-5">
-            <h3 className="flex items-center gap-2 text-lg font-medium">
-              <TruckIcon aria-hidden className="size-5 text-primary" />
-              {t('site.roadside.title')}
-            </h3>
+        <article className={card}>
+          <Banner icon={TruckIcon} accents={[PlugZapIcon, MapPinIcon]} />
+          <div className={cardBody}>
+            <h3 className="text-lg font-medium">{t('site.roadside.title')}</h3>
             <p className="text-sm text-muted-foreground">{t('site.roadside.text')}</p>
-            <ul className="flex flex-col gap-1 text-sm">
+            <ul className="text-sm">
               {roadside.map((s) => (
-                <li key={s.id} className="flex flex-wrap justify-between gap-x-3">
-                  <span>{names.name(s)}</span>
-                  <span className="font-medium text-primary">{price(s)}</span>
-                </li>
+                <PriceRow key={s.id} name={names.name(s)} price={parts(s).main} note={parts(s).min} />
               ))}
             </ul>
             {callButton(t('site.roadside.call'))}
           </div>
         </article>
 
-        <article className="flex flex-col gap-3 rounded-md border bg-background p-5">
-          <h3 className="flex items-center gap-2 text-lg font-medium">
-            <CarIcon aria-hidden className="size-5 text-primary" />
-            {t('site.rental.title')}
-          </h3>
-          <p className="text-sm text-muted-foreground">{t('site.rental.text')}</p>
-          {r.cars === 0 && rentalServices.length > 0 && (
-            // no cars entered yet: prices from the price list
-            <ul className="flex flex-col gap-1 text-sm">
-              {rentalServices.map((s) => (
-                <li key={s.id} className="flex flex-wrap justify-between gap-x-3">
-                  <span>{names.name(s)}</span>
-                  <span className="font-medium text-primary">{price(s)}</span>
-                </li>
-              ))}
+        <article className={card}>
+          <Banner icon={CarIcon} accents={[KeyRoundIcon, WrenchIcon]} />
+          <div className={cardBody}>
+            <h3 className="text-lg font-medium">{t('site.rental.title')}</h3>
+            <p className="text-sm text-muted-foreground">{t('site.rental.text')}</p>
+            <ul className="text-sm">
+              {r.cars === 0 &&
+                // no cars entered yet: prices from the price list
+                rentalServices.map((s) => <PriceRow key={s.id} name={names.name(s)} price={parts(s).main} />)}
+              {r.cars > 0 && money(r.daily_price_cents) && (
+                <PriceRow name={t('site.rental.daily')} price={t('site.rental.perDay', { price: money(r.daily_price_cents) })} />
+              )}
+              {r.cars > 0 && money(r.replacement_price_cents) && (
+                <PriceRow name={t('site.rental.replacement')} price={t('site.rental.perDay', { price: money(r.replacement_price_cents) })} />
+              )}
+              {r.cars > 0 && money(r.deposit_cents) && <PriceRow name={t('site.rental.deposit')} price={money(r.deposit_cents) ?? ''} />}
             </ul>
-          )}
-          {r.cars > 0 && (
-            <ul className="flex flex-col gap-1 text-sm">
-              {money(r.daily_price_cents) && (
-                <li className="flex justify-between gap-3">
-                  <span>{t('site.rental.daily')}</span>
-                  <span className="font-medium text-primary">{t('site.rental.perDay', { price: money(r.daily_price_cents) })}</span>
-                </li>
-              )}
-              {money(r.replacement_price_cents) && (
-                <li className="flex justify-between gap-3">
-                  <span>{t('site.rental.replacement')}</span>
-                  <span className="font-medium text-primary">{t('site.rental.perDay', { price: money(r.replacement_price_cents) })}</span>
-                </li>
-              )}
-              {money(r.deposit_cents) && (
-                <li className="flex justify-between gap-3">
-                  <span>{t('site.rental.deposit')}</span>
-                  <span className="font-medium">{money(r.deposit_cents)}</span>
-                </li>
-              )}
-            </ul>
-          )}
-          <p className="text-sm text-muted-foreground">{t('site.rental.conditions')}</p>
-          {callButton(t('site.rental.call'))}
+            <p className="text-sm text-muted-foreground">{t('site.rental.conditions')}</p>
+            {callButton(t('site.rental.call'))}
+          </div>
         </article>
 
-        <article className="flex flex-col gap-3 rounded-md border bg-background p-5">
-          <h3 className="flex items-center gap-2 text-lg font-medium">
-            <WarehouseIcon aria-hidden className="size-5 text-primary" />
-            {t('site.tires.title')}
-          </h3>
-          <p className="text-sm text-muted-foreground">{t('site.tires.text')}</p>
-          <ul className="flex flex-col gap-1 text-sm">
-            {storage.map((s) => (
-              <li key={s.id} className="flex flex-wrap justify-between gap-x-3">
-                <span>{names.name(s)}</span>
-                <span className="font-medium text-primary">{price(s)}</span>
-              </li>
-            ))}
-          </ul>
-          {callButton(t('site.tires.call'))}
+        <article className={card}>
+          <Banner icon={Disc3Icon} accents={[SunIcon, SnowflakeIcon]} />
+          <div className={cardBody}>
+            <h3 className="text-lg font-medium">{t('site.tires.title')}</h3>
+            <p className="text-sm text-muted-foreground">{t('site.tires.text')}</p>
+            <ul className="text-sm">
+              {storage.map((s) => (
+                <PriceRow key={s.id} name={names.name(s)} price={parts(s).main} />
+              ))}
+            </ul>
+            {callButton(t('site.tires.call'))}
+          </div>
         </article>
       </div>
     </Section>
