@@ -1,4 +1,4 @@
-import { BanknoteIcon, CalendarDaysIcon, CarFrontIcon, ChartColumnIcon, CircleDotIcon, ClipboardListIcon, ClockIcon, CoinsIcon, GlobeIcon, IdCardIcon, TruckIcon, HouseIcon, LogOutIcon, UserRoundIcon, PhoneIcon, UsersIcon, WrenchIcon, type LucideIcon } from 'lucide-react'
+import { BanknoteIcon, CalendarDaysIcon, CarFrontIcon, ChartColumnIcon, CircleDotIcon, ClipboardListIcon, ClockIcon, CoinsIcon, GlobeIcon, IdCardIcon, TruckIcon, HouseIcon, LogOutIcon, UserRoundIcon, PhoneIcon, StarIcon, UsersIcon, WrenchIcon, type LucideIcon } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { Link, NavLink, Outlet } from 'react-router'
 
@@ -29,6 +29,7 @@ const NAV: NavItem[] = [
   { to: '/online-booking', label: 'nav.onlineBooking', icon: GlobeIcon, desktopOnly: true, roles: ['owner', 'admin'] },
   { to: '/debts', label: 'nav.debts', icon: BanknoteIcon, roles: ['owner', 'admin'], desktopOnly: true },
   { to: '/staff', label: 'nav.staff', icon: IdCardIcon, roles: ['owner'], desktopOnly: true },
+  { to: '/reviews', label: 'nav.reviews', icon: StarIcon, roles: ['owner'], desktopOnly: true },
   { to: '/stats', label: 'nav.stats', icon: ChartColumnIcon, roles: ['owner'], desktopOnly: true },
 ]
 

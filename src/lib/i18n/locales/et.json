@@ -132,7 +132,8 @@
     "onlineBooking": "Veebibroneering",
     "staff": "Töötajad",
     "me": "Minu kabinet",
-    "income": "Sissetulek"
+    "income": "Sissetulek",
+    "reviews": "Tagasiside"
   },
   "dashboard": {
     "welcome": "Tere, {{name}}!",
@@ -1262,7 +1263,11 @@
     },
     "perSeason": "hooaeg",
     "openSite": "Ava koduleht",
-    "toCrm": "Ava CRM"
+    "toCrm": "Ava CRM",
+    "reviews": {
+      "title": "Klientide arvustused",
+      "anonymous": "Klient"
+    }
   },
   "shifts": {
     "start": "Olen tööl",
@@ -1353,5 +1358,45 @@
     "payrollHint": "Iga töötaja tunnid taimeri järgi × tunnitasu.",
     "payrollEmpty": "Tunnitasusid pole veel määratud ja vahetusi pole.",
     "payrollTotal": "Kokku väljamaksmisele"
+  },
+  "reviews": {
+    "title": "Tagasiside",
+    "subtitle": "Klientide hinnangud töökojale ja meistritele. Meistrite hinnanguid näed ainult sina, iga meister oma.",
+    "workshop": "Töökoda",
+    "mechanic": "Meister",
+    "mechanicNamed": "Meister {{name}}",
+    "mechanicsTitle": "Meistrite hinnang",
+    "allTitle": "Kõik arvustused",
+    "count_one": "{{count}} hinnang",
+    "count_other": "{{count}} hinnangut",
+    "none": "Arvustusi veel pole.",
+    "noMechanicRatings": "Meistreid pole veel hinnatud.",
+    "noComment": "Kommentaarita.",
+    "publishHint": "Kodulehel näidatakse ainult sinu lubatud arvustusi, eesnimega ilma perekonnanimeta. Keskmine hinne ilmub kodulehele alates 3 arvustusest.",
+    "onSite": "kodulehel",
+    "show": "Näita kodulehel",
+    "hide": "Eemalda kodulehelt",
+    "filters": {
+      "all": "Kõik",
+      "public": "Kodulehel",
+      "low": "3 tärni ja vähem"
+    },
+    "myTitle": "Minu hinnang",
+    "memberTitle": "Klientide hinnang",
+    "myHint": "Klientide hinnangud sinu tööle. Neid näed sina ja omanik.",
+    "noRatingYet": "Kliendid pole sinu tööd veel hinnanud.",
+    "formTitle": "Hinda remonti",
+    "formHint": "Sinu arvamus on meile oluline: see aitab paremini töötada.",
+    "rateWorkshop": "Kuidas jäid töökojaga rahule?",
+    "rateMechanic": "Kuidas töötas meister {{name}}?",
+    "comment": "Kommentaar",
+    "commentPlaceholder": "Mis meeldis, mida parandada?",
+    "privacy": "Omanik võib näidata arvustust kodulehel sinu eesnimega ilma perekonnanimeta.",
+    "send": "Saada arvustus",
+    "pickStars": "Pane tärnid töökojale ja meistrile.",
+    "already": "Oled selle töökäsu juba hinnanud.",
+    "thanks": "Aitäh tagasiside eest!",
+    "promptTitle": "Hinda hiljutist remonti",
+    "rateNow": "Hinda"
   }
 }

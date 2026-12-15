@@ -33,6 +33,13 @@ const siteSchema = z.object({
     replacement_price_cents: z.number().nullable(),
     deposit_cents: z.number().nullable(),
   }),
+  reviews: z
+    .object({
+      avg: z.number().nullable(),
+      count: z.number(),
+      items: z.array(z.object({ rating: z.number(), comment: z.string().nullable(), created_at: z.string(), name: z.string() })),
+    })
+    .optional(),
 })
 export type SiteInfo = z.infer<typeof siteSchema>
 export type SiteService = SiteInfo['services'][number]

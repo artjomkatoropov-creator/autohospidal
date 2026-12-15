@@ -8,6 +8,7 @@ import { PageHeader } from '@/components/page-header'
 import { useCurrentProfile } from '@/features/company/use-current-profile'
 import { EarningsView } from '@/features/pay/earnings-view'
 import { RateCard } from '@/features/pay/rate-card'
+import { MyRatingCard } from '@/features/reviews/my-rating-card'
 import { ShiftsEditor } from '@/features/shifts/shifts-editor'
 import { ResultsCard } from '@/features/staff/results-card'
 import { useCompanyStaff } from '@/features/staff/use-staff'
@@ -29,6 +30,7 @@ export function StaffMemberPage() {
       <PageHeader title={member.full_name} subtitle={`${t(`roles.${member.role as 'owner'}`)} · ${member.email}`} />
       <RateCard userId={member.id} />
       <ShiftsEditor userId={member.id} />
+      {member.role === 'mechanic' && <MyRatingCard userId={member.id} title={t('reviews.memberTitle')} />}
       <h2 className="mt-2 text-lg font-semibold">{t('pay.memberIncome')}</h2>
       <EarningsView userId={member.id} />
       <ResultsCard userId={member.id} title={t('staff.results')} />
