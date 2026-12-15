@@ -144,7 +144,10 @@ select results_eq(
 
 -- as if booked online: email and car typed by the guest
 reset role;
-update public.appointments set contact_email = 'guest@test.invalid', car_text = 'VW Golf, 555 GGG', source = 'online'
+insert into public.service_catalog (company_id, name, unit, price_cents, vat_rate)
+select company_id, 'Õlivahetus test', 'piece', 5200, 24 from public.appointments where title = 'Rehvivahetus';
+update public.appointments set contact_email = 'guest@test.invalid', car_text = 'VW Golf, 555 GGG', source = 'online',
+  service_id = (select id from public.service_catalog where name = 'Õlivahetus test')
 where title = 'Rehvivahetus';
 set local role authenticated;
 select set_config('request.jwt.claims', '{"sub":"aaaaaaaa-0000-4000-8000-000000000001","role":"authenticated"}', true);
@@ -167,6 +170,13 @@ select is(
   (select o.notes from public.appointments a join public.work_orders o on o.id = a.work_order_id where a.title = 'Rehvivahetus'),
   'VW Golf, 555 GGG',
   'car typed by the guest goes to the order notes'
+);
+select results_eq(
+  $$ select i.name, i.quantity::numeric, i.unit_price_cents, o.total_gross_cents
+     from public.appointments a join public.work_orders o on o.id = a.work_order_id
+     join public.work_order_items i on i.work_order_id = o.id where a.title = 'Rehvivahetus' $$,
+  $$ values ('Õlivahetus test'::text, 1::numeric, 5200, 5200) $$,
+  'booked service becomes a priced order line and counts in the total'
 );
 
 select lives_ok($$ delete from public.customers where name = 'Jaan Tamm' $$, 'customer can be deleted');
