@@ -33,9 +33,12 @@ insert into public.work_orders (company_id, customer_id, assigned_to)
 select company_id, id, 'cccccccc-0000-4000-8000-000000000003' from public.customers where name = 'Jaan Tamm';
 
 create temp table _ids as
-  select 'customer' as kind, name, id from public.customers
-  union all select 'order', 'order', id from public.work_orders
-  union all select 'company', name, id from public.companies;
+  -- only this test's rows: the dev database may hold real orders too
+  select 'customer' as kind, c.name, c.id from public.customers c
+    join public.companies co on co.id = c.company_id where co.name like 'Garage %'
+  union all select 'order', 'order', o.id from public.work_orders o
+    join public.companies co on co.id = o.company_id where co.name like 'Garage %'
+  union all select 'company', name, id from public.companies where name like 'Garage %';
 grant select on _ids to public;
 
 -- ---------------------------------------------------------------------------
