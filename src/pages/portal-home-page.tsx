@@ -33,7 +33,7 @@ export function PortalHomePage() {
         <Hero slug={slug} info={info.data} />
         <Services slug={slug} info={info.data} />
         <WhyUs />
-        <MoreServices info={info.data} />
+        <MoreServices slug={slug} info={info.data} />
         <CabinetTeaser slug={slug} info={info.data} loggedIn={!!session} />
         <Contacts info={info.data} />
       </main>

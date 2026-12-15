@@ -22,6 +22,7 @@ const infoSchema = z.object({
       name_ru: z.string().nullable(),
       description: z.string().nullable(),
       description_ru: z.string().nullable(),
+      category: z.string(),
       duration_min: z.number(),
       price_cents: z.number(),
       price_is_from: z.boolean(),

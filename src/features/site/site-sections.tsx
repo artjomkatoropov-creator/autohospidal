@@ -53,7 +53,7 @@ function Section({ id, children, className }: { id: string; children: ReactNode;
 function usePriceParts() {
   const { t, i18n } = useTranslation()
   return (s: SiteService) => ({
-    main: `${s.price_is_from ? `${t('booking.public.from')} ` : ''}${formatMoney(s.price_cents, i18n.language)} / ${t(`units.${s.unit as Unit}`)}`,
+    main: `${s.price_is_from ? `${t('booking.public.from')} ` : ''}${formatMoney(s.price_cents, i18n.language)} / ${s.category === 'storage' ? t('site.perSeason') : t(`units.${s.unit as Unit}`)}`,
     min: s.min_charge_cents ? t('site.services.minCharge', { amount: formatMoney(s.min_charge_cents, i18n.language) }) : null,
   })
 }
@@ -240,7 +240,7 @@ export function WhyUs() {
 }
 
 /** Rental + replacement car, roadside help and tire hotel side by side. */
-export function MoreServices({ info }: { info: SiteInfo }) {
+export function MoreServices({ slug, info }: { slug: string; info: SiteInfo }) {
   const { t, i18n } = useTranslation()
   const parts = usePriceParts()
   const names = useNames()
@@ -315,7 +315,24 @@ export function MoreServices({ info }: { info: SiteInfo }) {
                 <PriceRow key={s.id} name={names.name(s)} price={parts(s).main} />
               ))}
             </ul>
-            {callButton(t('site.tires.call'))}
+            <div className="mt-auto flex flex-wrap gap-2">
+              {storage.find((x) => x.bookable) && (
+                <Button asChild>
+                  <Link to={`/book/${slug}?service=${storage.find((x) => x.bookable)?.id}`}>
+                    <CalendarPlusIcon />
+                    {t('site.tires.book')}
+                  </Link>
+                </Button>
+              )}
+              {phone && (
+                <Button asChild variant="outline">
+                  <a href={telHref(phone)}>
+                    <PhoneIcon />
+                    {t('site.tires.call')}
+                  </a>
+                </Button>
+              )}
+            </div>
           </div>
         </article>
       </div>
