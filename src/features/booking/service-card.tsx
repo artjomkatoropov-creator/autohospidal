@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next'
 import { formatMoney } from '@/lib/format'
 import { cn } from '@/lib/utils'
 
+import { ServiceIcon } from './service-icon'
 import type { PublicService } from './use-booking'
 
 /**
@@ -41,8 +42,18 @@ export function ServiceCard(p: {
             role="radio"
             aria-checked={p.selected}
             onClick={p.onSelect}
-            className={cn('flex flex-1 flex-col items-start gap-1 text-left', description && 'pr-9')}
+            className={cn('flex flex-1 items-start gap-3 text-left', description && 'pr-9')}
           >
+            <span
+              aria-hidden
+              className={cn(
+                'grid size-11 shrink-0 place-items-center rounded-md transition-colors',
+                p.selected ? 'bg-primary text-primary-foreground' : 'bg-primary/10 text-primary',
+              )}
+            >
+              <ServiceIcon name={s.name} className="size-6" strokeWidth={1.75} />
+            </span>
+            <span className="flex flex-col gap-1">
             <span className="font-medium">{name}</span>
             <span className="text-sm text-muted-foreground">
               {s.price_cents > 0 && (
@@ -53,6 +64,7 @@ export function ServiceCard(p: {
                 </>
               )}
               {t('booking.public.minutes', { count: s.duration_min })}
+            </span>
             </span>
           </button>
           {description && (
@@ -79,7 +91,10 @@ export function ServiceCard(p: {
             inert={!p.flipped}
             aria-hidden={!p.flipped}
           >
-            <span className="text-sm font-medium">{name}</span>
+            <span className="flex items-center gap-2 text-sm font-medium">
+              <ServiceIcon name={s.name} aria-hidden className="size-4 shrink-0 text-primary" />
+              {name}
+            </span>
             <p className="flex-1 text-sm text-muted-foreground">{description}</p>
             <div className="flex flex-wrap gap-2">
               <button
