@@ -6,6 +6,8 @@ import { ErrorState } from '@/components/error-state'
 import { FullPageSpinner } from '@/components/full-page-spinner'
 import { PageHeader } from '@/components/page-header'
 import { useCurrentProfile } from '@/features/company/use-current-profile'
+import { EarningsView } from '@/features/pay/earnings-view'
+import { RateCard } from '@/features/pay/rate-card'
 import { ShiftsEditor } from '@/features/shifts/shifts-editor'
 import { ResultsCard } from '@/features/staff/results-card'
 import { useCompanyStaff } from '@/features/staff/use-staff'
@@ -25,7 +27,10 @@ export function StaffMemberPage() {
     <div className="mx-auto flex max-w-3xl flex-col gap-4">
       <BackLink to="/staff" />
       <PageHeader title={member.full_name} subtitle={`${t(`roles.${member.role as 'owner'}`)} · ${member.email}`} />
+      <RateCard userId={member.id} />
       <ShiftsEditor userId={member.id} />
+      <h2 className="mt-2 text-lg font-semibold">{t('pay.memberIncome')}</h2>
+      <EarningsView userId={member.id} />
       <ResultsCard userId={member.id} title={t('staff.results')} />
     </div>
   )

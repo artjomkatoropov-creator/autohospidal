@@ -926,6 +926,62 @@ export type Database = {
           },
         ]
       }
+      staff_pay_rates: {
+        Row: {
+          company_id: string
+          created_at: string
+          created_by: string | null
+          hourly_rate_cents: number
+          id: string
+          updated_at: string
+          user_id: string
+          valid_from: string
+        }
+        ComputedFields: never
+        Insert: {
+          company_id: string
+          created_at?: string
+          created_by?: string | null
+          hourly_rate_cents: number
+          id?: string
+          updated_at?: string
+          user_id: string
+          valid_from: string
+        }
+        Update: {
+          company_id?: string
+          created_at?: string
+          created_by?: string | null
+          hourly_rate_cents?: number
+          id?: string
+          updated_at?: string
+          user_id?: string
+          valid_from?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "staff_pay_rates_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "staff_pay_rates_created_by_fkey"
+            columns: ["created_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "staff_pay_rates_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       tire_sets: {
         Row: {
           brand: string | null
@@ -1352,6 +1408,7 @@ export type Database = {
         Args: { p_from: string; p_to: string }
         Returns: Json
       }
+      company_payroll: { Args: { p_from: string; p_to: string }; Returns: Json }
       company_signup_open: {
         Args: Record<PropertyKey, never>
         Returns: boolean
@@ -1454,6 +1511,7 @@ export type Database = {
       }
       public_portal_info: { Args: { p_slug: string }; Returns: Json }
       public_site_info: { Args: { p_slug: string }; Returns: Json }
+      rate_on: { Args: { p_day: string; p_user: string }; Returns: number }
       register_customer: {
         Args: {
           p_language: string
@@ -1502,6 +1560,29 @@ export type Database = {
           isOneToOne: true
           isSetofReturn: false
         }
+      }
+      set_hourly_rate: {
+        Args: { p_rate_cents: number; p_user: string; p_valid_from?: string }
+        Returns: {
+          company_id: string
+          created_at: string
+          created_by: string | null
+          hourly_rate_cents: number
+          id: string
+          updated_at: string
+          user_id: string
+          valid_from: string
+        }
+        SetofOptions: {
+          from: "*"
+          to: "staff_pay_rates"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
+      staff_earnings: {
+        Args: { p_from: string; p_to: string; p_user: string }
+        Returns: Json
       }
       staff_invitation_info: { Args: { p_token: string }; Returns: Json }
       staff_results: {

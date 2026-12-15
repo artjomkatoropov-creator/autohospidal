@@ -16,6 +16,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { FieldGroup } from '@/components/ui/field'
 import { Spinner } from '@/components/ui/spinner'
 import { useAuth } from '@/features/auth/auth-context'
+import { PayrollCard } from '@/features/pay/payroll-card'
 import { useCurrentProfile } from '@/features/company/use-current-profile'
 import {
   useCompanyStaff,
@@ -43,6 +44,7 @@ export function StaffPage() {
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
         <StaffList />
         <div className="flex flex-col gap-4">
+          <PayrollCard />
           <InviteCard />
           <OpenInvitations />
         </div>

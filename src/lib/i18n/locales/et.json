@@ -131,7 +131,8 @@
     "roadside": "Puksiir",
     "onlineBooking": "Veebibroneering",
     "staff": "Töötajad",
-    "me": "Minu kabinet"
+    "me": "Minu kabinet",
+    "income": "Sissetulek"
   },
   "dashboard": {
     "welcome": "Tere, {{name}}!",
@@ -171,7 +172,8 @@
     "roadsideTileNone": "Aktiivseid väljakutseid pole",
     "meTile": "Minu kabinet",
     "meTileHint": "Minu päev, tulemused, profiil",
-    "customersTileStats": "{{total}} klienti · {{cabinet}} kabinetiga · +{{new}} 30 päevaga"
+    "customersTileStats": "{{total}} klienti · {{cabinet}} kabinetiga · +{{new}} 30 päevaga",
+    "incomeTileHint": "Tunnid, teenistus, minu töökäsud"
   },
   "config": {
     "title": "Rakendus pole seadistatud",
@@ -1307,5 +1309,49 @@
       "invalid": "Kontrolli aega: vahetus võib olla kuni 24 tundi ja lõpp peab olema pärast algust."
     },
     "atWorkSinceDate": "Tööl alates {{date}} {{time}}"
+  },
+  "pay": {
+    "title": "Minu sissetulek",
+    "subtitle": "Tööaeg taimeri järgi, teenistus tunnitasu järgi ja tehtud töökäsud.",
+    "periods": {
+      "week": "See nädal",
+      "month": "See kuu",
+      "lastMonth": "Eelmine kuu",
+      "custom": "Oma kuupäevad"
+    },
+    "from": "Alates",
+    "to": "Kuni",
+    "badPeriod": "Lõppkuupäev ei saa olla enne alguskuupäeva.",
+    "earned": "Teenitud",
+    "hours": "Tunde tööl",
+    "rate": "Tunnitasu",
+    "orderHours": "Tunde töökäskudes",
+    "noRate": "määramata",
+    "explain": "Teenistus = tööl oldud tunnid taimeri järgi × tunnitasu. Töökäskude tunnid (tunnipõhised tööd väljastatud töökäskudes) on võrdluseks.",
+    "runningNote": "Taimer veel käib: tänased tunnid kasvavad.",
+    "daysTitle": "Päevade kaupa",
+    "noDays": "Selles perioodis vahetusi pole. Vajuta tööle jõudes „Olen tööl“.",
+    "shiftsCount_one": "{{count}} vahetus",
+    "shiftsCount_other": "{{count}} vahetust",
+    "ordersTitle": "Töökäsud ja tööd",
+    "ordersHint": "Määratud töökäsud: perioodis väljastatud ja praegu töös. Ilma hindadeta.",
+    "noOrders": "Selles perioodis töökäske pole.",
+    "noWorks": "Töid pole veel lisatud.",
+    "deliveredOn": "väljastatud {{date}}",
+    "inWork": "töös",
+    "rateTitle": "Tunnitasu",
+    "rateHint": "Uus tasu kehtib valitud kuupäevast. Juba teenitud tunnid arvestatakse vana tasuga.",
+    "rateNow": "Praegu:",
+    "newRate": "Uus tasu, € tunnis",
+    "validFrom": "Kehtib alates",
+    "saveRate": "Salvesta tasu",
+    "history": "Tasude ajalugu",
+    "fromDate": "alates {{date}}",
+    "rateInvalid": "Sisesta tasu 0 kuni 1000 € tunnis ja kuupäev.",
+    "memberIncome": "Sissetulek ja tööd",
+    "payrollTitle": "Väljamaksmisele",
+    "payrollHint": "Iga töötaja tunnid taimeri järgi × tunnitasu.",
+    "payrollEmpty": "Tunnitasusid pole veel määratud ja vahetusi pole.",
+    "payrollTotal": "Kokku väljamaksmisele"
   }
 }

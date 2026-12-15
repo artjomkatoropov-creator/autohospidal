@@ -27,6 +27,7 @@ import { OrderNewPage } from '@/pages/order-new-page'
 import { OrderPage } from '@/pages/order-page'
 import { OrderPrintPage } from '@/pages/order-print-page'
 import { InvitePage } from '@/pages/invite-page'
+import { IncomePage } from '@/pages/income-page'
 import { MePage } from '@/pages/me-page'
 import { PortalLoginPage, PortalSignupPage } from '@/pages/portal-auth-pages'
 import { PortalJoinPage } from '@/pages/portal-join-page'
@@ -97,6 +98,7 @@ export const router = createBrowserRouter([
               { path: '/rentals/cars/:id', element: <FleetCarPage /> },
               { path: '/rentals/:id', element: <RentalPage /> },
               { path: '/me', element: <MePage /> },
+              { path: '/income', element: <IncomePage /> },
               { path: '/staff', element: <StaffPage /> },
               { path: '/staff/:id', element: <StaffMemberPage /> },
               { path: '/online-booking', element: <OnlineBookingPage /> },
