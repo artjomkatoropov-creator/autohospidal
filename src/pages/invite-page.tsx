@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { useNavigate, useParams } from 'react-router'
+import { Link, useNavigate, useParams } from 'react-router'
 
 import { AuthLayout } from '@/components/auth-layout'
 import { FormAlert } from '@/components/form-alert'
@@ -49,6 +49,7 @@ function Join({ token, info }: { token: string; info: InvitationInfo }) {
   const accept = useAcceptInvitation()
   const signOut = useSignOut()
   const [mode, setMode] = useState<'signup' | 'login'>('signup')
+  const [knownEmail, setKnownEmail] = useState(false)
   const [password, setPassword] = useState('')
   const [confirm, setConfirm] = useState('')
   const [error, setError] = useState<TranslationKey | null>(null)
@@ -97,7 +98,17 @@ function Join({ token, info }: { token: string; info: InvitationInfo }) {
         ? await supabase.auth.signUp({ email: info.email, password, options: { emailRedirectTo: window.location.href } })
         : await supabase.auth.signInWithPassword({ email: info.email, password })
     setPending(false)
-    if (res.error) return setError(errorToKey(res.error))
+    if (res.error) {
+      // The email already has a login (e.g. an old customer account): switch to "log in" right away.
+      if (mode === 'signup' && errorToKey(res.error) === 'errors.userExists') {
+        setMode('login')
+        setPassword('')
+        setConfirm('')
+        setKnownEmail(true)
+        return
+      }
+      return setError(errorToKey(res.error))
+    }
     if (!res.data.session) return setCheckEmail(true)
     join()
   }
@@ -106,6 +117,9 @@ function Join({ token, info }: { token: string; info: InvitationInfo }) {
     <form noValidate onSubmit={(e) => void submit(e)}>
       <FieldGroup>
         <p>{t('staff.invite.hello', { name: info.full_name })}</p>
+        {knownEmail && mode === 'login' && (
+          <p className="rounded-md border border-amber-300 bg-amber-50 px-3 py-2 text-sm text-amber-900">{t('staff.invite.knownEmail')}</p>
+        )}
         {(error || accept.error) && <FormAlert variant="error" messageKey={error ?? errorToKey(accept.error, 'staff.invite.alreadyMember')} />}
         <TextField id="email" type="email" label={t('fields.email')} value={info.email} readOnly disabled />
         <TextField
@@ -123,6 +137,11 @@ function Join({ token, info }: { token: string; info: InvitationInfo }) {
         <SubmitButton isPending={pending || accept.isPending}>
           {t(mode === 'signup' ? 'staff.invite.createAndJoin' : 'staff.invite.loginAndJoin')}
         </SubmitButton>
+        {mode === 'login' && (
+          <Link to="/forgot-password" className="text-center text-sm text-muted-foreground hover:underline">
+            {t('auth.login.forgot')}
+          </Link>
+        )}
         <Button type="button" variant="link" onClick={() => { setMode(mode === 'signup' ? 'login' : 'signup'); setError(null) }}>
           {t(mode === 'signup' ? 'staff.invite.haveAccount' : 'staff.invite.noAccount')}
         </Button>
