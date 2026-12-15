@@ -1264,6 +1264,68 @@ export type Database = {
           },
         ]
       }
+      work_shifts: {
+        Row: {
+          company_id: string
+          created_at: string
+          edited_at: string | null
+          edited_by: string | null
+          ended_at: string | null
+          id: string
+          note: string | null
+          started_at: string
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          company_id: string
+          created_at?: string
+          edited_at?: string | null
+          edited_by?: string | null
+          ended_at?: string | null
+          id?: string
+          note?: string | null
+          started_at: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          company_id?: string
+          created_at?: string
+          edited_at?: string | null
+          edited_by?: string | null
+          ended_at?: string | null
+          id?: string
+          note?: string | null
+          started_at?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "work_shifts_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "work_shifts_edited_by_fkey"
+            columns: ["edited_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "work_shifts_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
     }
     Views: {
       [_ in never]: never
@@ -1329,6 +1391,7 @@ export type Database = {
         Returns: undefined
       }
       delete_my_vehicle: { Args: { p_id: string }; Returns: undefined }
+      delete_shift: { Args: { p_id: string }; Returns: undefined }
       hash_token: { Args: { p_token: string }; Returns: string }
       invite_customer: {
         Args: { p_customer_id: string; p_email: string }
@@ -1413,14 +1476,83 @@ export type Database = {
         }
         Returns: string
       }
+      save_shift: {
+        Args: {
+          p_ended_at: string
+          p_id?: string
+          p_note?: string
+          p_started_at: string
+          p_user: string
+        }
+        Returns: {
+          company_id: string
+          created_at: string
+          edited_at: string | null
+          edited_by: string | null
+          ended_at: string | null
+          id: string
+          note: string | null
+          started_at: string
+          updated_at: string
+          user_id: string
+        }
+        SetofOptions: {
+          from: "*"
+          to: "work_shifts"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
       staff_invitation_info: { Args: { p_token: string }; Returns: Json }
       staff_results: {
         Args: { p_from: string; p_to: string; p_user: string }
         Returns: Json
       }
+      start_shift: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          company_id: string
+          created_at: string
+          edited_at: string | null
+          edited_by: string | null
+          ended_at: string | null
+          id: string
+          note: string | null
+          started_at: string
+          updated_at: string
+          user_id: string
+        }
+        SetofOptions: {
+          from: "*"
+          to: "work_shifts"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
       start_work_order_from_appointment: {
         Args: { p_appointment_id: string }
         Returns: string
+      }
+      stop_shift: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          company_id: string
+          created_at: string
+          edited_at: string | null
+          edited_by: string | null
+          ended_at: string | null
+          id: string
+          note: string | null
+          started_at: string
+          updated_at: string
+          user_id: string
+        }
+        SetofOptions: {
+          from: "*"
+          to: "work_shifts"
+          isOneToOne: true
+          isSetofReturn: false
+        }
       }
       update_my_profile: {
         Args: {

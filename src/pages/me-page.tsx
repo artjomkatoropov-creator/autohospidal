@@ -18,6 +18,7 @@ import { useUpdatePassword } from '@/features/auth/use-auth-actions'
 import { useCurrentProfile } from '@/features/company/use-current-profile'
 import { formatOrderNumber } from '@/features/orders/format'
 import { OrderStatusBadge } from '@/features/orders/order-status-badge'
+import { ShiftCard } from '@/features/shifts/shift-card'
 import { ResultsCard } from '@/features/staff/results-card'
 import { useMyDay, useSignOutEverywhere, useUpdateMyProfile } from '@/features/staff/use-my-cabinet'
 import { SiteLinkButton } from '@/features/site/site-link'
@@ -40,6 +41,7 @@ export function MePage() {
       <SiteLinkButton withLabel className="self-start sm:hidden" />
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
         <div className="flex flex-col gap-4">
+          <ShiftCard />
           <MyDay />
           <ResultsCard userId={user.id} />
         </div>

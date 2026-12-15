@@ -7,6 +7,7 @@ import { LanguageSwitcher } from '@/components/language-switcher'
 import { Button } from '@/components/ui/button'
 import { useSignOut } from '@/features/auth/use-auth-actions'
 import { useCurrentProfile } from '@/features/company/use-current-profile'
+import { ShiftChip, ShiftReminder } from '@/features/shifts/shift-reminder'
 import { SiteLinkButton } from '@/features/site/site-link'
 import type { TranslationKey } from '@/lib/i18n/types'
 import { cn } from '@/lib/utils'
@@ -73,6 +74,7 @@ export function AppLayout() {
                 <UserRoundIcon />
               </Link>
             </Button>
+            <ShiftChip />
             <SiteLinkButton className="hidden sm:inline-flex" />
             <LanguageSwitcher />
             <Button
@@ -120,6 +122,8 @@ export function AppLayout() {
           </div>
         </main>
       </div>
+
+      <ShiftReminder />
 
       <nav
         aria-label={t('nav.menu')}

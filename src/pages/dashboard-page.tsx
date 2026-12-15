@@ -16,6 +16,7 @@ import { useCurrentProfile } from '@/features/company/use-current-profile'
 import { PlateSearch } from '@/features/customers/plate-search'
 import { useCustomerStats } from '@/features/customers/use-customer-stats'
 import { useOrderCounts } from '@/features/orders/use-orders'
+import { ShiftCard } from '@/features/shifts/shift-card'
 import { isWorkshopOpen } from '@/lib/business-hours'
 import { formatDate } from '@/lib/format'
 import { addDays, todayInTallinn } from '@/lib/tallinn-time'
@@ -58,6 +59,8 @@ export function DashboardPage() {
           </p>
         </div>
       </section>
+
+      <ShiftCard />
 
       <Card className="p-4 md:p-5">
         <PlateSearch />

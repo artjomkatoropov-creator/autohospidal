@@ -1261,5 +1261,51 @@
     "perSeason": "hooaeg",
     "openSite": "Ava koduleht",
     "toCrm": "Ava CRM"
+  },
+  "shifts": {
+    "start": "Olen tööl",
+    "stop": "Lahkun",
+    "atWorkSince": "Tööl alates {{time}}",
+    "since": "alates {{time}}",
+    "notAtWork": "Taimer ei käi",
+    "hint": "Vajuta tööle jõudes ja enne lahkumist.",
+    "todayDone": "Täna juba: {{hours}} h",
+    "chip": "Oled tööl — ava minu konto",
+    "overnight": "Taimer on käinud üle 12 tunni. Kui unustasid selle peatada, peata kohe — omanik parandab aja.",
+    "forgotten": "vist unustati peatada",
+    "nowAtWork": "Praegu tööl",
+    "nobody": "Praegu pole ükski töötaja tööl.",
+    "reminder": {
+      "title": "Oled veel tööl?",
+      "body": "Kell on 18:00 — ära unusta enne lahkumist taimerit peatada.",
+      "elapsed": "Tööl: {{hours}} h.",
+      "later": "Töötan veel",
+      "overnight": "Taimer käib eelmisest päevast — peata see, kui sa pole enam tööl."
+    },
+    "owner": {
+      "title": "Tööaeg",
+      "hint": "Vahetused taimeri „Olen tööl“ järgi. Kui töötaja unustas taimeri peatada, paranda aeg.",
+      "add": "Lisa vahetus",
+      "empty": "Selles perioodis vahetusi pole.",
+      "total": "Tunde kokku:",
+      "running": "käib",
+      "edited": "omaniku parandatud",
+      "deleteTitle": "Kustutada vahetus?",
+      "deleteText": "Neid tunde enam ei arvestata.",
+      "date": "Kuupäev",
+      "from": "Tuli",
+      "to": "Lahkus",
+      "toRunningHint": "Jäta tühjaks, kui töötaja on veel tööl",
+      "note": "Märkus",
+      "notePlaceholder": "nt unustas taimeri peatada"
+    },
+    "errors": {
+      "tooLong": "Taimer on käinud üle 24 tunni — selle parandab omanik.",
+      "future": "Aeg ei saa olla tulevikus.",
+      "endRequired": "Märgi, millal töötaja lahkus.",
+      "notRunning": "Taimer on juba peatatud.",
+      "invalid": "Kontrolli aega: vahetus võib olla kuni 24 tundi ja lõpp peab olema pärast algust."
+    },
+    "atWorkSinceDate": "Tööl alates {{date}} {{time}}"
   }
 }
