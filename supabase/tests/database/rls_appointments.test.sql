@@ -97,7 +97,11 @@ select lives_ok(
 -- Mechanics
 -- ---------------------------------------------------------------------------
 select set_config('request.jwt.claims', '{"sub":"cccccccc-0000-4000-8000-000000000003","role":"authenticated"}', true);
-select is((select count(*) from public.appointments)::int, 2, 'mechanic sees only own bookings');
+-- since step 21 every staff member sees the whole calendar of the own company
+select is((select count(*) from public.appointments)::int,
+  (select count(*) from public.appointments a where a.company_id = public.current_company_id())::int,
+  'mechanic sees all bookings of the own company');
+select is((select count(*) from public.appointments where company_id <> public.current_company_id())::int, 0, 'but none of another company');
 update public.appointments set title = 'Hacked';
 select is((select count(*) from public.appointments where title = 'Hacked')::int, 0, 'mechanic cannot change bookings');
 select throws_ok(
