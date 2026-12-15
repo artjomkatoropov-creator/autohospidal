@@ -167,8 +167,6 @@ export function DashboardPage() {
           </div>
         </Card>
       </div>
-
-      <p className="text-sm text-muted-foreground">{t('dashboard.intro')}</p>
     </div>
   )
 }

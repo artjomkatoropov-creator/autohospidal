@@ -81,6 +81,8 @@ Autohospidal — CRM для автосервиса **Autohospidal OÜ** (Тар�
 - `company_customer_stats(from, to)` — owner/admin: всего клиентов, с кабинетом, новых, новых кабинетов, онлайн-записей (из них из кабинета)
 - `notifications` — id, company_id, customer_id, work_order_id, template (`order_ready`|`tire_season`), channel (`email`|`sms`), language, recipient (только email/телефон самого клиента — проверяет триггер), subject, body, status (`manual`|`queued`|`sent`|`failed`), error, sent_at; статус `sent`/`failed` ставит только Edge Function `send-notification` (service role). Настройка почты: `docs/email-setup.md`
 
+Демо-данные для показа (только dev): `scripts/demo-data.sql` загружает вымышленных клиентов, машины, заказы за 3 месяца, записи, шины, аренду, эвакуатор, смены, ставки и отзывы в Autohospidal OÜ; у всех строк id начинается с `deadbeef-`, `scripts/demo-data-remove.sql` удаляет только их. Демо-сотрудники (Marko Kask, Sergei Ivanov, Liisa Tamm) без пароля, войти не могут.
+
 Правила схемы:
 - Первичные ключи `uuid default gen_random_uuid()`, поля `created_at` и `updated_at` везде.
 - Деньги храним в центах (`integer`), не во float.

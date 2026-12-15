@@ -137,7 +137,6 @@
   },
   "dashboard": {
     "welcome": "Tere, {{name}}!",
-    "intro": "Siia tulevad peagi töökäsud, broneeringud ja statistika.",
     "openNow": "Töökoda on praegu avatud",
     "closedNow": "Töökoda on praegu suletud",
     "catalogTile": "Teenused ja hinnakiri",
