@@ -1181,5 +1181,80 @@
       "text": "Kabinet on vabatahtlik. Aja saab broneerida ka ilma kontota.",
       "button": "Broneeri ilma registreerumata"
     }
+  },
+  "site": {
+    "home": "Avaleht",
+    "login": "Logi sisse",
+    "hero": {
+      "text": "Remont, hooldus, diagnostika ja rehvitööd ühest kohast. Broneeri aeg internetis või helista.",
+      "book": "Broneeri aeg",
+      "call": "Helista {{phone}}"
+    },
+    "services": {
+      "title": "Teenused ja hinnad",
+      "subtitle": "Hinnad sisaldavad käibemaksu 24%. Vajuta teenusel, et kohe aeg broneerida.",
+      "book": "Broneeri aeg",
+      "minCharge": "miinimum {{amount}}"
+    },
+    "why": {
+      "title": "Miks Autohospidal",
+      "since": {
+        "title": "Alates 2009",
+        "text": "Üle 15 aasta autoremonti Tartus."
+      },
+      "space": {
+        "title": "450 m²",
+        "text": "Sellest 350 m² on töökoda."
+      },
+      "team": {
+        "title": "8 spetsialisti",
+        "text": "Tehnilised konsultandid, lukksepad ja autoelektrik."
+      },
+      "pay": {
+        "title": "Sularaha või kaart",
+        "text": "Tasumine auto kättesaamisel."
+      }
+    },
+    "more": {
+      "title": "Pakume veel"
+    },
+    "roadside": {
+      "title": "Puksiir ja käivitusabi",
+      "text": "Auto ei käivitu või ei sõida? Helistage, tuleme appi Tartus ja väljaspool linna.",
+      "call": "Helista kohe"
+    },
+    "rental": {
+      "title": "Autorent ja asendusauto",
+      "text": "Auto rendiks või kasutamiseks ajal, mil Teie auto on meil remondis.",
+      "daily": "Rent",
+      "replacement": "Asendusauto remondi ajaks",
+      "deposit": "Tagatisraha",
+      "perDay": "{{price}} / ööpäev",
+      "conditions": "Juht peab olema vähemalt 21-aastane ja juhtimisstaažiga vähemalt 2 aastat.",
+      "call": "Küsi vaba autot"
+    },
+    "tires": {
+      "title": "Rehvihotell",
+      "text": "Hoiame Teie rehve hooaja vältel. Enne hooaja vahetust tuletame meelde, et saaksite aja broneerida.",
+      "call": "Helista"
+    },
+    "cabinet": {
+      "title": "Kliendikabinet",
+      "text": "Remondi olek, autode ajalugu, arved ja broneeringud ühes kohas. Kabinet on vabatahtlik.",
+      "signup": "Loo kabinet"
+    },
+    "contact": {
+      "title": "Kontakt",
+      "map": "Ava kaardil",
+      "weekend": "L–P suletud"
+    },
+    "terms": {
+      "title": "Tingimused",
+      "oldParts": "Vahetatud detailid saab soovi korral tagasi; sellest tuleb öelda auto üleandmisel."
+    },
+    "bar": {
+      "book": "Broneeri",
+      "call": "Helista"
+    }
   }
 }

@@ -1,7 +1,7 @@
 import { CalendarCheckIcon, ClockIcon, MapPinIcon, PhoneIcon, UserRoundIcon } from 'lucide-react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Link, useNavigate, useParams } from 'react-router'
+import { Link, useNavigate, useParams, useSearchParams } from 'react-router'
 
 import { BrandLogo } from '@/components/brand-logo'
 import { ErrorState } from '@/components/error-state'
@@ -45,7 +45,7 @@ export function PublicBookingPage() {
         <BrandLogo />
         <div className="flex items-center gap-2">
           <Button asChild variant="outline" size="sm">
-            <Link to={`/c/${slug}`}>
+            <Link to={`/c/${slug}/me`}>
               <UserRoundIcon />
               <span className="hidden sm:inline">{t('portal.myCabinet')}</span>
             </Link>
@@ -74,7 +74,9 @@ const EMAIL_RE = /^[^@\s]+@[^@\s]+\.[^@\s]+$/
 
 function BookingFlow({ slug, info }: { slug: string; info: PublicBookingInfo }) {
   const { t, i18n } = useTranslation()
-  const [service, setService] = useState<PublicService | null>(null)
+  // ?service=<id> from the home page picks the service right away
+  const [params] = useSearchParams()
+  const [service, setService] = useState<PublicService | null>(() => info.services.find((x) => x.id === params.get('service')) ?? null)
   const [flipped, setFlipped] = useState<string | null>(null)
   const [date, setDate] = useState<string | null>(null)
   const [time, setTime] = useState<string | null>(null)
@@ -120,7 +122,7 @@ function BookingFlow({ slug, info }: { slug: string; info: PublicBookingInfo }) 
           <div className="flex flex-wrap justify-center gap-2">
             {customer && (
               <Button asChild>
-                <Link to={`/c/${slug}`}>{t('portal.myCabinet')}</Link>
+                <Link to={`/c/${slug}/me`}>{t('portal.myCabinet')}</Link>
               </Button>
             )}
             <Button variant="outline" onClick={() => { guestBook.reset(); customerBook.reset(); setTime(null) }}>

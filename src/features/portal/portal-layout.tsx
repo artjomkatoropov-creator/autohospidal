@@ -1,7 +1,7 @@
-import { LogOutIcon, MapPinIcon, PhoneIcon } from 'lucide-react'
+import { LogOutIcon, MapPinIcon, PhoneIcon, UserRoundIcon } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Link } from 'react-router'
+import { Link, useLocation } from 'react-router'
 
 import { BrandLogo } from '@/components/brand-logo'
 import { LanguageSwitcher } from '@/components/language-switcher'
@@ -11,27 +11,48 @@ import { useSignOut } from '@/features/auth/use-auth-actions'
 
 import type { PortalInfo } from './use-portal'
 
-/** Frame of the customer cabinet: logo, language, logout, company contacts. */
-export function PortalLayout({ slug, info, children }: { slug: string; info?: PortalInfo | null; children: ReactNode }) {
+/**
+ * Top bar of the public pages: logo (→ home page), language, and
+ * "My cabinet" / "Log in"; logout when someone is logged in.
+ */
+export function PortalHeader({ slug, accountsEnabled = true }: { slug: string; accountsEnabled?: boolean }) {
   const { t } = useTranslation()
   const { user } = useAuth()
   const signOut = useSignOut()
+  const { pathname } = useLocation()
+  const inCabinet = pathname.startsWith(`/c/${slug}/me`) || pathname.startsWith(`/c/${slug}/orders`)
+  const onAuthPage = pathname.endsWith('/login') || pathname.endsWith('/signup')
+  return (
+    <header className="sticky top-0 z-30 flex items-center justify-between gap-2 border-b bg-background px-4 py-3 print:hidden">
+      <Link to={`/c/${slug}`} aria-label={t('site.home')}>
+        <BrandLogo />
+      </Link>
+      <div className="flex items-center gap-2">
+        <LanguageSwitcher />
+        {accountsEnabled && !inCabinet && !onAuthPage && (
+          <Button asChild size="sm" variant={user ? 'default' : 'outline'}>
+            <Link to={user ? `/c/${slug}/me` : `/c/${slug}/login`}>
+              <UserRoundIcon />
+              <span className="hidden sm:inline">{user ? t('portal.myCabinet') : t('site.login')}</span>
+            </Link>
+          </Button>
+        )}
+        {user && (
+          <Button variant="outline" size="sm" disabled={signOut.isPending} onClick={() => signOut.mutate()} aria-label={t('nav.logout')}>
+            <LogOutIcon />
+            <span className="hidden sm:inline">{t('nav.logout')}</span>
+          </Button>
+        )}
+      </div>
+    </header>
+  )
+}
+
+/** Frame of the customer cabinet: header, page, company contacts. */
+export function PortalLayout({ slug, info, children }: { slug: string; info?: PortalInfo | null; children: ReactNode }) {
   return (
     <div className="flex min-h-svh flex-col bg-muted">
-      <header className="flex items-center justify-between gap-2 border-b bg-background px-4 py-3 print:hidden">
-        <Link to={`/c/${slug}`} aria-label={info?.company.name}>
-          <BrandLogo />
-        </Link>
-        <div className="flex items-center gap-2">
-          <LanguageSwitcher />
-          {user && (
-            <Button variant="outline" size="sm" disabled={signOut.isPending} onClick={() => signOut.mutate()} aria-label={t('nav.logout')}>
-              <LogOutIcon />
-              <span className="hidden sm:inline">{t('nav.logout')}</span>
-            </Button>
-          )}
-        </div>
-      </header>
+      <PortalHeader slug={slug} accountsEnabled={info?.accounts_enabled} />
       <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-4 p-4 pb-12">{children}</main>
       {info && (
         <footer className="border-t bg-background px-4 py-4 text-sm text-muted-foreground print:hidden">

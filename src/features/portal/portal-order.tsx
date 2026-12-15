@@ -29,7 +29,7 @@ export function PortalOrder({ slug, orderId }: { slug: string; orderId: string }
   return (
     <>
       <div className="flex items-center justify-between print:hidden">
-        <BackLink to={`/c/${slug}?tab=history`} />
+        <BackLink to={`/c/${slug}/me?tab=history`} />
         <Button variant="outline" size="sm" onClick={() => window.print()}>
           <PrinterIcon />
           {t('portal.order.print')}

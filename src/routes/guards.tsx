@@ -32,7 +32,7 @@ export function RequireCompany({ withCompany }: { withCompany: boolean }) {
   if (profile.isError) return <ErrorState onRetry={() => void profile.refetch()} />
   if (profile.data === null) {
     if (account.isPending) return <FullPageSpinner />
-    if (account.data?.slug) return <Navigate to={`/c/${account.data.slug}`} replace />
+    if (account.data?.slug) return <Navigate to={`/c/${account.data.slug}/me`} replace />
   }
 
   const hasCompany = profile.data !== null

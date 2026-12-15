@@ -21,7 +21,7 @@ export function ClosedSignupNotice({ to }: { to: 'signup' | 'cabinet' }) {
           <p className="font-medium">{t('staff.areYouCustomer')}</p>
           <p className="text-sm text-muted-foreground">{t('staff.customerHint')}</p>
           <Button asChild className="self-start">
-            <Link to={to === 'signup' ? `/c/${PORTAL_SLUG}/signup` : `/c/${PORTAL_SLUG}`}>
+            <Link to={to === 'signup' ? `/c/${PORTAL_SLUG}/signup` : `/c/${PORTAL_SLUG}/me`}>
               <UserRoundIcon />
               {t('staff.toCustomerCabinet')}
             </Link>

@@ -38,7 +38,7 @@ export function PortalLoginPage() {
   const [pending, setPending] = useState(false)
 
   if (isLoading || info.isPending) return <FullPageSpinner />
-  if (session) return <Navigate to={`/c/${slug}`} replace />
+  if (session) return <Navigate to={`/c/${slug}/me`} replace />
   if (info.isError) return <ErrorState onRetry={() => void info.refetch()} />
   if (!info.data) return <PortalLayout slug={slug}><ErrorState messageKey="portal.notFound" /></PortalLayout>
 
@@ -50,7 +50,7 @@ export function PortalLoginPage() {
     const { error: err } = await supabase.auth.signInWithPassword({ email: email.trim(), password })
     setPending(false)
     if (err) return setError(errorToKey(err))
-    void navigate(`/c/${slug}`, { replace: true })
+    void navigate(`/c/${slug}/me`, { replace: true })
   }
 
   return (
@@ -101,7 +101,7 @@ export function PortalSignupPage() {
 
   if (isLoading || info.isPending) return <FullPageSpinner />
   // Logged in (e.g. right after sign-up with confirmation off): the cabinet page finishes the job.
-  if (session && !pending && !register.isPending) return <Navigate to={`/c/${slug}`} replace />
+  if (session && !pending && !register.isPending) return <Navigate to={`/c/${slug}/me`} replace />
   if (info.isError) return <ErrorState onRetry={() => void info.refetch()} />
   if (!info.data) return <PortalLayout slug={slug}><ErrorState messageKey="portal.notFound" /></PortalLayout>
 
@@ -123,7 +123,7 @@ export function PortalSignupPage() {
     const { data, error: err } = await supabase.auth.signUp({
       email: f.email.trim(),
       password: f.password,
-      options: { emailRedirectTo: `${window.location.origin}/c/${slug}` },
+      options: { emailRedirectTo: `${window.location.origin}/c/${slug}/me` },
     })
     if (err) {
       setPending(false)
@@ -139,7 +139,7 @@ export function PortalSignupPage() {
         onSettled: () => setPending(false),
         onSuccess: () => {
           sessionStorage.removeItem(`portal-signup:${slug}`)
-          void navigate(`/c/${slug}`, { replace: true })
+          void navigate(`/c/${slug}/me`, { replace: true })
         },
       },
     )
