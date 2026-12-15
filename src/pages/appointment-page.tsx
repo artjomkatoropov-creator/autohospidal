@@ -26,6 +26,7 @@ import { TextareaField } from '@/components/textarea-field'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
+import { Spinner } from '@/components/ui/spinner'
 import { Field, FieldGroup, FieldLabel } from '@/components/ui/field'
 import { DURATIONS, isOutsideHours, type AppointmentStatus } from '@/features/appointments/constants'
 import {
@@ -33,16 +34,10 @@ import {
   toAppointmentValues,
   type AppointmentValues,
 } from '@/features/appointments/schemas'
-import {
-  useAppointment,
-  useDeleteAppointment,
-  useSaveAppointment,
-  useSetAppointmentStatus,
-  useStartOrderFromAppointment,
-  type AppointmentWithDetails,
-} from '@/features/appointments/use-appointments'
+import { useAppointment, useDeleteAppointment, useSaveAppointment, useSetAppointmentStatus, useSetAttendance, useStartOrderFromAppointment, type AppointmentWithDetails } from '@/features/appointments/use-appointments'
 import { localized } from '@/features/catalog/pricing'
 import { useCatalog } from '@/features/catalog/use-catalog'
+import { useAuth } from '@/features/auth/auth-context'
 import { useIsManager } from '@/features/company/use-role'
 import { CustomerPicker } from '@/features/customers/customer-picker'
 import { formatPlate } from '@/features/customers/plate'
@@ -386,7 +381,51 @@ function AppointmentReadOnly({ appointment: a }: { appointment: AppointmentWithD
           )}
         </CardContent>
       </Card>
+      <MechanicActions appointment={a} />
     </div>
+  )
+}
+
+/** Mechanic: "customer arrived" (makes the order) or "did not come". Cancelling stays with owner/admin. */
+function MechanicActions({ appointment: a }: { appointment: AppointmentWithDetails }) {
+  const { t } = useTranslation()
+  const navigate = useNavigate()
+  const { user } = useAuth()
+  const start = useStartOrderFromAppointment()
+  const attendance = useSetAttendance(a.id)
+  const error = start.error ?? attendance.error
+  if (a.status !== 'scheduled' && a.status !== 'no_show') return null
+  // a colleague's booking: the order goes to that colleague, so stay here
+  const mine = !a.assigned_to || a.assigned_to === user?.id
+
+  return (
+    <Card className="gap-3 border-l-4 border-l-primary py-4">
+      <CardContent className="flex flex-col gap-3 px-4">
+        {error && <FormAlert variant="error" messageKey={errorToKey(error)} />}
+        {a.status === 'scheduled' ? (
+          <div className="flex flex-col gap-2 sm:flex-row">
+            <Button
+              className="h-12 text-base sm:flex-1"
+              disabled={start.isPending}
+              onClick={() => start.mutate(a.id, { onSuccess: (orderId) => mine && void navigate(`/orders/${orderId}`) })}
+            >
+              {start.isPending ? <Spinner /> : <ClipboardListIcon />}
+              {t('calendar.arrived')}
+            </Button>
+            <Button variant="outline" className="h-12" disabled={attendance.isPending} onClick={() => attendance.mutate('no_show')}>
+              <UserXIcon />
+              {t('calendar.noShow')}
+            </Button>
+          </div>
+        ) : (
+          <Button variant="outline" className="self-start" disabled={attendance.isPending} onClick={() => attendance.mutate('scheduled')}>
+            <RotateCcwIcon />
+            {t('calendar.reopen')}
+          </Button>
+        )}
+        {!mine && a.status === 'scheduled' && <p className="text-xs text-muted-foreground">{t('calendar.colleagueOrder')}</p>}
+      </CardContent>
+    </Card>
   )
 }
 

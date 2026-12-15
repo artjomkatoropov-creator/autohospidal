@@ -1,15 +1,5 @@
 import { zodResolver } from '@hookform/resolvers/zod'
-import {
-  ArrowRightIcon,
-  CarIcon,
-  LockIcon,
-  PackageIcon,
-  PencilIcon,
-  PrinterIcon,
-  Trash2Icon,
-  UserIcon,
-  WrenchIcon,
-} from 'lucide-react'
+import { ArrowRightIcon, CarIcon, HandIcon, LockIcon, PackageIcon, PencilIcon, PrinterIcon, Trash2Icon, UserIcon, WrenchIcon } from 'lucide-react'
 import { useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
@@ -28,6 +18,7 @@ import { TextField } from '@/components/text-field'
 import { TextareaField } from '@/components/textarea-field'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
+import { Spinner } from '@/components/ui/spinner'
 import { FieldGroup } from '@/components/ui/field'
 import { NativeSelect, NativeSelectOption } from '@/components/ui/native-select'
 import { type Unit } from '@/features/catalog/constants'
@@ -46,14 +37,7 @@ import {
   toOrderDetailsValues,
   type OrderDetailsValues,
 } from '@/features/orders/schemas'
-import {
-  useDeleteItem,
-  useDeleteOrder,
-  useOrder,
-  useStaff,
-  useUpdateOrder,
-  type OrderWithDetails,
-} from '@/features/orders/use-orders'
+import { useDeleteItem, useDeleteOrder, useOrder, useStaff, useTakeOrder, useUpdateOrder, type OrderWithDetails } from '@/features/orders/use-orders'
 import { errorToKey } from '@/lib/errors'
 import { formatDateTime, formatMoney } from '@/lib/format'
 
@@ -98,7 +82,11 @@ function OrderView({ order }: { order: OrderWithDetails }) {
         </Button>
       </div>
 
-      <StatusControl orderId={order.id} status={status} />
+      {!isManager && !order.assignee && status !== 'delivered' ? (
+        <TakeOrderCard orderId={order.id} />
+      ) : (
+        <StatusControl orderId={order.id} status={status} />
+      )}
       <PaymentCard key={`${order.paid_at}-${order.due_date}`} order={order} />
       <NotifyCard order={order} open={status === 'ready'} />
 
@@ -150,6 +138,24 @@ function OrderView({ order }: { order: OrderWithDetails }) {
         </div>
       )}
     </div>
+  )
+}
+
+/** Mechanic on a free order: take it to start working. */
+function TakeOrderCard({ orderId }: { orderId: string }) {
+  const { t } = useTranslation()
+  const take = useTakeOrder()
+  return (
+    <Card className="gap-3 border-l-4 border-l-amber-400 py-4">
+      <CardContent className="flex flex-col gap-3 px-4">
+        <p className="text-sm">{t('orders.free.hint')}</p>
+        {take.error && <FormAlert variant="error" messageKey={take.error.message.includes('already taken') ? 'orders.free.taken' : errorToKey(take.error)} />}
+        <Button className="h-12 text-base sm:self-start" disabled={take.isPending} onClick={() => take.mutate(orderId)}>
+          {take.isPending ? <Spinner /> : <HandIcon />}
+          {t('orders.free.take')}
+        </Button>
+      </CardContent>
+    </Card>
   )
 }
 

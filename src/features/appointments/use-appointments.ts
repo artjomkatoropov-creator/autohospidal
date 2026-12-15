@@ -118,6 +118,18 @@ export function useDeleteAppointment() {
   })
 }
 
+/** Every staff member: "did not come" / back to scheduled. */
+export function useSetAttendance(id: string) {
+  const invalidate = useInvalidate()
+  return useMutation({
+    mutationFn: async (status: 'scheduled' | 'no_show') => {
+      const { error } = await supabase.rpc('set_appointment_attendance', { p_id: id, p_status: status })
+      if (error) throw error
+    },
+    onSuccess: invalidate,
+  })
+}
+
 /** "Customer arrived": creates the work order; resolves to its id. */
 export function useStartOrderFromAppointment() {
   const invalidate = useInvalidate()

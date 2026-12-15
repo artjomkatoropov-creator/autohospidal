@@ -374,7 +374,7 @@
     },
     "changeStatus": "Muuda staatust",
     "empty": "Siin töökäske pole",
-    "mechanicHint": "Näed ainult sulle määratud töökäske.",
+    "mechanicHint": "Näed oma töökäske ja vabu (veel kellelegi määramata) — neid saad endale võtta.",
     "pickCustomer": "Vali klient",
     "searchCustomer": "Otsi klienti nime, telefoni või numbrimärgi järgi…",
     "changeCustomer": "Vaheta",
@@ -452,6 +452,12 @@
         "Lisatööd, mis ei ole töökäsus kirjas, tehakse ainult kliendi nõusolekul.",
         "Tasumine auto kättesaamisel sularahas või pangakaardiga."
       ]
+    },
+    "free": {
+      "badge": "vaba",
+      "hint": "Seda töökäsku pole veel kellelegi määratud. Võta see endale, et tööd teha.",
+      "take": "Võta töökäsk",
+      "taken": "Selle töökäsu on juba võtnud teine meister."
     }
   },
   "calendar": {
@@ -513,9 +519,10 @@
     "delete": "Kustuta broneering",
     "deleteTitle": "Kustutada broneering?",
     "deleteDescription": "Broneering kustutatakse jäädavalt.",
-    "readOnly": "Broneeringuid teeb omanik või administraator.",
+    "readOnly": "Kliendi saabumise või mitteilmumise saab märkida igaüks. Broneerib ja tühistab omanik või administraator.",
     "upcoming": "Tulevased broneeringud",
-    "guestHint": "Külaline: kliendikaart tekib, kui alustad töökäsku. Siis lähevad sinna nimi, telefon ja e-post."
+    "guestHint": "Külaline: kliendikaart tekib, kui alustad töökäsku. Siis lähevad sinna nimi, telefon ja e-post.",
+    "colleagueOrder": "Broneering on määratud teisele meistrile: töökäsk jääb talle."
   },
   "notify": {
     "title": "Teavita klienti",

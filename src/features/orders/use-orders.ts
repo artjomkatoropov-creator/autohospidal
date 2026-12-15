@@ -172,6 +172,18 @@ export function useUpdateOrder(id: string) {
   })
 }
 
+/** Mechanic: take a free order (nobody assigned) for myself. */
+export function useTakeOrder() {
+  const invalidate = useInvalidateOrders()
+  return useMutation({
+    mutationFn: async (id: string) => {
+      const { error } = await supabase.rpc('take_work_order', { p_id: id })
+      if (error) throw error
+    },
+    onSuccess: invalidate,
+  })
+}
+
 export function useDeleteOrder() {
   const invalidate = useInvalidateOrders()
   return useMutation({
