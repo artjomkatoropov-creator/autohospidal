@@ -168,7 +168,9 @@ function StatusControl({ orderId, status }: { orderId: string; status: OrderStat
             disabled={update.isPending}
             onClick={() => update.mutate({ status: next })}
           >
-            {t(`orders.nextAction.${next as Exclude<OrderStatus, 'accepted' | 'waiting_parts'>}`)}
+            {status === 'waiting_parts'
+              ? t('orders.nextAction.resume')
+              : t(`orders.nextAction.${next as Exclude<OrderStatus, 'accepted' | 'waiting_parts'>}`)}
             <ArrowRightIcon />
           </Button>
         )}

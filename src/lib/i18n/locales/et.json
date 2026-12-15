@@ -366,7 +366,8 @@
     "nextAction": {
       "in_progress": "Alusta tööd",
       "ready": "Märgi valmis",
-      "delivered": "Väljasta kliendile"
+      "delivered": "Väljasta kliendile",
+      "resume": "Varuosad saabusid — jätka tööd"
     },
     "changeStatus": "Muuda staatust",
     "empty": "Siin töökäske pole",
@@ -1088,7 +1089,8 @@
       "empty": "Praegu pole ühtegi autot remondis.",
       "ready": "Auto on valmis! Võid järele tulla.",
       "since": "Olek alates {{date}}",
-      "call": "Helista teenindusse"
+      "call": "Helista teenindusse",
+      "waitingParts": "Ootame varuosi alates {{date}}"
     },
     "bookings": {
       "title": "Minu broneeringud",

@@ -1,4 +1,4 @@
-import { CheckIcon, PhoneIcon } from 'lucide-react'
+import { CheckIcon, PauseIcon, PhoneIcon } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
 
@@ -17,7 +17,8 @@ import { CabinetCard } from './cabinet-parts'
 import { cabinetErrorKey, useCancelMyAppointment, useMyAppointments, useMyOrders, type MyOrder } from './use-cabinet'
 import type { PortalInfo } from './use-portal'
 
-const STEPS = ['accepted', 'in_progress', 'waiting_parts', 'ready'] as const
+// Waiting for parts is a pause inside "in progress", not a step: the bar never goes back.
+const STEPS = ['accepted', 'in_progress', 'ready'] as const
 
 export function CabinetOverview({ slug, info }: { slug: string; info: PortalInfo }) {
   const { t, i18n } = useTranslation()
@@ -103,7 +104,8 @@ export function CabinetOverview({ slug, info }: { slug: string; info: PortalInfo
 /** One car in the workshop: progress from "accepted" to "ready". */
 function RepairStatus({ slug, order: o, phone }: { slug: string; order: MyOrder; phone: string | null }) {
   const { t } = useTranslation()
-  const current = STEPS.indexOf(o.status as (typeof STEPS)[number])
+  const paused = o.status === 'waiting_parts'
+  const current = paused ? 1 : STEPS.indexOf(o.status as (typeof STEPS)[number])
   const ready = o.status === 'ready'
   return (
     <div className={cn('flex flex-col gap-3 rounded-md border p-3', ready && 'border-emerald-500 bg-emerald-50')}>
@@ -113,10 +115,10 @@ function RepairStatus({ slug, order: o, phone }: { slug: string; order: MyOrder;
         <span className="ml-auto font-mono text-xs text-muted-foreground">{formatOrderNumber(o.number_year, o.number)}</span>
       </Link>
       {ready && <p className="font-medium text-emerald-800">{t('portal.repairs.ready')}</p>}
-      <ol className="grid grid-cols-4 gap-1">
+      <ol className="grid grid-cols-3 gap-1">
         {STEPS.map((step, i) => (
           <li key={step} className="flex flex-col gap-1">
-            <span className={cn('h-1.5 rounded-full', i <= current ? (ready ? 'bg-emerald-500' : 'bg-primary') : 'bg-muted')} />
+            <span className={cn('h-1.5 rounded-full', i <= current ? (ready ? 'bg-emerald-500' : paused && i === current ? 'bg-amber-400' : 'bg-primary') : 'bg-muted')} />
             <span className={cn('flex items-center gap-1 text-xs', i === current ? 'font-medium' : 'text-muted-foreground')}>
               {i < current && <CheckIcon className="size-3" />}
               {t(`orders.statuses.${step}`)}
@@ -124,7 +126,14 @@ function RepairStatus({ slug, order: o, phone }: { slug: string; order: MyOrder;
           </li>
         ))}
       </ol>
-      <p className="text-xs text-muted-foreground">{t('portal.repairs.since', { date: formatDate(o.status_changed_at) })}</p>
+      {paused ? (
+        <p className="flex items-center gap-1.5 self-start rounded-md bg-amber-50 px-2 py-1 text-xs font-medium text-amber-900">
+          <PauseIcon className="size-3" />
+          {t('portal.repairs.waitingParts', { date: formatDate(o.status_changed_at) })}
+        </p>
+      ) : (
+        <p className="text-xs text-muted-foreground">{t('portal.repairs.since', { date: formatDate(o.status_changed_at) })}</p>
+      )}
       {phone && (
         <Button asChild variant="outline" size="sm" className="self-start">
           <a href={`tel:${phone.replace(/[^\d+]/g, '')}`}>
