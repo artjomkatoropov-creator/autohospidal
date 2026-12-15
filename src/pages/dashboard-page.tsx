@@ -1,4 +1,4 @@
-import { ArrowRightIcon, BanknoteIcon, CalendarDaysIcon, CarFrontIcon, ChartColumnIcon, CircleDotIcon, ClipboardListIcon, ClockIcon, MapPinIcon, PhoneIcon, TruckIcon, UserRoundIcon, UsersIcon, WrenchIcon, type LucideIcon } from 'lucide-react'
+import { ArrowRightIcon, BanknoteIcon, CalendarDaysIcon, CarFrontIcon, ChartColumnIcon, CircleDotIcon, ClipboardListIcon, ClockIcon, CoinsIcon, MapPinIcon, PhoneIcon, TruckIcon, UserRoundIcon, UsersIcon, WrenchIcon, type LucideIcon } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
 
@@ -70,6 +70,7 @@ export function DashboardPage() {
 
       <div className="grid gap-4 md:grid-cols-2">
         <NavTile to="/me" icon={UserRoundIcon} title={t('dashboard.meTile')} hint={t('dashboard.meTileHint')} />
+        <NavTile to="/income" icon={CoinsIcon} title={t('pay.title')} hint={t('dashboard.incomeTileHint')} />
         <NavTile
           to="/orders"
           icon={ClipboardListIcon}
