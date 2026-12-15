@@ -12,11 +12,13 @@ import { Checkbox } from '@/components/ui/checkbox'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Spinner } from '@/components/ui/spinner'
+import { ServiceIcon } from '@/features/booking/service-icon'
 import { CATEGORIES, type Category, type Unit } from '@/features/catalog/constants'
 import { localized, netCents, type CatalogItem } from '@/features/catalog/pricing'
 import { useCatalog } from '@/features/catalog/use-catalog'
 import { useIsManager } from '@/features/company/use-role'
 import { formatMoney } from '@/lib/format'
+import { cn } from '@/lib/utils'
 
 export function CatalogPage() {
   const { t, i18n } = useTranslation()
@@ -135,7 +137,13 @@ function CatalogRow({
 
   const content = (
     <div className="flex items-start justify-between gap-4 px-4 py-3">
-      <div className="min-w-0">
+      <span
+        aria-hidden
+        className={cn('grid size-10 shrink-0 place-items-center rounded-md bg-primary/10 text-primary', !item.is_active && 'opacity-50')}
+      >
+        <ServiceIcon name={item.name} className="size-5" strokeWidth={1.75} />
+      </span>
+      <div className="min-w-0 flex-1">
         <p className="font-medium">
           {name}
           {!item.is_active && (

@@ -7,6 +7,7 @@ import { LanguageSwitcher } from '@/components/language-switcher'
 import { Button } from '@/components/ui/button'
 import { useSignOut } from '@/features/auth/use-auth-actions'
 import { useCurrentProfile } from '@/features/company/use-current-profile'
+import { SiteLinkButton } from '@/features/site/site-link'
 import type { TranslationKey } from '@/lib/i18n/types'
 import { cn } from '@/lib/utils'
 
@@ -59,7 +60,7 @@ export function AppLayout() {
           <Link to="/" className="shrink-0" aria-label={t('nav.home')}>
             <BrandLogo className="h-7 md:h-8" />
           </Link>
-          <div className="flex min-w-0 items-center gap-3">
+          <div className="flex min-w-0 items-center gap-2 sm:gap-3">
             <Link to="/me" className="hidden min-w-0 rounded-md px-2 py-1 text-right hover:bg-muted sm:block" title={t('nav.me')}>
               <p className="truncate text-sm font-medium">{profile?.full_name}</p>
               <p className="truncate text-xs text-muted-foreground">
@@ -72,6 +73,7 @@ export function AppLayout() {
                 <UserRoundIcon />
               </Link>
             </Button>
+            <SiteLinkButton className="hidden sm:inline-flex" />
             <LanguageSwitcher />
             <Button
               variant="outline"

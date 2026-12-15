@@ -1,4 +1,4 @@
-import { LogOutIcon, MapPinIcon, PhoneIcon, UserRoundIcon } from 'lucide-react'
+import { LayoutDashboardIcon, LogOutIcon, MapPinIcon, PhoneIcon, UserRoundIcon } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useLocation } from 'react-router'
@@ -8,6 +8,7 @@ import { LanguageSwitcher } from '@/components/language-switcher'
 import { Button } from '@/components/ui/button'
 import { useAuth } from '@/features/auth/auth-context'
 import { useSignOut } from '@/features/auth/use-auth-actions'
+import { useCurrentProfile } from '@/features/company/use-current-profile'
 
 import type { PortalInfo } from './use-portal'
 
@@ -22,6 +23,9 @@ export function PortalHeader({ slug, accountsEnabled = true }: { slug: string; a
   const { pathname } = useLocation()
   const inCabinet = pathname.startsWith(`/c/${slug}/me`) || pathname.startsWith(`/c/${slug}/orders`)
   const onAuthPage = pathname.endsWith('/login') || pathname.endsWith('/signup')
+  // Staff looking at the site: way back to the CRM instead of a cabinet
+  const profile = useCurrentProfile()
+  const isStaff = !!user && !!profile.data
   return (
     <header className="sticky top-0 z-30 flex items-center justify-between gap-2 border-b bg-background px-4 py-3 print:hidden">
       <Link to={`/c/${slug}`} aria-label={t('site.home')}>
@@ -29,7 +33,15 @@ export function PortalHeader({ slug, accountsEnabled = true }: { slug: string; a
       </Link>
       <div className="flex items-center gap-2">
         <LanguageSwitcher />
-        {accountsEnabled && !inCabinet && !onAuthPage && (
+        {isStaff && (
+          <Button asChild size="sm">
+            <Link to="/">
+              <LayoutDashboardIcon />
+              <span className="hidden sm:inline">{t('site.toCrm')}</span>
+            </Link>
+          </Button>
+        )}
+        {!isStaff && accountsEnabled && !inCabinet && !onAuthPage && (
           <Button asChild size="sm" variant={user ? 'default' : 'outline'}>
             <Link to={user ? `/c/${slug}/me` : `/c/${slug}/login`}>
               <UserRoundIcon />
