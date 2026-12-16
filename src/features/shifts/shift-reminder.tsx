@@ -10,7 +10,8 @@ import { todayInTallinn, toTallinn } from '@/lib/tallinn-time'
 import { formatHours, shiftMs, useMyOpenShift, useNow, useStopShift } from './use-shifts'
 
 /** Hour (Tallinn time) when a running timer gets a reminder. */
-const REMIND_AT_MINUTES = 18 * 60
+// DEMO: temporarily 9–23 for the sales demo (normal: 18). Revert before release, see docs/launch-checklist.md.
+const REMIND_AT_MINUTES = 23 * 60
 
 /** Small "at work 3:05" pill in the header while the timer runs. */
 export function ShiftChip() {

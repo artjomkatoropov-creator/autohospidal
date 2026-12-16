@@ -137,7 +137,6 @@
   },
   "dashboard": {
     "welcome": "Tere, {{name}}!",
-    "intro": "Siia tulevad peagi töökäsud, broneeringud ja statistika.",
     "openNow": "Töökoda on praegu avatud",
     "closedNow": "Töökoda on praegu suletud",
     "catalogTile": "Teenused ja hinnakiri",
@@ -247,7 +246,7 @@
     "since": "Usaldusväärne partner alates 2009. aastast",
     "address": "Aardla 25a, Tartu",
     "phone": "7 310 321",
-    "hours": "E–R 9:00–18:00",
+    "hours": "E–R 9:00–23:00",
     "workshop": "Töökoda"
   },
   "customers": {
@@ -509,7 +508,7 @@
     },
     "minutes": "{{count}} min",
     "hours": "{{count}} h",
-    "outsideHours": "Väljaspool lahtiolekuaega (E–R 9:00–18:00).",
+    "outsideHours": "Väljaspool lahtiolekuaega (E–R 9:00–23:00).",
     "needCustomer": "Vali klient või sisesta helistaja nimi",
     "arrived": "Klient saabus → loo töökäsk",
     "noShow": "Ei tulnud",
@@ -857,7 +856,7 @@
     "daysAhead": "Mitu päeva ette",
     "daysInvalid": "Päevi ette 1–90",
     "saved": "Salvestatud",
-    "rules": "Aegu pakutakse E–R 9–18, vähemalt 1 tund ette. Ühelt telefoninumbrilt kuni 3 broneeringut päevas.",
+    "rules": "Aegu pakutakse E–R 9–23, vähemalt 1 tund ette. Ühelt telefoninumbrilt kuni 3 broneeringut päevas.",
     "linkTitle": "Link kodulehele",
     "linkHint": "Pange see link kodulehe nupule „Broneeri aeg” või lisage leht kodulehele koodiga.",
     "disabledHint": "Veebibroneering on välja lülitatud: leht ütleb, et broneerimine pole võimalik.",
@@ -1010,18 +1009,20 @@
     },
     "results": {
       "title": "Minu tulemused",
-      "hint": "Ainult töö, ilma rahata. Arvestatakse väljastatud töökäske.",
+      "hint": "Ainult töö, ilma rahata. Töökäsud ja tööd — väljastatud töökäskude järgi.",
       "periods": {
         "week": "See nädal",
         "month": "See kuu",
         "lastMonth": "Eelmine kuu"
       },
+      "shiftHours": "Tunde tööl",
       "ordersDelivered": "Väljastatud töökäske",
-      "workHours": "Töötunde",
+      "workHours": "Tunde arvetel",
       "servicesDone": "Tehtud töid",
       "appointments": "Saabunud kliente",
       "roadside": "Väljakutseid",
-      "inProgress": "Praegu töös"
+      "inProgress": "Praegu töös",
+      "hoursExplain": "„Tunde tööl“ — taimeri „Olen tööl“ järgi. „Tunde arvetel“ — mitu tundi on hinnakirja järgi kirjas väljastatud töökäskudes (ainult tunnihinnaga teenused, nt lukksepatööd); rehvivahetus, diagnostika jm tükihinnaga tööd siia ei lähe."
     },
     "profile": {
       "title": "Minu andmed",
@@ -1291,7 +1292,7 @@
     "nobody": "Praegu pole ükski töötaja tööl.",
     "reminder": {
       "title": "Oled veel tööl?",
-      "body": "Kell on 18:00 — ära unusta enne lahkumist taimerit peatada.",
+      "body": "Kell on 23:00 — ära unusta enne lahkumist taimerit peatada.",
       "elapsed": "Tööl: {{hours}} h.",
       "later": "Töötan veel",
       "overnight": "Taimer käib eelmisest päevast — peata see, kui sa pole enam tööl."
@@ -1337,7 +1338,7 @@
     "earned": "Teenitud",
     "hours": "Tunde tööl",
     "rate": "Tunnitasu",
-    "orderHours": "Tunde töökäskudes",
+    "orderHours": "Tunde arvetel",
     "noRate": "määramata",
     "explain": "Teenistus = tööl oldud tunnid taimeri järgi × tunnitasu. Töökäskude tunnid (tunnipõhised tööd väljastatud töökäskudes) on võrdluseks.",
     "runningNote": "Taimer veel käib: tänased tunnid kasvavad.",

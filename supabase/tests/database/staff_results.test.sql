@@ -39,11 +39,20 @@ insert into public.work_order_items (company_id, work_order_id, type, name, unit
 select company_id, id, 'part', 'Filter', 'piece', 1, 1500, 24 from public.work_orders;
 update public.work_orders set status = 'delivered';
 
+-- 8 h on the work timer yesterday (written directly: start_shift only starts "now")
+reset role;
+insert into public.work_shifts (company_id, user_id, started_at, ended_at)
+select company_id, 'cccccccc-0000-4000-8000-000000000003', now() - interval '30 hours', now() - interval '22 hours'
+from public.profiles where id = 'cccccccc-0000-4000-8000-000000000003';
+set local role authenticated;
+select set_config('request.jwt.claims', '{"sub":"aaaaaaaa-0000-4000-8000-000000000001","role":"authenticated"}', true);
+
 -- Mechanic one: own numbers
 select set_config('request.jwt.claims', '{"sub":"cccccccc-0000-4000-8000-000000000003","role":"authenticated"}', true);
 select is((public.staff_results('cccccccc-0000-4000-8000-000000000003', (now() at time zone 'Europe/Tallinn')::date - 7, (now() at time zone 'Europe/Tallinn')::date)->>'orders_delivered')::int, 1, 'one delivered order');
 select is((public.staff_results('cccccccc-0000-4000-8000-000000000003', (now() at time zone 'Europe/Tallinn')::date - 7, (now() at time zone 'Europe/Tallinn')::date)->>'work_hours')::numeric, 2.5, '2.5 work hours');
 select is((public.staff_results('cccccccc-0000-4000-8000-000000000003', (now() at time zone 'Europe/Tallinn')::date - 7, (now() at time zone 'Europe/Tallinn')::date)->>'services_done')::int, 2, 'two service lines (parts not counted)');
+select is((public.staff_results('cccccccc-0000-4000-8000-000000000003', (now() at time zone 'Europe/Tallinn')::date - 7, (now() at time zone 'Europe/Tallinn')::date)->>'shift_minutes')::int, 480, '8 hours on the work timer');
 select is((public.staff_results('cccccccc-0000-4000-8000-000000000003', (now() at time zone 'Europe/Tallinn')::date - 30, (now() at time zone 'Europe/Tallinn')::date - 8)->>'orders_delivered')::int, 0, 'nothing in an earlier period');
 select ok(not (public.staff_results('cccccccc-0000-4000-8000-000000000003', (now() at time zone 'Europe/Tallinn')::date - 7, (now() at time zone 'Europe/Tallinn')::date) ? 'total_gross_cents'), 'no money in the result');
 select throws_ok($$ select public.staff_results('dddddddd-0000-4000-8000-000000000004', (now() at time zone 'Europe/Tallinn')::date - 7, (now() at time zone 'Europe/Tallinn')::date) $$, '42501', null, 'mechanic cannot see a colleague');
