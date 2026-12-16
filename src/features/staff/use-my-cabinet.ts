@@ -8,6 +8,7 @@ import { addDays, fromTallinn, todayInTallinn } from '@/lib/tallinn-time'
 const resultsSchema = z.object({
   orders_delivered: z.number(),
   work_hours: z.number(),
+  shift_minutes: z.number(),
   services_done: z.number(),
   roadside_done: z.number(),
   appointments_arrived: z.number(),

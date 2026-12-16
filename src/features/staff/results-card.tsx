@@ -7,6 +7,8 @@ import { Spinner } from '@/components/ui/spinner'
 import { addDays, startOfWeek, todayInTallinn } from '@/lib/tallinn-time'
 import { cn } from '@/lib/utils'
 
+import { formatHours } from '@/features/shifts/use-shifts'
+
 import { useStaffResults } from './use-my-cabinet'
 
 const PERIODS = ['week', 'month', 'lastMonth'] as const
@@ -60,23 +62,32 @@ export function ResultsCard({ userId, title }: { userId: string; title?: string 
             <Spinner className="size-5" />
           </div>
         ) : (
-          <dl className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-            <Stat label={t('me.results.ordersDelivered')} value={num(results.data.orders_delivered)} />
-            <Stat label={t('me.results.workHours')} value={num(results.data.work_hours)} />
-            <Stat label={t('me.results.servicesDone')} value={num(results.data.services_done)} />
-            <Stat label={t('me.results.appointments')} value={num(results.data.appointments_arrived)} />
-            <Stat label={t('me.results.roadside')} value={num(results.data.roadside_done)} />
-            <Stat label={t('me.results.inProgress')} value={num(results.data.orders_in_progress)} muted />
-          </dl>
+          <>
+            <dl className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+              <Stat label={t('me.results.shiftHours')} value={formatHours(results.data.shift_minutes * 60_000)} />
+              <Stat label={t('me.results.workHours')} value={num(results.data.work_hours)} />
+              <Stat label={t('me.results.ordersDelivered')} value={num(results.data.orders_delivered)} />
+              <Stat label={t('me.results.servicesDone')} value={num(results.data.services_done)} />
+              <Stat label={t('me.results.appointments')} value={num(results.data.appointments_arrived)} />
+              <Stat label={t('me.results.roadside')} value={num(results.data.roadside_done)} />
+              <Stat
+                label={t('me.results.inProgress')}
+                value={num(results.data.orders_in_progress)}
+                muted
+                className="col-span-2 sm:col-span-3"
+              />
+            </dl>
+            <p className="text-xs text-muted-foreground">{t('me.results.hoursExplain')}</p>
+          </>
         )}
       </CardContent>
     </Card>
   )
 }
 
-function Stat({ label, value, muted }: { label: string; value: string; muted?: boolean }) {
+function Stat({ label, value, muted, className }: { label: string; value: string; muted?: boolean; className?: string }) {
   return (
-    <div className={cn('rounded-md border p-3', muted && 'bg-muted/40')}>
+    <div className={cn('rounded-md border p-3', muted && 'bg-muted/40', className)}>
       <dt className="text-xs text-muted-foreground">{label}</dt>
       <dd className="text-2xl font-medium">{value}</dd>
     </div>

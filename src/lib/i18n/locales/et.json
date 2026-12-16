@@ -1009,18 +1009,20 @@
     },
     "results": {
       "title": "Minu tulemused",
-      "hint": "Ainult töö, ilma rahata. Arvestatakse väljastatud töökäske.",
+      "hint": "Ainult töö, ilma rahata. Töökäsud ja tööd — väljastatud töökäskude järgi.",
       "periods": {
         "week": "See nädal",
         "month": "See kuu",
         "lastMonth": "Eelmine kuu"
       },
+      "shiftHours": "Tunde tööl",
       "ordersDelivered": "Väljastatud töökäske",
-      "workHours": "Töötunde",
+      "workHours": "Tunde arvetel",
       "servicesDone": "Tehtud töid",
       "appointments": "Saabunud kliente",
       "roadside": "Väljakutseid",
-      "inProgress": "Praegu töös"
+      "inProgress": "Praegu töös",
+      "hoursExplain": "„Tunde tööl“ — taimeri „Olen tööl“ järgi. „Tunde arvetel“ — mitu tundi on hinnakirja järgi kirjas väljastatud töökäskudes (ainult tunnihinnaga teenused, nt lukksepatööd); rehvivahetus, diagnostika jm tükihinnaga tööd siia ei lähe."
     },
     "profile": {
       "title": "Minu andmed",
@@ -1336,7 +1338,7 @@
     "earned": "Teenitud",
     "hours": "Tunde tööl",
     "rate": "Tunnitasu",
-    "orderHours": "Tunde töökäskudes",
+    "orderHours": "Tunde arvetel",
     "noRate": "määramata",
     "explain": "Teenistus = tööl oldud tunnid taimeri järgi × tunnitasu. Töökäskude tunnid (tunnipõhised tööd väljastatud töökäskudes) on võrdluseks.",
     "runningNote": "Taimer veel käib: tänased tunnid kasvavad.",
